@@ -32,7 +32,7 @@
        invisible to a returning visitor long after it deployed. Bump the token
        in every asset URL below — and on assistant.js in site.js, which loads
        it on demand — whenever site.css or any script changes. -->
-  <link rel="stylesheet" href="./assets/css/site.css?v=20260902">
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261226">
   <script>
     /* Runs before first paint: flags that scripting is live and restores the
        saved theme, so a chosen dark theme never flashes light on load. */
@@ -149,6 +149,7 @@
     <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></symbol>
     <symbol id="i-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6a4 4 0 0 0 4 4h11m0 0-4-4m4 4-4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
   </svg>
 
@@ -163,6 +164,7 @@
       <div class="nav-links" id="nav-links">
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#flagship">Flagship</a>
+        <a class="nav-link" href="#games">Games</a>
         <a class="nav-link" href="#work">Projects</a>
         <a class="nav-link" href="#contact">Contact</a>
       </div>
@@ -588,12 +590,100 @@
       </div>
     </section>
 
+    <!-- ============================== GAMES ============================ -->
+    <section class="section games" id="games" data-section="Games">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-number">03 / Games</span>
+            <h2>Made to<br>be played.</h2>
+          </div>
+          <p class="section-copy" data-reveal style="--reveal-delay:120ms">
+            Two browser games with Khmer culture at the centre — a card table and a kart race around
+            Angkor. Nothing to install: open one and play. Select a screenshot to see it full size.
+          </p>
+        </div>
+
+        <div class="game-list">
+
+          <article class="game-card" data-reveal id="g-lengbiaort">
+            <div class="game-head">
+              <img class="game-logo" src="assets/img/games/lengbiaort-icon.webp" width="76" height="76" loading="lazy" decoding="async" alt="Leng Bia Ort logo">
+              <div>
+                <span class="game-kind">Card games · 3D tables</span>
+                <h3>Leng Bia Ort</h3>
+              </div>
+            </div>
+            <p class="game-summary">
+              Six Khmer and Southeast Asian card games — Tienlen, Kap Hai, Siku, Kontail, Pok and
+              Oungdu — around a 3D table. Play offline against computer opponents, or online with
+              friends while AI players fill the empty seats. In Khmer and English.
+            </p>
+            <div class="game-shots">
+              <a class="game-shot is-lead" href="assets/img/games/lengbiaort-tienlen.webp" target="_blank" rel="noopener">
+                <img src="assets/img/games/lengbiaort-tienlen-800.webp" srcset="assets/img/games/lengbiaort-tienlen-800.webp 800w, assets/img/games/lengbiaort-tienlen.webp 1600w" sizes="(max-width: 1024px) 90vw, 520px" width="1600" height="900" loading="lazy" decoding="async" alt="A Tienlen hand in Leng Bia Ort: thirteen cards fanned in front of a 3D table with three opponents">
+              </a>
+                <a class="game-shot" href="assets/img/games/lengbiaort-home.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/games/lengbiaort-home-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Leng Bia Ort home screen with the choice of card games">
+                </a>
+                <a class="game-shot" href="assets/img/games/lengbiaort-pok.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/games/lengbiaort-pok-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="A six-player round of Pok in Leng Bia Ort">
+                </a>
+                <a class="game-shot" href="assets/img/games/lengbiaort-kontail.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/games/lengbiaort-kontail-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="A four-player round of Kontail in Leng Bia Ort">
+                </a>
+            </div>
+            <div class="game-links">
+              <a class="link-pill solid" href="https://leng-bia-ort.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Play Leng Bia Ort">
+                <svg aria-hidden="true"><use href="#i-play"/></svg>Play now<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="game-card" data-reveal style="--reveal-delay:120ms" id="g-khmerempirekart">
+            <div class="game-head">
+              <img class="game-logo" src="assets/img/games/khmerempirekart-icon.webp" width="76" height="76" loading="lazy" decoding="async" alt="Khmer Empire Kart logo">
+              <div>
+                <span class="game-kind">Kart racing · 3D</span>
+                <h3>Khmer Empire Kart</h3>
+              </div>
+            </div>
+            <p class="game-summary">
+              A 3D kart racer set around Angkor. Pick one of eight Khmer kings and queens, then race
+              three laps against seven rivals — drift for boosts, collect gold, and use the Royal rush,
+              Lotus shield and Gong blast power-ups. Three speed classes, from 100 to 200 cc.
+            </p>
+            <div class="game-shots">
+              <a class="game-shot is-lead" href="assets/img/games/khmerempirekart-home.webp" target="_blank" rel="noopener">
+                <img src="assets/img/games/khmerempirekart-home-800.webp" srcset="assets/img/games/khmerempirekart-home-800.webp 800w, assets/img/games/khmerempirekart-home.webp 1600w" sizes="(max-width: 1024px) 90vw, 520px" width="1600" height="900" loading="lazy" decoding="async" alt="Khmer Empire Kart title screen: a crowned king in a golden naga kart in front of Angkor Wat">
+              </a>
+                <a class="game-shot" href="assets/img/games/khmerempirekart-start.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/games/khmerempirekart-start-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Eight karts leaving the start line in Khmer Empire Kart">
+                </a>
+                <a class="game-shot" href="assets/img/games/khmerempirekart-boost.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/games/khmerempirekart-boost-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Karts boosting along the Angkor circuit">
+                </a>
+                <a class="game-shot" href="assets/img/games/khmerempirekart-garage.webp" target="_blank" rel="noopener">
+                  <img src="assets/img/games/khmerempirekart-garage-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="The royal garage, where players choose a racer">
+                </a>
+            </div>
+            <div class="game-links">
+              <a class="link-pill solid" href="https://khmerempirekart.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Play Khmer Empire Kart">
+                <svg aria-hidden="true"><use href="#i-play"/></svg>Play now<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ PUBLIC WORK ========================= -->
     <section class="section work" id="work" data-section="Projects">
       <div class="wrap">
         <div class="section-head">
           <div data-reveal>
-            <span class="section-number">03 / Public work</span>
+            <span class="section-number">04 / Public work</span>
             <h2>Projects,<br>live from GitHub.</h2>
           </div>
           <p class="section-copy" data-reveal style="--reveal-delay:120ms">
@@ -641,7 +731,7 @@
       <div class="wrap">
         <div class="contact-card" data-reveal="scale">
           <div>
-            <span class="section-number">04 / Contact</span>
+            <span class="section-number">05 / Contact</span>
             <h2>Have an idea worth building?</h2>
           </div>
           <div class="contact-side">
@@ -744,6 +834,6 @@
     <p class="assistant-foot">Answers are generated on your device from a profile knowledge base. Nothing you type leaves the browser.</p>
   </section>
 
-  <script src="./assets/js/site.js?v=20260902" defer></script>
+  <script src="./assets/js/site.js?v=20261226" defer></script>
 </body>
 </html>

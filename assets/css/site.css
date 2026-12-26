@@ -726,6 +726,48 @@ h2 {
 .visual-metric span { display: block; margin-top: 3px; color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 
 /* ==========================================================================
+   9b. Games
+   ========================================================================== */
+.game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+.game-card {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: border-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+.game-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+.game-head { display: flex; align-items: center; gap: clamp(13px, 1.6vw, 18px); }
+.game-logo {
+  flex: 0 0 auto; width: clamp(60px, 6vw, 76px); height: clamp(60px, 6vw, 76px);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 78%, transparent);
+  border-radius: 18px; background: var(--surface-raised); object-fit: cover;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.game-kind { display: block; margin-bottom: 7px; font-family: var(--mono); font-size: 11.5px; color: var(--primary-text); letter-spacing: .06em; }
+.game-card h3 {
+  margin: 0;
+  font-family: var(--display); font-size: clamp(27px, 2.7vw, 38px);
+  font-weight: 800; font-stretch: 90%; letter-spacing: -.04em; line-height: .95;
+  text-transform: uppercase;
+}
+.game-summary { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.7; }
+
+/* One lead shot over three thumbnails. margin-top: auto keeps the galleries of
+   neighbouring cards level when their descriptions wrap differently. */
+.game-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto; }
+.game-shot {
+  display: block; overflow: hidden; aspect-ratio: 16 / 9;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2);
+  transition: border-color .35s var(--ease);
+}
+.game-shot.is-lead { grid-column: 1 / -1; border-radius: var(--radius-sm); }
+.game-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.game-shot:hover { border-color: var(--primary); }
+.game-shot:hover img { transform: scale(1.03); }
+.game-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ==========================================================================
    10. Public work (GitHub)
    ========================================================================== */
 .work { position: relative; background: var(--paper-2); border-block: 1px solid var(--line); }
@@ -1028,13 +1070,27 @@ body.assistant-open .assistant-launcher { opacity: 0; pointer-events: none; tran
 @media (max-width: 1024px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .hero-card { width: min(400px, 84%); margin-inline: auto; }
-  .about-grid, .section-head, .contact-card, .flagship-item { grid-template-columns: 1fr; }
+  .about-grid, .section-head, .contact-card, .flagship-item, .game-list { grid-template-columns: 1fr; }
   .flagship-item:nth-child(even) .flagship-visual { order: 0; }
   .section-copy { margin-left: 0; }
   .repo-grid { grid-template-columns: repeat(2, 1fr); }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metric:nth-child(3) { border-left: 0; }
   .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+/* Five links, the brand and the tools do not fit one row on a tablet, so the
+   navigator button gives up its label before anything runs off the edge. */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .palette-key { width: 40px; padding: 0; justify-content: center; }
+  .palette-key span, .palette-key kbd { display: none; }
+}
+@media (min-width: 721px) and (max-width: 860px) {
+  .nav { gap: 12px; }
+  .nav-link { padding-inline: 8px; }
+  .nav-link::after { left: 8px; right: 8px; }
+  .brand { flex: 0 0 auto; }
+  .brand-name { white-space: nowrap; }
+  .brand-name small { display: none; }
 }
 @media (max-width: 720px) {
   .wrap { width: min(100% - 28px, 1200px); }

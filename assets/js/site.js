@@ -303,8 +303,8 @@
      anything before first paint. assistant.js binds itself to the
      "assistant:open" event on init, which is why the event is dispatched only
      after the script resolves. */
-  const KNOWLEDGE_SRC = "./assets/js/knowledge.js?v=20260902";
-  const ASSISTANT_SRC = "./assets/js/assistant.js?v=20260902";
+  const KNOWLEDGE_SRC = "./assets/js/knowledge.js?v=20261226";
+  const ASSISTANT_SRC = "./assets/js/assistant.js?v=20261226";
   let knowledgeLoad = null;
   let assistantLoad = null;
 
@@ -605,6 +605,7 @@
       { group: "Sections", title: "Home",     hint: "Top of the page",             icon: "arrow-up", run: () => goTo("#top") },
       { group: "Sections", title: "About",    hint: "Approach and principles",     icon: "corner",   run: () => goTo("#about") },
       { group: "Sections", title: "Flagship", hint: "The headline systems",        icon: "spark",    run: () => goTo("#flagship") },
+      { group: "Sections", title: "Games",    hint: "Playable in the browser",     icon: "play",     run: () => goTo("#games") },
       { group: "Sections", title: "Projects", hint: "Every public repository",     icon: "grid",     run: () => goTo("#work") },
       { group: "Sections", title: "Contact",  hint: "Start a conversation",        icon: "mail",     run: () => goTo("#contact") }
     ];
@@ -623,6 +624,10 @@
     });
 
     list.push(
+      { group: "Games", title: "Play Leng Bia Ort", hint: "Khmer card games on a 3D table", icon: "play", keywords: "game cards tienlen kap hai siku kontail pok oungdu",
+        run: () => window.open("https://leng-bia-ort.vercel.app", "_blank", "noopener") },
+      { group: "Games", title: "Play Khmer Empire Kart", hint: "3D kart racing around Angkor", icon: "play", keywords: "game racing race angkor",
+        run: () => window.open("https://khmerempirekart.vercel.app", "_blank", "noopener") },
       { group: "Actions", title: "Ask PhirumBot", hint: "In-browser AI assistant", icon: "spark", keywords: "chat ai bot llm assistant",
         run: openAssistant },
       { group: "Actions", title: "Toggle theme", hint: "Light and dark", icon: "moon", keywords: "dark light appearance colour color",
