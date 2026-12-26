@@ -1,32 +1,30 @@
 # Phirum Seng — personal site
 
-A fast, single-page personal profile at [sengphirum.github.io](https://sengphirum.github.io/),
+A fast personal portfolio at [sengphirum.github.io](https://sengphirum.github.io/),
 built with semantic HTML, modern CSS, and vanilla JavaScript. No framework, no package install,
 no build step.
 
 ## Highlights
 
-- **Expertise section** — six areas of IT and digitalization, each linked to the system on the page
-  that demonstrates it
-- **Headline work section** — the two flagship systems, [KNetraHub](https://sengphirum.github.io/KNetraHub/documentation)
-  and the [PLXY AI Call Center](https://sengphirum.github.io/PLXY_AICC/), joined by the
-  [DrowsyGuard MCU](https://sengphirum.github.io/PLXY_DrowsyGuard/) IoT concept and the
-  [Claude Usage Monitor](https://sengphirum.github.io/PLXY_ClaudeMonitor/) studio tool — the first
-  three with an animated, hand-drawn SVG diagram of how they actually work, and the Claude Usage
-  Monitor with a shot of its executive dashboard running in demo mode
-- **Games section** — [Leng Bia Ort](https://leng-bia-ort.vercel.app), Khmer and Southeast Asian
-  card games on 3D tables, and [Khmer Empire Kart](https://khmerempirekart.vercel.app), a 3D kart
-  racer set around Angkor, each with its logo, a short description and screenshots of real play
-- **Live GitHub portfolio** — every public repository loaded from the GitHub API, grouped by
-  focus area, with category filters, search, sorting, and a grid/list toggle
+- **Homepage** — a short overview: who, how, six areas of IT and digitalization, the headline
+  systems, two games and the latest GitHub activity
+- **A page for every project** under [`/projects/`](https://sengphirum.github.io/projects/) —
+  KNetraHub, the PLXY AI Call Center, DrowsyGuard MCU, the Claude Usage Monitor, Leng Bia Ort and
+  Khmer Empire Kart. The four systems each have an **animated walkthrough**: a diagram that follows
+  numbered steps, playing by itself on wide screens and following the scroll on phones
+- **Live grid** — packets of light routed along the hero's ruled grid; when one reaches a figure
+  under the hero, that figure lights up
+- **Page transitions** — a project's icon, name and screenshot travel from its card to its page in
+  browsers that support cross-document view transitions; others simply load the page
+- **Live GitHub portfolio** — the three latest repositories on the homepage, and every public one on
+  `/projects/`, grouped by focus area, with filters, search, sorting, and a grid/list toggle
 - **PhirumBot**, an assistant that runs entirely in the visitor's browser (see below)
 - **Quick navigator** on <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> — jump to any section,
-  project, or action; fuzzy matching includes every loaded repository
+  project page, repository, or action from anywhere on the site
 - Light and dark themes, remembered per visitor and applied before first paint
-- Restrained motion: a short scroll reveal, animated repository counters, a section rail, and a
-  scroll-progress bar
-- Fully responsive, no horizontal scroll at any width, and every animation is disabled under
-  `prefers-reduced-motion`. With scripting off, all content still renders.
+- Fully responsive, no horizontal scroll at any width. All animation stops under
+  `prefers-reduced-motion`, and any visitor can pause it from the footer. With scripting off, all
+  content still renders.
 
 ## Design system
 
@@ -34,7 +32,7 @@ Every colour is a token at the top of `assets/css/site.css`; nothing below that 
 
 | Role | Light | Dark | Used for |
 | --- | --- | --- | --- |
-| Navy surface (`.on-navy`) | `#0a1f3c` | `#0a1f3c` | Header, hero, diagrams, contact, footer |
+| Navy surface (`.on-navy`) | `#0a1f3c` | `#0a1f3c` | Header, heroes, flagship work, diagrams, contact, footer |
 | Page (`--paper`) | `#f7f9fc` | `#081322` | Background |
 | Text (`--ink`) | `#0c1d36` | `#eaf0f8` | Headings and body |
 | Action (`--primary`) | `#0b57a4` | `#5ba6ee` | Buttons and links |
@@ -70,15 +68,34 @@ index, the neural engine's grounding context, and the source chips all pick it u
 ## Layout
 
 ```
-index.html                 markup, SVG sprite, and the generated bot avatar
+index.html                 homepage
+projects/index.html        all projects, and the full GitHub grid
+projects/<name>/index.html one page per project
+sitemap.xml, robots.txt    for search engines; add new pages to the sitemap
 assets/css/site.css        design tokens, both themes, layout, motion
-assets/img/games/          game logos and screenshots; -480/-800.webp are the on-page sizes
-assets/js/knowledge.js     the profile knowledge base — edit this to teach the bot
+assets/js/shell.js         overlays every page shares: navigator, PhirumBot panel, side rail
 assets/js/site.js          theme, menu, scroll behaviour, GitHub grid, quick navigator
+assets/js/motion.js        the live grid and the walkthroughs
+assets/js/knowledge.js     the profile knowledge base — edit this to teach the bot
 assets/js/assistant.js     retrieval engine, WebLLM engine, chat UI
+assets/img/icons.svg       every icon, referenced as icons.svg#i-name
+assets/img/games/          game logos and screenshots; -480/-800.webp are the on-page sizes
+assets/img/share/          1200×630 link previews, one per project page
+assets/img/share-phirum.jpg  link preview for the homepage and /projects/
 profile-office.webp        hero portrait; -480.webp is the size for smaller screens
 profile-professional.webp  studio headshot; -440.webp is the one in the Contact section
-assets/img/share-phirum.jpg  the headshot cropped to 1200×630 for link previews
+```
+
+The header and footer are plain HTML repeated in every page, so that they work without scripting.
+A change to either has to be made in all eight files.
+
+### Editing a walkthrough
+
+Each step is a list item whose `data-on` names the parts of the diagram it lights up; those parts
+carry the same name in `data-n`. A `-` in front of a link's name reverses its direction:
+
+```html
+<li data-on="gw -fs-gw fs fs-pbx pbx">
 ```
 
 `assets/js/site.js` holds two lists worth knowing about: `EXCLUDED`, a pattern for repositories
@@ -86,7 +103,7 @@ kept off the site (coursework and this repository itself), and `FEATURED`/`TAGLI
 the headline repositories and supply a description when GitHub has none.
 
 **After editing any stylesheet or script, bump the `?v=` token** on the asset URLs in
-`index.html` and on `KNOWLEDGE_SRC` / `ASSISTANT_SRC` in `assets/js/site.js`. GitHub Pages serves those files
+every HTML file and on `KNOWLEDGE_SRC` / `ASSISTANT_SRC` in `assets/js/site.js`. GitHub Pages serves those files
 with a ten-minute cache lifetime, so a returning visitor can otherwise keep running the old CSS
 or JS well after the change went live — which looks exactly like the deploy having failed. Changing the token gives the browser a URL it has
 never seen, so the new file is fetched the moment the new HTML arrives.
@@ -96,13 +113,17 @@ never seen, so the new file is fetched the moment the new HTML arrives.
 The page is deliberately cheap to render, and a few things that look like style
 choices are really budget choices. Undoing one will cost frame rate on a phone.
 
-- **No full-page effects.** There is no animated background, grain overlay,
-  backdrop blur or pointer tracking, so scrolling never pays for a
-  viewport-sized layer. The ruled grid on navy surfaces is a static gradient.
+- **One canvas, only where it shows.** The live grid covers the hero and nothing else. It stops when
+  the hero scrolls away, when the tab is hidden and when motion is paused, and drops to half rate on
+  a device that keeps missing frames. There is no grain overlay or backdrop blur.
 - **Decorative animation stops off screen.** The SVG diagrams are declared
-  `animation-play-state: paused` and released by an `.is-live` class that
-  `site.js` toggles from an IntersectionObserver, so four cards' worth of
-  dashes, pulses and orbits are not repainting below the fold.
+  `animation-play-state: paused` and released by an `.is-live` class that `site.js` toggles from an
+  IntersectionObserver. SMIL (`<animate>`) ignores that, so do not use it.
+- **Diagram boxes pulse by outline, they never scale.** Scaling a group that contains SVG text re-lays the text
+  out on every frame; dropping that cut layout time while scrolling by two thirds.
+- **GitHub is asked once.** The repository list is kept for ten minutes per tab, so moving between
+  pages does not spend the 60 anonymous requests an hour GitHub allows. Project pages only ask when
+  the navigator opens.
 - **Geometry is measured outside the scroll handler.** Reading `offsetTop`
   inside it — after the same frame had written classes and custom properties —
   forced a synchronous layout on every scrolled frame. `measure()` is the only
@@ -125,7 +146,7 @@ choices are really budget choices. Undoing one will cost frame rate on a phone.
   requested as `media="print"` and promoted on load, with a `<noscript>`
   fallback. The families ask only for the axis ranges the design uses.
 
-Measured in September 2026, before the navy redesign, with Chromium under 4× CPU
+Measured in September 2026, before the redesign and the project pages, with Chromium under 4× CPU
 throttling: layout during scroll fell from 4.1 s to 0.45 s, main-thread blocking
 from 860 ms to 289 ms, and long tasks from 29 to 3. Under Lighthouse's mobile profile as well (slow 4G, 4× CPU, gzipped,
 median of three runs), Largest Contentful Paint fell from 1940 ms to 800 ms and
@@ -141,6 +162,8 @@ every asset with a fixed ten-minute `max-age` and offers no way to configure
 response headers. Only a custom domain behind a CDN would change it.
 
 ## Local preview
+
+Pages link to each other from the site root, so preview through a server, not by opening the files:
 
 ```bash
 python3 -m http.server 8000

@@ -41,7 +41,8 @@
       repo: "KNetraHub",
       name: "KNetraHub",
       kind: "Self-hosted infrastructure operations portal",
-      anchor: "#p-knetrahub",
+      page: "projects/knetrahub/",
+      entryPrefix: "knetra-",
       docs: links.knetraDocs.url,
       code: links.knetraRepo.url,
       stack: ["Nuxt 4", "Vue 3", "Nuxt UI 4", "Tailwind v4", "PostgreSQL", "TimescaleDB", "Docker Swarm", "Keycloak"]
@@ -51,7 +52,8 @@
       repo: "PLXY_AICC",
       name: "PLXY AI Call Center",
       kind: "Enterprise AI call centre between a telco SIP trunk and a 3CX PBX",
-      anchor: "#p-aicc",
+      page: "projects/plxy-ai-call-center/",
+      entryPrefix: "aicc-",
       docs: links.aiccDocs.url,
       code: links.aiccRepo.url,
       stack: ["Spring Boot 4", "Java 25", "Nuxt 4", "Vue Flow", "FreeSWITCH 1.10", "PostgreSQL 18", "Docker Swarm"]
@@ -61,7 +63,8 @@
       repo: "PLXY_DrowsyGuard",
       name: "DrowsyGuard MCU",
       kind: "IoT concept — camera-based driver drowsiness detection on an ESP32-S3",
-      anchor: "#p-drowsyguard",
+      page: "projects/drowsyguard-mcu/",
+      entryPrefix: "dg-",
       docs: links.dgDocs.url,
       code: links.dgRepo.url,
       stack: ["ESP-IDF", "ESP-DL", "C++", "Python", "PyTorch", "ONNX", "OpenCV YuNet"]
@@ -71,10 +74,31 @@
       repo: "PLXY_ClaudeMonitor",
       name: "Claude Usage Monitor",
       kind: "Small studio tool — a Windows desktop app for Claude usage monitoring",
-      anchor: "#p-claudemonitor",
+      page: "projects/claude-usage-monitor/",
+      entryPrefix: "cm-",
       docs: links.cmDocs.url,
       /* Proprietary — the source repository is private, so there is no code link. */
       stack: ["Python 3.12", "PySide6", "SQLAlchemy", "httpx", "pandas", "ReportLab", "PyInstaller"]
+    },
+    {
+      id: "lengbiaort",
+      repo: "leng-bia-ort",
+      name: "Leng Bia Ort",
+      kind: "Khmer and Southeast Asian card games on a 3D table",
+      page: "projects/leng-bia-ort/",
+      entryPrefix: "game-lengbiaort",
+      play: links.lboPlay.url,
+      stack: ["Tienlen", "Kap Hai", "Siku", "Kontail", "Pok", "Oungdu"]
+    },
+    {
+      id: "khmerempirekart",
+      repo: "khmerempirekart",
+      name: "Khmer Empire Kart",
+      kind: "3D kart racing around Angkor",
+      page: "projects/khmer-empire-kart/",
+      entryPrefix: "game-khmerempirekart",
+      play: links.kartPlay.url,
+      stack: ["racing", "race", "Angkor"]
     }
   ];
 
@@ -104,7 +128,7 @@
       id: "expertise",
       title: "Areas of expertise",
       tags: ["expertise", "skills", "skill", "digitalization", "digitalisation", "digital", "transformation", "it", "capabilities", "cover", "areas", "speciality", "tech stack"],
-      answer: "The work covers six areas of IT and digitalization, each shown in a working system: **infrastructure and operations** and **security and access governance** in KNetraHub; **AI and automation** in the PLXY AI Call Center and DrowsyGuard MCU; **systems integration** and **quality and delivery assurance** in the PLXY AI Call Center; and **data and management reporting** in the Claude Usage Monitor. The Expertise section of this page links each area to its system.",
+      answer: "The work covers six areas of IT and digitalization, each shown in a working system: **infrastructure and operations** and **security and access governance** in KNetraHub; **AI and automation** in the PLXY AI Call Center and DrowsyGuard MCU; **systems integration** and **quality and delivery assurance** in the PLXY AI Call Center; and **data and management reporting** in the Claude Usage Monitor. The Expertise section of the homepage links each area to its system.",
       links: [links.knetraDocs, links.aiccDocs, links.cmDocs]
     },
 
@@ -252,7 +276,7 @@
       id: "games-list",
       title: "Games",
       tags: ["game", "games", "play", "playable", "gaming", "fun", "browser game"],
-      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, a collection of six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, a 3D kart racer set around Angkor. Both have screenshots in the Games section of this page.",
+      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, a collection of six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, a 3D kart racer set around Angkor. Each has its own page here with screenshots.",
       links: [links.lboPlay, links.kartPlay]
     },
     {
@@ -275,14 +299,14 @@
       id: "projects-list",
       title: "Flagships and other builds",
       tags: ["projects", "portfolio", "work", "flagship", "achievements", "built", "list", "showcase", "best"],
-      answer: "Two flagship systems anchor the portfolio, each with its own live documentation site: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live in the Projects section of this page.",
+      answer: "Two flagship systems anchor the portfolio, each with its own live documentation site: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live on the Projects page.",
       links: [links.knetraDocs, links.aiccDocs, links.dgDocs, links.cmDocs]
     },
     {
       id: "other-work",
       title: "Other public repositories",
       tags: ["repos", "repositories", "other", "github", "more", "everything else", "public"],
-      answer: "The Projects section loads every public repository straight from the GitHub API and groups it by focus area, so it is always current. Alongside the flagships and the smaller headline builds there is work on Khmer-language AI, Wi-Fi human mapping, driver-drowsiness experiments in Python, Flutter apps, and Docker tooling. You can search, filter by tag or language, and sort by recency or stars right on the page. The Claude Usage Monitor is the one headline project you will not find in that grid — its source repository is private.",
+      answer: "The Projects page loads every public repository straight from the GitHub API and groups it by focus area, so it is always current. Alongside the flagships and the smaller headline builds there is work on Khmer-language AI, Wi-Fi human mapping, driver-drowsiness experiments in Python, Flutter apps, and Docker tooling. You can search, filter by tag or language, and sort by recency or stars right there. The Claude Usage Monitor is the one headline project you will not find in that grid — its source repository is private.",
       links: [links.github]
     },
     {
@@ -302,7 +326,7 @@
       id: "site",
       title: "About this site",
       tags: ["site", "website", "page", "built", "source", "made", "this"],
-      answer: "This page is hand-written HTML, CSS and vanilla JavaScript with no framework and no build step. Repositories are fetched live from the GitHub API, the project visuals are inline animated SVG, and every animation is disabled automatically when your system asks for reduced motion. Press Ctrl+K (⌘K on a Mac) anywhere to open the quick navigator.",
+      answer: "This site is hand-written HTML, CSS and vanilla JavaScript with no framework and no build step. Repositories are fetched live from the GitHub API, each project has its own page with an animated walkthrough of how it works, and every animation is disabled automatically when your system asks for reduced motion. You can also pause animation from the footer. Press Ctrl+K (⌘K on a Mac) anywhere to open the quick navigator.",
       links: [links.github]
     }
   ];

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="The PLXY AI Call Center answers calls from a Cambodian telco SIP trunk, runs AI voice scenarios and transfers callers to 3CX agents. Follow a call through the system and see what 844 automated checks prove.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/plxy-ai-call-center/">
+
+  <meta property="og:title" content="PLXY AI Call Center — Phirum Seng">
+  <meta property="og:description" content="The PLXY AI Call Center answers calls from a Cambodian telco SIP trunk, runs AI voice scenarios and transfers callers to 3CX agents. Follow a call through the system and see what 844 automated checks prove.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/plxy-ai-call-center.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PLXY AI Call Center: An enterprise AI call center between a Cambodian telco SIP trunk and a 3CX pool of human agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/plxy-ai-call-center/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>PLXY AI Call Center — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "PLXY AI Call Center",
+      "description": "The PLXY AI Call Center answers calls from a Cambodian telco SIP trunk, runs AI voice scenarios and transfers callers to 3CX agents. Follow a call through the system and see what 844 automated checks prove.",
+      "url": "https://sengphirum.github.io/projects/plxy-ai-call-center/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "codeRepository": "https://github.com/SengPhirum/PLXY_AICC"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PLXY AI Call Center",
+          "item": "https://sengphirum.github.io/projects/plxy-ai-call-center/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">PLXY AI Call Center</li>
+        </ol>
+        <div class="page-grid">
+          <div>
+            <p class="hero-role">Flagship · AI telephony</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/flagships/plxy-aicc.svg" width="76" height="76" style="view-transition-name:aicc-icon" alt="">
+              <h1 style="view-transition-name:aicc-title">PLXY AI Call Center</h1>
+            </div>
+            <p class="page-lead">An enterprise AI call center that answers calls from a Cambodian telco SIP trunk, follows a scenario drawn as a graph, and hands the caller to a human agent on 3CX.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://sengphirum.github.io/PLXY_AICC/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-book"/></svg>Read the documentation</a>
+              <a class="button" href="https://github.com/SengPhirum/PLXY_AICC" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-github"/></svg>View the code</a>
+            </div>
+          </div>
+          <dl class="spec-sheet">
+            <div><dt>Role</dt><dd>Architecture and build</dd></div>
+            <div><dt>Type</dt><dd>Enterprise telephony platform</dd></div>
+            <div><dt>Runs on</dt><dd>Two Docker Swarm stacks</dd></div>
+            <div><dt>Tested</dt><dd>9 August 2026 campaign</dd></div>
+            <div><dt>Source</dt><dd>Public on GitHub</dd></div>
+          </dl>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>844</dt><dd>automated checks</dd><dd>In the last full campaign</dd></div>
+        <div class="fact" data-port><dt>0</dt><dd>failures</dd><dd>Counted from the test reports</dd></div>
+        <div class="fact" data-port><dt>5+1</dt><dd>services and a shared schema</dd><dd>Each can be built alone</dd></div>
+        <div class="fact" data-port><dt>3</dt><dd>ports across the boundary</dd><dd>Between DMZ and internal network</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <div data-reveal>
+            <span class="section-label">Overview</span>
+            <h2>Scenarios drawn as graphs, run on real phone lines</h2>
+          </div>
+          <div class="prose" data-reveal>
+<p>Staff design a call in a visual studio by connecting steps into a graph. For every call, a worker runs that graph with a speech and language provider, while a voice gateway controls the phone line.</p>
+<p>The system is <strong>five separate services plus a shared scenario schema</strong>. The API checks each scenario against that schema and the worker runs from it, so the two can't silently disagree about what a scenario means.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">How it works</span>
+            <h2>Follow one call through the system</h2>
+          </div>
+        </div>
+        <div class="walk" data-walk>
+          <div class="walk-stage on-navy" aria-hidden="true">
+            <svg viewBox="0 0 420 396" role="presentation">
+              <rect x="146" y="6" width="128" height="180" rx="12" fill="none" stroke="var(--faint)" stroke-dasharray="4 5"/>
+              <text class="wt" x="284" y="182">DMZ host</text>
+              <path class="wl" data-n="telco-fs" d="M118 45 H155"/>
+              <path class="wl" data-n="fs-pbx" d="M265 45 H302"/>
+              <path class="wl" data-n="fs-gw" d="M210 68 V122"/>
+              <path class="wl" data-n="gw-worker" d="M210 168 V232"/>
+              <path class="wl" data-n="ai-worker" d="M118 255 H155"/>
+              <path class="wl" data-n="worker-api" d="M210 278 V342"/>
+              <path class="wl" data-n="studio-api" d="M118 365 H155"/>
+              <path class="wl" data-n="api-pg" d="M265 365 H302"/>
+              <text class="wt" x="220" y="99">ESL</text>
+              <text class="wt" x="220" y="212">WebSocket</text>
+              <text class="wt" x="220" y="314">REST</text>
+              <g class="wn" data-n="telco"><rect x="8" y="22" width="110" height="46" rx="8"/><text x="63" y="41.5">Telco SIP</text><text class="sub" x="63" y="58.5">trunk</text></g>
+              <g class="wn" data-n="fs"><rect x="155" y="22" width="110" height="46" rx="8"/><text x="210" y="49.5">FreeSWITCH</text></g>
+              <g class="wn" data-n="pbx"><rect x="302" y="22" width="110" height="46" rx="8"/><text x="357" y="41.5">3CX PBX</text><text class="sub" x="357" y="58.5">agents</text></g>
+              <g class="wn" data-n="gw"><rect x="155" y="122" width="110" height="46" rx="8"/><text x="210" y="149.5">Gateway</text></g>
+              <g class="wn" data-n="ai"><rect x="8" y="232" width="110" height="46" rx="8"/><text x="63" y="251.5">AI provider</text><text class="sub" x="63" y="268.5">ASR, LLM, TTS</text></g>
+              <g class="wn" data-n="worker"><rect x="155" y="232" width="110" height="46" rx="8"/><text x="210" y="259.5">Worker</text></g>
+              <g class="wn" data-n="studio"><rect x="8" y="342" width="110" height="46" rx="8"/><text x="63" y="369.5">Studio</text></g>
+              <g class="wn" data-n="api"><rect x="155" y="342" width="110" height="46" rx="8"/><text x="210" y="369.5">API</text></g>
+              <g class="wn" data-n="pg"><rect x="302" y="342" width="110" height="46" rx="8"/><text x="357" y="369.5">PostgreSQL</text></g>
+            </svg>
+          </div>
+          <ol class="walk-steps">
+            <li data-on="telco telco-fs fs">
+              <h3><button type="button">The call arrives</button></h3>
+              <p>A call from the telco SIP trunk is parked on FreeSWITCH, together with the number the caller dialled.</p>
+            </li>
+            <li data-on="fs fs-gw gw gw-worker worker">
+              <h3><button type="button">The gateway opens a session</button></h3>
+              <p>The voice gateway picks the call up over the Event Socket and opens a WebSocket session with the worker.</p>
+            </li>
+            <li data-on="worker worker-api api api-pg pg">
+              <h3><button type="button">The worker finds the scenario</button></h3>
+              <p>It asks the API which tenant and published scenario belong to the dialled number.</p>
+            </li>
+            <li data-on="ai ai-worker worker -gw-worker gw -fs-gw fs">
+              <h3><button type="button">The caller hears an answer</button></h3>
+              <p>The AI provider turns text into speech, and the gateway plays it on the line.</p>
+            </li>
+            <li data-on="gw -fs-gw fs fs-pbx pbx">
+              <h3><button type="button">The caller reaches a person</button></h3>
+              <p>When a key press selects the transfer branch, the gateway hands the live call to a 3CX extension.</p>
+            </li>
+            <li data-on="worker worker-api api api-pg pg">
+              <h3><button type="button">The outcome is recorded</button></h3>
+              <p>On hang-up, the API stores the result and the path the call took through the scenario.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Quality</span>
+            <h2>What the end-to-end tests caught</h2>
+          </div>
+        </div>
+        <dl class="notes" data-reveal>
+          <div><dt>Why they exist</dt><dd>Each service's own tests run against stand-ins for its neighbours. The end-to-end suite is the only place the real API, worker and gateway meet, on a real PostgreSQL 18 and with a simulated FreeSWITCH.</dd></div>
+          <div><dt>First defect</dt><dd>Outcomes of inbound calls were being silently discarded.</dd></div>
+          <div><dt>Second defect</dt><dd>The studio's admin page called endpoints the API had never implemented.</dd></div>
+          <div><dt>Now</dt><dd>Both are fixed and covered by regression tests. All six suites run on every pull request, and totals are generated from the test reports, not typed by hand.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Engineering</span>
+            <h2>How it is secured and deployed</h2>
+          </div>
+        </div>
+        <dl class="notes" data-reveal>
+          <div><dt>Tenant isolation</dt><dd>PostgreSQL row-level security keeps each tenant's data apart in the database itself, not only in application code.</dd></div>
+          <div><dt>Access</dt><dd>Three roles (admin, project and monitoring) can be combined, and the most permissive one applies.</dd></div>
+          <div><dt>Two stacks</dt><dd>The telephony half can sit on its own DMZ host. It runs a separate Swarm on purpose, so only three ports have to cross the boundary.</dd></div>
+          <div><dt>Secrets</dt><dd>Every credential is a Swarm secret. Nothing sensitive passes through environment variables.</dd></div>
+          <div><dt>Environments</dt><dd>Development, staging and production share the same stack files, and staging keeps its own secrets.</dd></div>
+        </dl>
+        <div class="callout" data-reveal>
+          <h3>What is not proven yet</h3>
+          <p>The tests don't cover FreeSWITCH itself, a real carrier or 3CX connection, real speech and language providers, or behaviour under load. Carrier onboarding, trunk setup, TLS and SRTP hardening and legal review are external steps. The bundled AI provider is a simulator; real ones plug into the worker.</p>
+        </div>
+        <div class="stack-row" data-reveal>
+          <h3>Built with</h3>
+          <div class="chips"><span class="chip">Spring Boot 4</span><span class="chip">Java 25</span><span class="chip">Nuxt 4</span><span class="chip">Vue Flow</span><span class="chip">FreeSWITCH 1.10</span><span class="chip">PostgreSQL 18</span><span class="chip">Docker Swarm</span><span class="chip">SIP / RTP</span></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/drowsyguard-mcu/">
+        <img class="project-icon" src="/assets/img/flagships/drowsyguard.webp" width="64" height="64" style="view-transition-name:drowsyguard-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:drowsyguard-title">DrowsyGuard MCU</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
+</body>
+</html>

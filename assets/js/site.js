@@ -1,7 +1,9 @@
 /* ==========================================================================
    site.js — theme, menu, scroll behaviour, the GitHub project grid,
    and the Ctrl/⌘+K quick navigator.
-   No framework, no build step. Every animation checks prefers-reduced-motion.
+   Runs on every page after shell.js; each block does nothing when its elements
+   are absent. Every animation checks calm(). The grid and the walkthroughs
+   live in motion.js.
    ========================================================================== */
 (function () {
   "use strict";
@@ -9,7 +11,10 @@
   const $  = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const calm = () => reduceMotion.matches;
+  /* True when the system asks for less motion, or the visitor paused it here. */
+  const calm = () => reduceMotion.matches || document.documentElement.dataset.motion === "off";
+  const BASE  = window.PS_BASE;
+  const ICONS = window.PS_ICONS;
 
   /* ---------------------------------------------------------------- theme */
   const THEME_KEY = "ps-theme";
@@ -39,6 +44,31 @@
     });
   }
 
+  /* --------------------------------------------------------------- motion */
+  const MOTION_KEY = "ps-motion";
+  const footerBase = $(".footer-base");
+  let motionToggle = null;
+  function paintMotionToggle() {
+    if (!motionToggle) return;
+    const off = root.dataset.motion === "off";
+    motionToggle.innerHTML = `<svg aria-hidden="true"><use href="${ICONS}#i-${off ? "play" : "pause"}"/></svg>${off ? "Play" : "Pause"} animation`;
+  }
+  function toggleMotion() {
+    const off = root.dataset.motion !== "off";
+    if (off) root.dataset.motion = "off"; else delete root.dataset.motion;
+    try { if (off) localStorage.setItem(MOTION_KEY, "off"); else localStorage.removeItem(MOTION_KEY); } catch (_) {}
+    paintMotionToggle();
+    document.dispatchEvent(new CustomEvent("motion:change"));
+  }
+  if (footerBase && !reduceMotion.matches) {
+    motionToggle = document.createElement("button");
+    motionToggle.type = "button";
+    motionToggle.className = "motion-toggle";
+    motionToggle.addEventListener("click", toggleMotion);
+    footerBase.appendChild(motionToggle);
+    paintMotionToggle();
+  }
+
   /* ------------------------------------------------- scroll chrome + spy */
   const header    = $("#site-header");
   const progress  = $("#progress-bar");
@@ -47,8 +77,8 @@
   const sections  = $$("[data-section]");
   const navLinks  = $$("#nav-links .nav-link");
 
-  if (rail && sections.length) {
-    rail.innerHTML = sections.map(s =>
+  if (rail && sections.length > 2) {
+    rail.innerHTML = "<i></i>" + sections.map(s =>
       `<button type="button" data-target="${s.id}" data-label="${s.dataset.section}" aria-label="Go to ${s.dataset.section}"></button>`
     ).join("");
     rail.addEventListener("click", event => {
@@ -59,6 +89,7 @@
     });
   }
   const railDots = $$("button", rail || document.createElement("div"));
+  const railLine = rail && $("i", rail);
 
   /* Geometry is measured here and nowhere else. Reading offsetTop inside the
      scroll handler — after the same frame had already written classes and
@@ -82,7 +113,10 @@
     requestAnimationFrame(() => {
       const y = window.scrollY;
 
-      if (progress) progress.style.setProperty("--progress", scrollMax > 0 ? Math.min(y / scrollMax, 1).toFixed(4) : 0);
+      const done = scrollMax > 0 ? Math.min(y / scrollMax, 1).toFixed(4) : 0;
+      if (progress) progress.style.setProperty("--progress", done);
+      // Moved directly: a custom property on the rail would restyle every dot.
+      if (railLine) railLine.style.transform = "scaleY(" + done + ")";
       if (header) header.classList.toggle("is-stuck", y > 12);
       if (toTop) toTop.classList.toggle("is-on", y > viewportH * 0.8);
 
@@ -92,7 +126,7 @@
       for (let i = 0; i < sections.length; i += 1) if (sectionTops[i] <= line) active = sections[i];
       if (active) {
         railDots.forEach(d => d.classList.toggle("is-active", d.dataset.target === active.id));
-        navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + active.id));
+        navLinks.forEach(a => a.classList.toggle("is-active", a.hasAttribute("aria-current") || a.dataset.spy === active.id));
       }
 
       // The reveal sweep is a safety net for targets the observer missed, so it
@@ -108,6 +142,24 @@
   onScroll();
 
   if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }));
+
+  /* Arriving from another page at a section. Fonts and images settle after the
+     browser has made its jump and move the section away from where it landed,
+     so line it up again once they are in, unless the visitor has moved. */
+  const arrival = window.location.hash.length > 1 ? document.getElementById(window.location.hash.slice(1)) : null;
+  let moved = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(type =>
+    window.addEventListener(type, () => { moved = true; }, { passive: true, once: true }));
+  function settleArrival() {
+    if (arrival && !moved) arrival.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  window.addEventListener("load", () => {
+    settleArrival();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      settleArrival();
+      root.classList.add("is-loaded");
+    });
+  });
 
   /* -------------------------------------------------------------- reveals */
   const pendingReveals = new Set();
@@ -157,9 +209,9 @@
   scheduleSettleSweep();
 
   /* Decorative animation runs only while it is on screen. The SVG diagrams
-     are declared paused in site.css and released by this class, so four cards' worth of dashes, pulses and orbits stop repainting
-     the moment they scroll away. */
-  const liveTargets = $$(".flagship-visual");
+     are declared paused in site.css and released by this class, so their dashes, pulses and orbits stop repainting the moment
+     they scroll away. */
+  const liveTargets = $$(".flagship-visual, .walk-stage");
   if ("IntersectionObserver" in window && liveTargets.length) {
     const liveObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle("is-live", entry.isIntersecting));
@@ -205,7 +257,7 @@
     const setMenu = open => {
       navPanel.classList.toggle("is-open", open);
       navToggle.setAttribute("aria-expanded", String(open));
-      $("use", navToggle).setAttribute("href", open ? "#i-close" : "#i-menu");
+      $("use", navToggle).setAttribute("href", ICONS + (open ? "#i-close" : "#i-menu"));
     };
     const isOpen = () => navPanel.classList.contains("is-open");
     navToggle.addEventListener("click", () => setMenu(!isOpen()));
@@ -245,8 +297,8 @@
      anything before first paint. assistant.js binds itself to the
      "assistant:open" event on init, which is why the event is dispatched only
      after the script resolves. */
-  const KNOWLEDGE_SRC = "./assets/js/knowledge.js?v=20261228";
-  const ASSISTANT_SRC = "./assets/js/assistant.js?v=20261228";
+  const KNOWLEDGE_SRC = BASE + "assets/js/knowledge.js?v=20261229";
+  const ASSISTANT_SRC = BASE + "assets/js/assistant.js?v=20261229";
   let knowledgeLoad = null;
   let assistantLoad = null;
 
@@ -310,7 +362,7 @@
     plxy_aicc:         { label: "Flagship", docs: "https://sengphirum.github.io/PLXY_AICC/" },
     plxy_drowsyguard:  { label: "IoT concept", docs: "https://sengphirum.github.io/PLXY_DrowsyGuard/" },
     /* Private source; listed so the badge and docs link apply if it is ever
-       made public. Until then the headline card is its home on this page. */
+       made public. Until then its project page is its home. */
     plxy_claudemonitor: { label: "Studio tool", docs: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" }
   };
 
@@ -359,7 +411,20 @@
     return Array.from(new Set((repo.topics || []).concat(repo.language ? [repo.language] : []).filter(Boolean)));
   }
 
+  /* The list is kept for ten minutes per tab. Moving between pages would
+     otherwise spend GitHub's 60 anonymous requests an hour on the same data. */
+  const REPO_CACHE = "ps-repos";
+  const REPO_TTL = 10 * 60 * 1000;
+  function cachedRepositories() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(REPO_CACHE));
+      return saved && Date.now() - saved.at < REPO_TTL ? saved.list : null;
+    } catch (_) { return null; }
+  }
+
   async function fetchAllRepositories() {
+    const cached = cachedRepositories();
+    if (cached) return cached;
     const all = [];
     for (let page = 1; page <= 10; page += 1) {
       const url = `https://api.github.com/users/${GITHUB_USER}/repos?type=owner&sort=updated&direction=desc&per_page=100&page=${page}`;
@@ -370,7 +435,13 @@
       all.push.apply(all, batch);
       if (batch.length < 100) break;
     }
-    return all.filter(repo => !repo.private && !repo.fork && !EXCLUDED.test(repo.name));
+    const list = all.filter(repo => !repo.private && !repo.fork && !EXCLUDED.test(repo.name)).map(repo => ({
+      name: repo.name, description: repo.description, topics: repo.topics, language: repo.language,
+      homepage: repo.homepage, html_url: repo.html_url, stargazers_count: repo.stargazers_count,
+      pushed_at: repo.pushed_at, updated_at: repo.updated_at
+    }));
+    try { sessionStorage.setItem(REPO_CACHE, JSON.stringify({ at: Date.now(), list: list })); } catch (_) {}
+    return list;
   }
 
   /* The filter row is the focus-area taxonomy — what a project is *for* —
@@ -405,7 +476,7 @@
       <div class="repo-body">
         <div class="repo-card-top">
           <h4>${escapeHTML(repo.name)}</h4>
-          <svg class="repo-arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+          <svg class="repo-arrow" width="18" height="18" aria-hidden="true"><use href="${ICONS}#i-arrow-out"/></svg>
         </div>
         ${description ? `<p class="repo-description">${escapeHTML(description)}</p>` : ""}
         ${tags.length ? `<div class="repo-tags">${tags.slice(0, 4).map(t => `<span class="repo-tag">${escapeHTML(t)}</span>`).join("")}</div>` : ""}
@@ -414,7 +485,7 @@
         <span>${repo.language ? `<i class="language-dot" aria-hidden="true"></i>${escapeHTML(repo.language)}` : "Code"}</span>
         <span class="repo-star">★ ${repo.stargazers_count}</span>
         <span>${formatDate(repo.pushed_at || repo.updated_at)}</span>
-        ${featured ? `<span class="featured-flag"><svg width="10" height="10" aria-hidden="true"><use href="#i-spark"/></svg>${escapeHTML(featured.label)}</span>` : ""}
+        ${featured ? `<span class="featured-flag"><svg width="10" height="10" aria-hidden="true"><use href="${ICONS}#i-spark"/></svg>${escapeHTML(featured.label)}</span>` : ""}
         ${homepage ? `<span class="featured-flag">docs</span>` : ""}
       </div>
     </a>`;
@@ -470,10 +541,27 @@
     if (counterObserver) counterObserver.observe(el); else runCounter(el);
   }
 
+  /* The homepage shows only the most recently updated few. */
+  function renderLatest(host) {
+    const latest = state.repositories.slice()
+      .sort((a, b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at))
+      .slice(0, 3);
+    host.setAttribute("aria-busy", "false");
+    host.innerHTML = `<div class="repo-grid">${latest.map(cardTemplate).join("")}</div>`;
+  }
+
+  let repositoriesLoad = null;
+  function loadRepositories() {
+    if (!repositoriesLoad) repositoriesLoad = initRepositories();
+    return repositoriesLoad;
+  }
+
   async function initRepositories() {
-    const container = $("#repo-content");
+    const latestHost = $("#repo-latest");
+    const container = $("#repo-content") || latestHost;
     try {
       state.repositories = await fetchAllRepositories();
+      if (latestHost) renderLatest(latestHost);
       buildFilters();
       renderRepositories();
       const stars = state.repositories.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
@@ -523,7 +611,8 @@
     });
   });
 
-  initRepositories();
+  /* Project pages have no grid, so they fetch only if the navigator opens. */
+  if ($("#repo-content, #repo-latest")) loadRepositories();
 
   /* ==========================================================================
      Quick navigator (Ctrl / ⌘ + K)
@@ -539,43 +628,48 @@
   let cursor = 0;
   let lastFocused = null;
 
-  function icon(name) { return `<span class="pi-icon"><svg aria-hidden="true"><use href="#i-${name}"/></svg></span>`; }
+  function icon(name) { return `<span class="pi-icon"><svg aria-hidden="true"><use href="${ICONS}#i-${name}"/></svg></span>`; }
+
+  function visit(path) { window.location.href = BASE + path; }
 
   function baseCommands() {
     const list = [
-      { group: "Sections", title: "Home",     hint: "Top of the page",             icon: "arrow-up", run: () => goTo("#top") },
+      { group: "Sections", title: "Home",     hint: "Top of the homepage",         icon: "arrow-up", run: () => goTo("#top") },
       { group: "Sections", title: "About",    hint: "Approach and principles",     icon: "corner",   run: () => goTo("#about") },
       { group: "Sections", title: "Expertise", hint: "IT and digitalization areas", icon: "check",   run: () => goTo("#expertise") },
       { group: "Sections", title: "Flagship", hint: "The headline systems",        icon: "spark",    run: () => goTo("#flagship") },
       { group: "Sections", title: "Games",    hint: "Playable in the browser",     icon: "play",     run: () => goTo("#games") },
-      { group: "Sections", title: "Projects", hint: "Every public repository",     icon: "grid",     run: () => goTo("#work") },
-      { group: "Sections", title: "Contact",  hint: "Start a conversation",        icon: "mail",     run: () => goTo("#contact") }
+      { group: "Sections", title: "Contact",  hint: "Start a conversation",        icon: "mail",     run: () => goTo("#contact") },
+      { group: "Project pages", title: "All projects", hint: "Every project and public repository", icon: "grid", keywords: "repositories github index",
+        run: () => visit("projects/") }
     ];
 
     (window.PHIRUM ? window.PHIRUM.projects : []).forEach(project => {
       list.push({
-        group: "Headline work", title: project.name, hint: project.kind, icon: "spark",
-        keywords: project.repo + " " + project.stack.join(" "),
-        run: () => goTo(project.anchor)
+        group: "Project pages", title: project.name, hint: project.kind, icon: project.play ? "play" : "spark",
+        keywords: [project.repo].concat(project.stack || []).join(" "),
+        run: () => visit(project.page)
       });
-      list.push({
-        group: "Headline work", title: project.name + " — documentation", hint: project.docs.replace(/^https?:\/\//, ""), icon: "book",
+      if (project.docs) list.push({
+        group: "Documentation", title: project.name + " — documentation", hint: project.docs.replace(/^https?:\/\//, ""), icon: "book",
         keywords: "docs documentation " + project.repo,
         run: () => window.open(project.docs, "_blank", "noopener")
+      });
+      if (project.play) list.push({
+        group: "Games", title: "Play " + project.name, hint: project.play.replace(/^https?:\/\//, ""), icon: "play", keywords: "game",
+        run: () => window.open(project.play, "_blank", "noopener")
       });
     });
 
     list.push(
-      { group: "Games", title: "Play Leng Bia Ort", hint: "Khmer card games on a 3D table", icon: "play", keywords: "game cards tienlen kap hai siku kontail pok oungdu",
-        run: () => window.open("https://leng-bia-ort.vercel.app", "_blank", "noopener") },
-      { group: "Games", title: "Play Khmer Empire Kart", hint: "3D kart racing around Angkor", icon: "play", keywords: "game racing race angkor",
-        run: () => window.open("https://khmerempirekart.vercel.app", "_blank", "noopener") },
       { group: "Actions", title: "Ask PhirumBot", hint: "In-browser AI assistant", icon: "spark", keywords: "chat ai bot llm assistant",
         run: openAssistant },
       { group: "Actions", title: "Toggle theme", hint: "Light and dark", icon: "moon", keywords: "dark light appearance colour color",
         run: () => themeToggle && themeToggle.click() },
       { group: "Actions", title: "Copy email address", hint: "sengphirum143@gmail.com", icon: "copy", keywords: "mail contact address",
-        run: () => { if (copyEmail) { goTo("#contact"); copyEmail.click(); } } },
+        run: () => { if (copyEmail) { goTo("#contact"); copyEmail.click(); } else navigator.clipboard.writeText("sengphirum143@gmail.com").catch(() => {}); } },
+      { group: "Actions", title: "Pause or play animation", hint: "Remembered on this device", icon: "pause", keywords: "motion animation stop reduce",
+        run: toggleMotion },
       { group: "Actions", title: "Email Phirum", hint: "sengphirum143@gmail.com", icon: "mail", keywords: "contact hire write",
         run: () => { window.location.href = "mailto:sengphirum143@gmail.com"; } },
       { group: "Elsewhere", title: "GitHub", hint: "github.com/SengPhirum", icon: "github", keywords: "code repositories source",
@@ -588,7 +682,8 @@
 
   function goTo(hash) {
     const target = document.querySelector(hash);
-    if (target) target.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+    if (!target) visit(hash);
+    else target.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
   }
 
   commands = baseCommands();
@@ -596,7 +691,7 @@
   let repoList = [];
 
   function rebuildCommands() {
-    const featuredRepos = new Set((window.PHIRUM ? window.PHIRUM.projects : []).map(p => p.repo.toLowerCase()));
+    const featuredRepos = new Set((window.PHIRUM ? window.PHIRUM.projects : []).map(p => (p.repo || "").toLowerCase()));
     const repoCommands = repoList
       .filter(repo => !featuredRepos.has(repo.name.toLowerCase()))
       .map(repo => ({
@@ -667,6 +762,7 @@
   function openPalette() {
     if (!paletteEl) return;
     loadKnowledge().catch(() => {});
+    loadRepositories();
     lastFocused = document.activeElement;
     paletteEl.hidden = false;
     requestAnimationFrame(() => paletteEl.classList.add("is-open"));
