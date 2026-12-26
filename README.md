@@ -12,6 +12,9 @@ no build step.
   [Claude Usage Monitor](https://sengphirum.github.io/PLXY_ClaudeMonitor/) studio tool — the first
   three with an animated, hand-drawn SVG diagram of how they actually work, and the Claude Usage
   Monitor with a shot of its executive dashboard running in demo mode
+- **Games section** — [Leng Bia Ort](https://leng-bia-ort.vercel.app), Khmer and Southeast Asian
+  card games on 3D tables, and [Khmer Empire Kart](https://khmerempirekart.vercel.app), a 3D kart
+  racer set around Angkor, each with its logo, a short description and screenshots of real play
 - **Live GitHub portfolio** — every public repository loaded from the GitHub API, grouped by
   focus area, with category filters, search, sorting, and a grid/list toggle
 - **PhirumBot**, an assistant that runs entirely in the visitor's browser (see below)
@@ -51,6 +54,7 @@ index, the neural engine's grounding context, and the source chips all pick it u
 ```
 index.html                 markup, SVG sprite, and the generated bot avatar
 assets/css/site.css        design tokens, both themes, layout, motion
+assets/img/games/          game logos and screenshots; -480/-800.webp are the on-page sizes
 assets/js/knowledge.js     the profile knowledge base — edit this to teach the bot
 assets/js/site.js          theme, motion, scroll behaviour, GitHub grid, quick navigator
 assets/js/assistant.js     retrieval engine, WebLLM engine, chat UI

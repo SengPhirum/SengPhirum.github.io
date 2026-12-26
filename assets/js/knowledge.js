@@ -17,6 +17,8 @@
     dgRepo:     { label: "DrowsyGuard repo", url: "https://github.com/SengPhirum/PLXY_DrowsyGuard" },
     cmDocs:     { label: "ClaudeMonitor docs", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" },
     cmDownload: { label: "ClaudeMonitor download", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/DOWNLOADS/" },
+    lboPlay:    { label: "Play Leng Bia Ort", url: "https://leng-bia-ort.vercel.app" },
+    kartPlay:   { label: "Play Khmer Empire Kart", url: "https://khmerempirekart.vercel.app" },
     github:     { label: "GitHub", url: "https://github.com/SengPhirum" },
     linkedin:   { label: "LinkedIn", url: "https://www.linkedin.com/in/phirum-seng/" },
     email:      { label: "Email", url: "mailto:sengphirum143@gmail.com" }
@@ -237,12 +239,35 @@
       links: [links.cmDocs, links.cmDownload]
     },
 
+    /* ------------------------------ Games ------------------------------- */
+    {
+      id: "games-list",
+      title: "Games",
+      tags: ["game", "games", "play", "playable", "gaming", "fun", "browser game"],
+      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, a collection of six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, a 3D kart racer set around Angkor. Both have screenshots in the Games section of this page.",
+      links: [links.lboPlay, links.kartPlay]
+    },
+    {
+      id: "game-lengbiaort",
+      title: "Leng Bia Ort — card games",
+      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "tienlen", "kap hai", "siku", "kontail", "pok", "oungdu"],
+      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu** — played around a 3D table. It works offline against computer opponents with 2–9 players, or online with friends while AI players fill the empty seats. The interface is in Khmer and English.",
+      links: [links.lboPlay]
+    },
+    {
+      id: "game-khmerempirekart",
+      title: "Khmer Empire Kart — kart racing",
+      tags: ["kart", "khmerempirekart", "empire", "racing", "race", "racer", "angkor", "drift", "grand prix"],
+      answer: "Khmer Empire Kart is a 3D kart racer in the browser, set around Angkor. Pick one of eight Khmer kings and queens and race three laps against seven rivals. Drifting builds boosts, gold coins add speed, and there are three power-ups — **Royal rush, Lotus shield and Gong blast**. Three speed classes run from 100 cc, with the most steering help, to 200 cc.",
+      links: [links.kartPlay]
+    },
+
     /* ------------------------------ Meta -------------------------------- */
     {
       id: "projects-list",
       title: "Flagships and other builds",
       tags: ["projects", "portfolio", "work", "flagship", "achievements", "built", "list", "showcase", "best"],
-      answer: "Two flagship systems anchor the portfolio, each with its own live documentation site: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. Beyond those, every public repository on GitHub is listed live in the Projects section of this page.",
+      answer: "Two flagship systems anchor the portfolio, each with its own live documentation site: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live in the Projects section of this page.",
       links: [links.knetraDocs, links.aiccDocs, links.dgDocs, links.cmDocs]
     },
     {
@@ -278,6 +303,7 @@
     "What is KNetraHub?",
     "How does DrowsyGuard detect drowsiness?",
     "What is the Claude Usage Monitor?",
+    "What games can I play?",
     "What are the QA numbers for the AI Call Center?",
     "What is your tech stack?",
     "How do I get in touch?",
