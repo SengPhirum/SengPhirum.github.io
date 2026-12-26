@@ -359,7 +359,7 @@ h1 {
   border: 1px solid var(--line-strong); border-radius: var(--radius);
   background: var(--paper-2);
 }
-.portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 66% 30%; }
+.portrait { display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 62% 40%; }
 .nameplate { padding: 18px 20px 20px; border-top: 3px solid var(--accent); }
 .nameplate b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .nameplate span { display: block; color: var(--muted); font-size: 14.5px; }
@@ -659,7 +659,8 @@ h2 {
 .metric-value { display: block; font-size: clamp(32px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .metric-label { display: block; margin-top: 6px; color: var(--faint); font-size: 15px; }
 
-.contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px 64px; align-items: end; }
+.contact-grid { display: grid; grid-template-columns: 220px 1fr 1.05fr; gap: 30px 48px; align-items: center; }
+.contact-photo { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .contact-side p { margin: 0 0 24px; color: var(--muted); font-size: 17px; line-height: 1.65; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -852,6 +853,7 @@ body.assistant-open .assistant-launcher { opacity: 0; pointer-events: none; tran
 }
 @media (max-width: 1024px) {
   .section-head, .contact-grid, .flagship-item, .game-list { grid-template-columns: 1fr; }
+  .contact-photo { width: 148px; }
   .flagship-aside { position: static; }
   .flagship-visual { min-height: 0; }
   .repo-grid { grid-template-columns: repeat(2, 1fr); }
