@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="Khmer Empire Kart is a 3D kart racing game in the browser, set around Angkor, with eight Khmer kings and queens, three power-ups and three speed classes. See screenshots and play.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/khmer-empire-kart/">
+
+  <meta property="og:title" content="Khmer Empire Kart — Phirum Seng">
+  <meta property="og:description" content="Khmer Empire Kart is a 3D kart racing game in the browser, set around Angkor, with eight Khmer kings and queens, three power-ups and three speed classes. See screenshots and play.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/khmer-empire-kart.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khmer Empire Kart: A 3D kart race around Angkor with eight Khmer kings and queens, drifting and power-ups.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/khmer-empire-kart/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Khmer Empire Kart — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "name": "Khmer Empire Kart",
+      "description": "Khmer Empire Kart is a 3D kart racing game in the browser, set around Angkor, with eight Khmer kings and queens, three power-ups and three speed classes. See screenshots and play.",
+      "url": "https://sengphirum.github.io/projects/khmer-empire-kart/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "gamePlatform": "Web browser",
+      "genre": "Racing game"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Khmer Empire Kart",
+          "item": "https://sengphirum.github.io/projects/khmer-empire-kart/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">Khmer Empire Kart</li>
+        </ol>
+        <div class="page-grid is-media">
+          <div>
+            <p class="hero-role">Kart racing · 3D</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/games/khmerempirekart-icon.webp" width="76" height="76" style="view-transition-name:khmerempirekart-icon" alt="">
+              <h1 style="view-transition-name:khmerempirekart-title">Khmer Empire Kart</h1>
+            </div>
+            <p class="page-lead">A 3D kart race around Angkor. Pick one of eight Khmer kings and queens, drift for speed and use power-ups to win.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://khmerempirekart.vercel.app" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-play"/></svg>Play now</a>
+            </div>
+          </div>
+          <a class="hero-shot trace" href="/assets/img/games/khmerempirekart-home.webp" target="_blank" rel="noopener" style="view-transition-name:khmerempirekart-shot"><img src="/assets/img/games/khmerempirekart-home-800.webp" srcset="/assets/img/games/khmerempirekart-home-800.webp 800w, /assets/img/games/khmerempirekart-home.webp 1600w" sizes="(max-width: 1024px) 94vw, 600px" width="1600" height="900" fetchpriority="high" decoding="async" alt="Khmer Empire Kart title screen: a crowned king in a golden naga kart in front of Angkor Wat"></a>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>8</dt><dd>racers</dd><dd>Khmer kings and queens</dd></div>
+        <div class="fact" data-port><dt>3</dt><dd>laps</dd><dd>Against seven rivals</dd></div>
+        <div class="fact" data-port><dt>3</dt><dd>speed classes</dd><dd>From 100 to 200 cc</dd></div>
+        <div class="fact" data-port><dt>0</dt><dd>installs</dd><dd>Runs in the browser</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">How it plays</span>
+            <h2>Drift, collect, overtake</h2>
+          </div>
+        </div>
+        <ul class="tiles" data-reveal>
+          <li><h3>Drift for a boost</h3><p>Holding a drift through a corner builds up a burst of speed.</p></li>
+          <li><h3>Collect gold</h3><p>Gold coins along the track make the kart faster.</p></li>
+          <li><h3>Pick a speed class</h3><p>Start at 100 cc, which gives the most steering help, and work up to 200 cc.</p></li>
+        </ul>
+        <div class="stack-row" data-reveal>
+          <h3>Power-ups</h3>
+          <div class="chips"><span class="chip">Royal rush</span><span class="chip">Lotus shield</span><span class="chip">Gong blast</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Screenshots</span>
+            <h2>Around the circuit</h2>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/khmerempirekart-home.webp" target="_blank" rel="noopener"><img src="/assets/img/games/khmerempirekart-home-800.webp" srcset="/assets/img/games/khmerempirekart-home-800.webp 800w, /assets/img/games/khmerempirekart-home.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="Khmer Empire Kart title screen with a crowned king in a golden naga kart"></a>
+            <figcaption>The title screen, in front of Angkor Wat</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/khmerempirekart-start.webp" target="_blank" rel="noopener"><img src="/assets/img/games/khmerempirekart-start-480.webp" srcset="/assets/img/games/khmerempirekart-start-480.webp 480w, /assets/img/games/khmerempirekart-start.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="Eight karts leaving the start line in Khmer Empire Kart"></a>
+            <figcaption>Eight karts at the start</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/khmerempirekart-boost.webp" target="_blank" rel="noopener"><img src="/assets/img/games/khmerempirekart-boost-480.webp" srcset="/assets/img/games/khmerempirekart-boost-480.webp 480w, /assets/img/games/khmerempirekart-boost.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="Karts boosting along the Angkor circuit"></a>
+            <figcaption>Boosting along the circuit</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/khmerempirekart-garage.webp" target="_blank" rel="noopener"><img src="/assets/img/games/khmerempirekart-garage-480.webp" srcset="/assets/img/games/khmerempirekart-garage-480.webp 480w, /assets/img/games/khmerempirekart-garage.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="The royal garage, where players choose a racer"></a>
+            <figcaption>The royal garage</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/knetrahub/">
+        <img class="project-icon" src="/assets/img/flagships/knetrahub.svg" width="64" height="64" style="view-transition-name:knetrahub-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:knetrahub-title">KNetraHub</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
+</body>
+</html>

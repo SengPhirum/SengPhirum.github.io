@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="Leng Bia Ort is a browser collection of six Khmer and Southeast Asian card games on 3D tables: Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu. See screenshots and play.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/leng-bia-ort/">
+
+  <meta property="og:title" content="Leng Bia Ort — Phirum Seng">
+  <meta property="og:description" content="Leng Bia Ort is a browser collection of six Khmer and Southeast Asian card games on 3D tables: Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu. See screenshots and play.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/leng-bia-ort.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Leng Bia Ort: Six Khmer and Southeast Asian card games around a 3D table, offline or online with friends.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/leng-bia-ort/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Leng Bia Ort — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "name": "Leng Bia Ort",
+      "description": "Leng Bia Ort is a browser collection of six Khmer and Southeast Asian card games on 3D tables: Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu. See screenshots and play.",
+      "url": "https://sengphirum.github.io/projects/leng-bia-ort/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "gamePlatform": "Web browser",
+      "genre": "Card game",
+      "inLanguage": [
+        "km",
+        "en"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Leng Bia Ort",
+          "item": "https://sengphirum.github.io/projects/leng-bia-ort/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">Leng Bia Ort</li>
+        </ol>
+        <div class="page-grid is-media">
+          <div>
+            <p class="hero-role">Card games · 3D tables</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/games/lengbiaort-icon.webp" width="76" height="76" style="view-transition-name:lengbiaort-icon" alt="">
+              <h1 style="view-transition-name:lengbiaort-title">Leng Bia Ort</h1>
+            </div>
+            <p class="page-lead">Six Khmer and Southeast Asian card games around a 3D table. Play offline against the computer, or online with friends.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://leng-bia-ort.vercel.app" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-play"/></svg>Play now</a>
+            </div>
+          </div>
+          <a class="hero-shot trace" href="/assets/img/games/lengbiaort-tienlen.webp" target="_blank" rel="noopener" style="view-transition-name:lengbiaort-shot"><img src="/assets/img/games/lengbiaort-tienlen-800.webp" srcset="/assets/img/games/lengbiaort-tienlen-800.webp 800w, /assets/img/games/lengbiaort-tienlen.webp 1600w" sizes="(max-width: 1024px) 94vw, 600px" width="1600" height="900" fetchpriority="high" decoding="async" alt="A Tienlen hand in Leng Bia Ort: thirteen cards fanned in front of a 3D table with three opponents"></a>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>6</dt><dd>card games</dd><dd>In one place</dd></div>
+        <div class="fact" data-port><dt>2–9</dt><dd>players</dd><dd>Offline, against the computer</dd></div>
+        <div class="fact" data-port><dt>2</dt><dd>languages</dd><dd>Khmer and English</dd></div>
+        <div class="fact" data-port><dt>0</dt><dd>installs</dd><dd>Runs in the browser</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Ways to play</span>
+            <h2>Fill a table, with or without friends</h2>
+          </div>
+        </div>
+        <ul class="tiles" data-reveal>
+          <li><h3>Offline</h3><p>Play against computer opponents, with 2 to 9 players at the table.</p></li>
+          <li><h3>Online with friends</h3><p>Share a table with friends. AI players take any empty seats, so a game can always start.</p></li>
+          <li><h3>In Khmer or English</h3><p>The whole interface is available in both languages.</p></li>
+        </ul>
+        <div class="stack-row" data-reveal>
+          <h3>Games included</h3>
+          <div class="chips"><span class="chip">Tienlen</span><span class="chip">Kap Hai</span><span class="chip">Siku</span><span class="chip">Kontail</span><span class="chip">Pok</span><span class="chip">Oungdu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Screenshots</span>
+            <h2>At the table</h2>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/lengbiaort-tienlen.webp" target="_blank" rel="noopener"><img src="/assets/img/games/lengbiaort-tienlen-800.webp" srcset="/assets/img/games/lengbiaort-tienlen-800.webp 800w, /assets/img/games/lengbiaort-tienlen.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="A Tienlen hand in Leng Bia Ort with three opponents around a 3D table"></a>
+            <figcaption>Tienlen, with thirteen cards in hand</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/lengbiaort-home.webp" target="_blank" rel="noopener"><img src="/assets/img/games/lengbiaort-home-480.webp" srcset="/assets/img/games/lengbiaort-home-480.webp 480w, /assets/img/games/lengbiaort-home.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="Leng Bia Ort home screen with the choice of card games"></a>
+            <figcaption>Choosing a game</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/lengbiaort-pok.webp" target="_blank" rel="noopener"><img src="/assets/img/games/lengbiaort-pok-480.webp" srcset="/assets/img/games/lengbiaort-pok-480.webp 480w, /assets/img/games/lengbiaort-pok.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="A six-player round of Pok in Leng Bia Ort"></a>
+            <figcaption>A six-player round of Pok</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/lengbiaort-kontail.webp" target="_blank" rel="noopener"><img src="/assets/img/games/lengbiaort-kontail-480.webp" srcset="/assets/img/games/lengbiaort-kontail-480.webp 480w, /assets/img/games/lengbiaort-kontail.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="A four-player round of Kontail in Leng Bia Ort"></a>
+            <figcaption>Four players in Kontail</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/khmer-empire-kart/">
+        <img class="project-icon" src="/assets/img/games/khmerempirekart-icon.webp" width="64" height="64" style="view-transition-name:khmerempirekart-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:khmerempirekart-title">Khmer Empire Kart</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
+</body>
+</html>

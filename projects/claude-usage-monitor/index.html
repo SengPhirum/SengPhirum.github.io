@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="The Claude Organization Usage Monitor is a read-only Windows app for tracking Claude adoption, scoring usage transparently and exporting management reports in seven formats.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/claude-usage-monitor/">
+
+  <meta property="og:title" content="Claude Usage Monitor — Phirum Seng">
+  <meta property="og:description" content="The Claude Organization Usage Monitor is a read-only Windows app for tracking Claude adoption, scoring usage transparently and exporting management reports in seven formats.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/claude-usage-monitor.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Claude Usage Monitor: A Windows desktop app that shows the owners of a Claude organization who is actually using it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/claude-usage-monitor/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Claude Usage Monitor — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Claude Usage Monitor",
+      "description": "The Claude Organization Usage Monitor is a read-only Windows app for tracking Claude adoption, scoring usage transparently and exporting management reports in seven formats.",
+      "url": "https://sengphirum.github.io/projects/claude-usage-monitor/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "BusinessApplication"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude Usage Monitor",
+          "item": "https://sengphirum.github.io/projects/claude-usage-monitor/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">Claude Usage Monitor</li>
+        </ol>
+        <div class="page-grid">
+          <div>
+            <p class="hero-role">Studio tool</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/flagships/claudemonitor.svg" width="76" height="76" style="view-transition-name:claudemonitor-icon" alt="">
+              <h1 style="view-transition-name:claudemonitor-title">Claude Usage Monitor</h1>
+            </div>
+            <p class="page-lead">A Windows desktop app that shows the owners of a Claude organization who is actually using it, with a score they can explain and reports they can send.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://sengphirum.github.io/PLXY_ClaudeMonitor/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-book"/></svg>Read the documentation</a>
+              <a class="button" href="https://sengphirum.github.io/PLXY_ClaudeMonitor/DOWNLOADS/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-download"/></svg>Download for Windows</a>
+            </div>
+          </div>
+          <dl class="spec-sheet">
+            <div><dt>Role</dt><dd>PLXY founder and product owner</dd></div>
+            <div><dt>Version</dt><dd>1.0.0</dd></div>
+            <div><dt>Platform</dt><dd>Windows 10 and 11</dd></div>
+            <div><dt>Access</dt><dd>Read-only</dd></div>
+            <div><dt>Source</dt><dd>Private; documentation is public</dd></div>
+          </dl>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>7</dt><dd>export formats</dd><dd>All from one snapshot</dd></div>
+        <div class="fact" data-port><dt>168</dt><dd>automated tests</dd><dd>Passing on every build</dd></div>
+        <div class="fact" data-port><dt>4</dt><dd>official Anthropic APIs</dd><dd>Plus official CSV exports</dd></div>
+        <div class="fact" data-port><dt>0</dt><dd>accounts modified</dd><dd>Monitoring only</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <div data-reveal>
+            <span class="section-label">Overview</span>
+            <h2>The question every rollout gets asked</h2>
+          </div>
+          <div class="prose" data-reveal>
+<p>After an organization buys Claude seats, someone asks: <strong>who is actually using this?</strong> This app answers with dashboards, alerts and reports that a manager can defend line by line.</p>
+<p>It reads only official Anthropic APIs and official CSV exports. There is no scraping and no browser automation, and it never touches conversations, prompts or files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <figure class="shot-wide" data-reveal>
+          <img src="/assets/img/flagships/claudemonitor-dashboard.webp" width="1600" height="773" loading="lazy" decoding="async" alt="The executive dashboard of the Claude Usage Monitor, with usage charts and summary figures">
+          <figcaption>The executive dashboard in Demo Mode, which uses an anonymized, synthetic organization.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">How it works</span>
+            <h2>From usage data to a report</h2>
+          </div>
+        </div>
+        <div class="walk" data-walk>
+          <div class="walk-stage on-navy" aria-hidden="true">
+            <svg viewBox="0 0 420 440" role="presentation">
+              <path class="wl" data-n="src-probe" d="M40 48 V88"/>
+              <path class="wl" data-n="src-probe" d="M125 48 V88"/>
+              <path class="wl" data-n="src-probe" d="M210 48 V88"/>
+              <path class="wl" data-n="src-probe" d="M295 48 V88"/>
+              <path class="wl" data-n="src-probe" d="M380 48 V88"/>
+              <path class="wl" data-n="probe-index" d="M105 142 V182"/>
+              <path class="wl" data-n="index-alerts" d="M204 239 H216"/>
+              <path class="wl" data-n="index-snap" d="M105 296 V328"/>
+              <path class="wl" data-n="snap-files" d="M210 370 V398"/>
+              <g class="wn" data-n="src"><rect x="0" y="8" width="80" height="40" rx="8"/><text class="sub" x="40" y="32.5">Analytics</text></g>
+              <g class="wn" data-n="src"><rect x="85" y="8" width="80" height="40" rx="8"/><text class="sub" x="125" y="32.5">Claude Code</text></g>
+              <g class="wn" data-n="src"><rect x="170" y="8" width="80" height="40" rx="8"/><text class="sub" x="210" y="32.5">Cost</text></g>
+              <g class="wn" data-n="src"><rect x="255" y="8" width="80" height="40" rx="8"/><text class="sub" x="295" y="32.5">Users</text></g>
+              <g class="wn" data-n="src"><rect x="340" y="8" width="80" height="40" rx="8"/><text class="sub" x="380" y="32.5">CSV</text></g>
+              <g class="wn" data-n="probe"><rect x="0" y="88" width="420" height="54" rx="8"/><text x="210" y="111.5">Availability check</text><text class="sub" x="210" y="128.5">available, or unavailable with the reason</text></g>
+              <g class="wn" data-n="index"><rect x="0" y="182" width="204" height="114" rx="8"/><text x="102" y="207">Weighted Usage Index</text><rect class="track" x="18" y="224" width="168" height="8" rx="4"/><rect class="fill" x="18" y="224" width="132" height="8" rx="4"/><rect class="track" x="18" y="244" width="168" height="8" rx="4"/><rect class="fill" x="18" y="244" width="84" height="8" rx="4"/><rect class="track" x="18" y="264" width="168" height="8" rx="4"/><rect class="fill" x="18" y="264" width="108" height="8" rx="4"/></g>
+              <g class="wn" data-n="alerts"><rect x="216" y="182" width="204" height="114" rx="8"/><text x="318" y="235.5">Alerts</text><text class="sub" x="318" y="252.5">thresholds, grace periods</text></g>
+              <g class="wn" data-n="snap"><rect x="0" y="328" width="420" height="42" rx="8"/><text x="210" y="353.5">One snapshot</text></g>
+              <g class="wn" data-n="files"><rect x="0" y="398" width="57" height="36" rx="8"/><text class="sub" x="28.5" y="420.5">PDF</text></g>
+              <g class="wn" data-n="files"><rect x="60.5" y="398" width="57" height="36" rx="8"/><text class="sub" x="89" y="420.5">XLSX</text></g>
+              <g class="wn" data-n="files"><rect x="121" y="398" width="57" height="36" rx="8"/><text class="sub" x="149.5" y="420.5">DOCX</text></g>
+              <g class="wn" data-n="files"><rect x="181.5" y="398" width="57" height="36" rx="8"/><text class="sub" x="210" y="420.5">PPTX</text></g>
+              <g class="wn" data-n="files"><rect x="242" y="398" width="57" height="36" rx="8"/><text class="sub" x="270.5" y="420.5">CSV</text></g>
+              <g class="wn" data-n="files"><rect x="302.5" y="398" width="57" height="36" rx="8"/><text class="sub" x="331" y="420.5">HTML</text></g>
+              <g class="wn" data-n="files"><rect x="363" y="398" width="57" height="36" rx="8"/><text class="sub" x="391.5" y="420.5">JSON</text></g>
+            </svg>
+          </div>
+          <ol class="walk-steps">
+            <li data-on="src src-probe probe">
+              <h3><button type="button">Read the official sources</button></h3>
+              <p>Usage analytics, Claude Code analytics, cost and user data come from Anthropic's APIs, or from official CSV exports.</p>
+            </li>
+            <li data-on="probe">
+              <h3><button type="button">Check what is available</button></h3>
+              <p>Each kind of data is marked available, or unavailable with the reason. A gap is shown as missing, never as zero.</p>
+            </li>
+            <li data-on="probe probe-index index">
+              <h3><button type="button">Score each account</button></h3>
+              <p>The Weighted Usage Index compares usage with targets you set. The formula and every part of the score are visible.</p>
+            </li>
+            <li data-on="index index-alerts alerts">
+              <h3><button type="button">Raise fair alerts</button></h3>
+              <p>Thresholds can differ by group, new users get a grace period, and every exemption is recorded.</p>
+            </li>
+            <li data-on="index index-snap snap snap-files files">
+              <h3><button type="button">Export the report</button></h3>
+              <p>All seven formats come from the same snapshot, so exported numbers match the screen exactly.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Engineering</span>
+            <h2>Built to be trusted with numbers</h2>
+          </div>
+        </div>
+        <dl class="notes" data-reveal>
+          <div><dt>A score you can explain</dt><dd>If someone asks where 62% came from, the answer is on the page: the formula, the policy version and the breakdown by metric.</dd></div>
+          <div><dt>Policy changes</dt><dd>Changing the scoring policy recalculates past results automatically.</dd></div>
+          <div><dt>Credentials</dt><dd>API keys stay in Windows Credential Manager, never in a file, and logs are redacted.</dd></div>
+          <div><dt>Safe exports</dt><dd>The Excel report has 11 worksheets, and CSV files are protected against formula injection.</dd></div>
+          <div><dt>Demo Mode</dt><dd>The whole app runs on a synthetic organization, so you can evaluate it without any credentials.</dd></div>
+        </dl>
+        <div class="callout" data-reveal>
+          <h3>Source and downloads</h3>
+          <p>This is proprietary software with a private repository. The documentation, the download page and the SHA-256 checksums are public.</p>
+        </div>
+        <div class="stack-row" data-reveal>
+          <h3>Built with</h3>
+          <div class="chips"><span class="chip">Python 3.12</span><span class="chip">PySide6 / Qt</span><span class="chip">SQLAlchemy</span><span class="chip">httpx</span><span class="chip">pandas</span><span class="chip">ReportLab</span><span class="chip">PyInstaller</span><span class="chip">Windows 10 / 11</span></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/leng-bia-ort/">
+        <img class="project-icon" src="/assets/img/games/lengbiaort-icon.webp" width="64" height="64" style="view-transition-name:lengbiaort-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:lengbiaort-title">Leng Bia Ort</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
+</body>
+</html>

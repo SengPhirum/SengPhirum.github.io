@@ -21,8 +21,8 @@
 
   <title>Phirum Seng — IT &amp; Digitalization</title>
 
-  <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,18 +31,19 @@
   <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
        and scripts with a ten-minute TTL, so without it an edit can stay
        invisible to a returning visitor long after it deployed. Bump the token
-       in every asset URL below — and on assistant.js in site.js, which loads
-       it on demand — whenever site.css or any script changes. -->
-  <link rel="stylesheet" href="./assets/css/site.css?v=20261228">
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
   <script>
     /* Runs before first paint: flags that scripting is live and restores the
-       saved theme, so a chosen dark theme never flashes light on load. */
+       saved theme and motion choice, so neither flashes the wrong way on load. */
     (function () {
       var root = document.documentElement;
       root.classList.add("js");
       try {
         var saved = localStorage.getItem("ps-theme");
         if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
       } catch (e) {}
     })();
   </script>
@@ -75,120 +76,37 @@
 
   <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
 
-  <!-- ===================================================================
-       SVG sprite — icons plus the assistant avatar.
-       The avatar is drawn from Phirum's likeness rather than filtered from
-       the photo: the glasses, hair and navy jacket carry the resemblance,
-       and it stays legible all the way down to 20px where a posterised
-       photograph turns to mud. The headset reads as "assistant".
-       =================================================================== -->
-  <svg class="visually-hidden" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <clipPath id="botClip"><circle cx="50" cy="50" r="50"/></clipPath>
-      <linearGradient id="botBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#1c6fc0"/>
-        <stop offset="1" stop-color="#0a1f3c"/>
-      </linearGradient>
-      <linearGradient id="botRing" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#64adf2"/>
-        <stop offset="1" stop-color="#3cc4b8"/>
-      </linearGradient>
-    </defs>
-
-    <symbol id="bot-avatar" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="50" fill="url(#botBg)"/>
-      <g clip-path="url(#botClip)">
-        <circle cx="50" cy="45" r="41" fill="#ffffff" opacity=".1"/>
-        <g transform="translate(50 51) scale(1.07) translate(-50 -50)">
-          <!-- navy jacket and shirt -->
-          <path d="M6 106 C9 85 27 76 50 76 C73 76 91 85 94 106 Z" fill="#22386c"/>
-          <path d="M39 77 L50 95 L61 77 L55 74 H45 Z" fill="#f5f3ec"/>
-          <!-- neck and head -->
-          <path d="M42 60 h16 v14 q-8 6 -16 0 z" fill="#d99f72"/>
-          <rect x="28" y="19" width="44" height="51" rx="18" fill="#efbc8d"/>
-          <circle cx="28.6" cy="46" r="4.3" fill="#e3ae7f"/>
-          <circle cx="71.4" cy="46" r="4.3" fill="#e3ae7f"/>
-          <!-- hair -->
-          <path d="M26 43 C24 23 35 14 50 14 C65 14 76 23 74 43 C72.5 36 69.5 31 65 29 C57 34 43 35 35.5 31 C30.5 33 27 37 26 43 Z" fill="#13171c"/>
-          <!-- the glasses do most of the recognising -->
-          <g fill="none" stroke="#12161a" stroke-width="3" stroke-linejoin="round">
-            <rect x="30.5" y="39.5" width="17" height="13" rx="4.5"/>
-            <rect x="52.5" y="39.5" width="17" height="13" rx="4.5"/>
-            <path d="M47.5 45 h5"/><path d="M30.5 43 h-4"/><path d="M69.5 43 h4"/>
-          </g>
-          <circle cx="39" cy="46" r="2.5" fill="#12161a"/>
-          <circle cx="61" cy="46" r="2.5" fill="#12161a"/>
-          <path d="M44.5 60 q5.5 4 11 0" fill="none" stroke="#b57a4e" stroke-width="2.4" stroke-linecap="round"/>
-          <!-- headset: reads as "assistant" at any size -->
-          <path d="M24 47 A26 28 0 0 1 76 47" fill="none" stroke="#3cc4b8" stroke-width="4" stroke-linecap="round"/>
-          <rect x="19.5" y="42" width="9" height="15" rx="4.5" fill="#3cc4b8"/>
-          <rect x="71.5" y="42" width="9" height="15" rx="4.5" fill="#3cc4b8"/>
-          <path d="M24 57 Q25 70 39 70" fill="none" stroke="#3cc4b8" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="40" cy="70" r="3.2" fill="#a6ece5"/>
-        </g>
-      </g>
-      <circle cx="50" cy="50" r="48" fill="none" stroke="url(#botRing)" stroke-width="3.6"/>
-    </symbol>
-
-    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.9 18.1 5.2 18.1 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v16H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v2H5.5A1.5 1.5 0 0 1 4 20.5Z"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
-    <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8m0 0H9m7 0v7"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-8 16-2-6-6-2Z"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 13.9 9 20.5 11l-6.6 2L12 19.5 10.1 13 3.5 11 10.1 9 12 2.5Z"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></symbol>
-    <symbol id="i-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6a4 4 0 0 0 4 4h11m0 0-4-4m4 4-4 4"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.3 2.3 4.2-4.5"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="m7.8 10.9 8.4-4.3M7.8 13.1l8.4 4.3"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12.3 2.7 2.7L16 9.5"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-  </svg>
-
   <header class="site-header on-navy" id="site-header">
     <nav class="nav wrap" aria-label="Primary">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">
-          <img src="./assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
         </span>
         <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#expertise">Expertise</a>
-        <a class="nav-link" href="#flagship">Flagship</a>
-        <a class="nav-link" href="#games">Games</a>
-        <a class="nav-link" href="#work">Projects</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#about" data-spy="about">About</a>
+        <a class="nav-link" href="#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" data-spy="work">Projects</a>
+        <a class="nav-link" href="#contact" data-spy="contact">Contact</a>
       </div>
       <div class="nav-tools">
         <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
-          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
           <span>Jump to…</span>
           <kbd id="palette-kbd">Ctrl K</kbd>
         </button>
         <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
-          <svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
-          <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
         </button>
         <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-          <svg aria-hidden="true"><use href="#i-github"/></svg>
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
         </a>
         <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
         </button>
       </div>
     </nav>
@@ -197,6 +115,7 @@
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero on-navy" id="top" data-section="Home">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
       <div class="hero-grid wrap">
         <div>
           <p class="hero-role">IT &amp; digitalization in Phnom Penh, Cambodia</p>
@@ -213,9 +132,9 @@
           </div>
         </div>
 
-        <figure class="hero-card">
-          <img class="portrait" src="./profile-office.webp" width="804" height="868"
-               srcset="./profile-office-480.webp 480w, ./profile-office.webp 804w"
+        <figure class="hero-card trace">
+          <img class="portrait" src="/profile-office.webp" width="804" height="868"
+               srcset="/profile-office-480.webp 480w, /profile-office.webp 804w"
                sizes="(max-width: 860px) 220px, 372px"
                alt="Phirum Seng in a navy suit at an office desk, with the city at dusk behind" fetchpriority="high" decoding="async">
           <figcaption class="nameplate">
@@ -229,10 +148,10 @@
       </div>
 
       <dl class="hero-facts wrap">
-        <div class="fact"><dt>6</dt><dd>operations apps behind one login</dd><dd>KNetraHub</dd></div>
-        <div class="fact"><dt>844</dt><dd>automated checks passing, 0 failures</dd><dd>PLXY AI Call Center</dd></div>
-        <div class="fact"><dt>7</dt><dd>report formats from one snapshot</dd><dd>Claude Usage Monitor</dd></div>
-        <div class="fact"><dt>4</dt><dd>systems with public documentation</dd><dd>Architecture, setup and limits</dd></div>
+        <div class="fact" data-port><dt>6</dt><dd>operations apps behind one login</dd><dd>KNetraHub</dd></div>
+        <div class="fact" data-port><dt>844</dt><dd>automated checks passing, 0 failures</dd><dd>PLXY AI Call Center</dd></div>
+        <div class="fact" data-port><dt>7</dt><dd>report formats from one snapshot</dd><dd>Claude Usage Monitor</dd></div>
+        <div class="fact" data-port><dt>4</dt><dd>systems with public documentation</dd><dd>Architecture, setup and limits</dd></div>
       </dl>
     </section>
 
@@ -281,57 +200,57 @@
           </div>
           <p class="section-copy" data-reveal>
             Six areas of IT and digitalization, from the infrastructure underneath to the report on a
-            manager's desk. Each one points to a working system on this page.
+            manager's desk. Each one points to a working system you can explore.
           </p>
         </div>
         <ul class="domain-list">
           <li class="domain" data-reveal>
-            <span class="domain-icon" aria-hidden="true"><svg><use href="#i-server"/></svg></span>
+            <span class="domain-icon" aria-hidden="true"><svg><use href="/assets/img/icons.svg#i-server"/></svg></span>
             <h3>Infrastructure &amp; operations</h3>
             <div class="domain-body"><p>Container platforms, monitoring, IP management and databases run from one portal, with rolling updates that need no downtime.</p></div>
             <div class="domain-proof">
-              <a href="#p-knetrahub"><b>KNetraHub</b><span>Six operations apps, one deploy</span></a>
+              <a href="/projects/knetrahub/"><b>KNetraHub</b><span>Six operations apps, one deploy</span></a>
             </div>
           </li>
           <li class="domain" data-reveal>
-            <span class="domain-icon" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+            <span class="domain-icon" aria-hidden="true"><svg><use href="/assets/img/icons.svg#i-shield"/></svg></span>
             <h3>Security &amp; access governance</h3>
             <div class="domain-body"><p>Single sign-on over LDAP and OIDC, a privileged-access vault, encryption at rest, and one audit trail across every module.</p></div>
             <div class="domain-proof">
-              <a href="#p-knetrahub"><b>KNetraHub</b><span>AES-256-GCM, versioned master key</span></a>
+              <a href="/projects/knetrahub/"><b>KNetraHub</b><span>AES-256-GCM, versioned master key</span></a>
             </div>
           </li>
           <li class="domain" data-reveal>
-            <span class="domain-icon" aria-hidden="true"><svg><use href="#i-chip"/></svg></span>
+            <span class="domain-icon" aria-hidden="true"><svg><use href="/assets/img/icons.svg#i-chip"/></svg></span>
             <h3>AI &amp; automation</h3>
             <div class="domain-body"><p>AI voice agents on enterprise telephony, and computer-vision models small enough to run on the device itself.</p></div>
             <div class="domain-proof">
-              <a href="#p-aicc"><b>PLXY AI Call Center</b><span>Call scenarios edited as graphs</span></a>
-              <a href="#p-drowsyguard"><b>DrowsyGuard MCU</b><span>11.3k parameters on an ESP32-S3</span></a>
+              <a href="/projects/plxy-ai-call-center/"><b>PLXY AI Call Center</b><span>Call scenarios edited as graphs</span></a>
+              <a href="/projects/drowsyguard-mcu/"><b>DrowsyGuard MCU</b><span>11.3k parameters on an ESP32-S3</span></a>
             </div>
           </li>
           <li class="domain" data-reveal>
-            <span class="domain-icon" aria-hidden="true"><svg><use href="#i-link"/></svg></span>
+            <span class="domain-icon" aria-hidden="true"><svg><use href="/assets/img/icons.svg#i-link"/></svg></span>
             <h3>Systems integration</h3>
             <div class="domain-body"><p>A telco SIP trunk, FreeSWITCH and a 3CX PBX joined to the services behind them, with only three ports crossing the network boundary.</p></div>
             <div class="domain-proof">
-              <a href="#p-aicc"><b>PLXY AI Call Center</b><span>Five services and a shared schema</span></a>
+              <a href="/projects/plxy-ai-call-center/"><b>PLXY AI Call Center</b><span>Five services and a shared schema</span></a>
             </div>
           </li>
           <li class="domain" data-reveal>
-            <span class="domain-icon" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>
+            <span class="domain-icon" aria-hidden="true"><svg><use href="/assets/img/icons.svg#i-chart"/></svg></span>
             <h3>Data &amp; management reporting</h3>
             <div class="domain-body"><p>Usage data turned into dashboards, alerts and reports a manager can defend, where a missing figure is shown as missing and never as zero.</p></div>
             <div class="domain-proof">
-              <a href="#p-claudemonitor"><b>Claude Usage Monitor</b><span>PDF, Excel, PowerPoint and four more</span></a>
+              <a href="/projects/claude-usage-monitor/"><b>Claude Usage Monitor</b><span>PDF, Excel, PowerPoint and four more</span></a>
             </div>
           </li>
           <li class="domain" data-reveal>
-            <span class="domain-icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <span class="domain-icon" aria-hidden="true"><svg><use href="/assets/img/icons.svg#i-check"/></svg></span>
             <h3>Quality &amp; delivery assurance</h3>
             <div class="domain-body"><p>Test gates on every change, end-to-end suites against the real services, and public documentation for each headline system.</p></div>
             <div class="domain-proof">
-              <a href="#p-aicc"><b>PLXY AI Call Center</b><span>844 checks, 0 failures</span></a>
+              <a href="/projects/plxy-ai-call-center/"><b>PLXY AI Call Center</b><span>844 checks, 0 failures</span></a>
             </div>
           </li>
         </ul>
@@ -339,7 +258,7 @@
     </section>
 
     <!-- =========================== FLAGSHIP ============================ -->
-    <section class="section" id="flagship" data-section="Flagship">
+    <section class="section on-navy is-grid" id="flagship" data-section="Flagship">
       <div class="wrap">
         <div class="section-head">
           <div data-reveal>
@@ -347,295 +266,136 @@
             <h2>Systems designed and built end to end</h2>
           </div>
           <p class="section-copy" data-reveal>
-            Two flagship systems I designed and built end to end — KNetraHub and the PLXY AI Call
-            Center — joined by an IoT concept and a small studio tool. Each is documented publicly
-            with its own live site: the architecture, the setup path, and an honest account of what
-            has and has not been proven.
+            Two flagship systems, an IoT concept and a studio tool. Open any of them to follow how it
+            works step by step, what has been proven, and what has not.
           </p>
         </div>
 
-        <div class="flagship-list">
+        <div class="project-grid">
 
-          <!-- ---------------------------- KNetraHub --------------------- -->
-          <article class="flagship-item" data-reveal id="p-knetrahub">
-            <div>
-              <div class="flagship-head">
-                <span class="flagship-index">Flagship · Infrastructure</span>
-                <span class="flagship-status">Founder &amp; author · v0.1.9</span>
+          <article class="project-card trace" data-reveal id="p-knetrahub">
+            <div class="flagship-visual on-navy" aria-hidden="true">
+              <div class="visual-label"><span>Portal shell + layers</span><span>in-process</span></div>
+              <div class="visual-stage">
+                <svg viewBox="0 0 300 200" role="presentation">
+                  <circle cx="150" cy="100" r="86" class="viz-line" stroke-dasharray="3 7" opacity=".55"/>
+                  <g class="viz-flow">
+                    <path d="M150 100 V38"/><path d="M150 100 L207 68"/><path d="M150 100 L207 132"/>
+                    <path d="M150 100 V162"/><path d="M150 100 L93 132"/><path d="M150 100 L93 68"/>
+                  </g>
+                  <g>
+                    <rect x="107" y="84" width="86" height="32" rx="9" class="viz-fill-ink"/>
+                    <text x="150" y="97" text-anchor="middle" class="viz-text-inv">PORTAL SHELL</text>
+                    <text x="150" y="108" text-anchor="middle" class="viz-text-inv sub">auth · audit · theme</text>
+                  </g>
+                  <g class="viz-pulse"><rect x="124" y="24" width="52" height="20" rx="7" class="viz-node"/><text x="150" y="37" text-anchor="middle" class="viz-text">DOCKER</text></g>
+                  <g class="viz-pulse"><rect x="181" y="58" width="58" height="20" rx="7" class="viz-node"/><text x="210" y="71" text-anchor="middle" class="viz-text">MONITORING</text></g>
+                  <g class="viz-pulse"><rect x="181" y="122" width="58" height="20" rx="7" class="viz-node"/><text x="210" y="135" text-anchor="middle" class="viz-text">IPAM</text></g>
+                  <g class="viz-pulse"><rect x="124" y="152" width="52" height="20" rx="7" class="viz-node"/><text x="150" y="165" text-anchor="middle" class="viz-text">WORK</text></g>
+                  <g class="viz-pulse"><rect x="61" y="122" width="58" height="20" rx="7" class="viz-node"/><text x="90" y="135" text-anchor="middle" class="viz-text">DB MGR</text></g>
+                  <g class="viz-pulse"><rect x="61" y="58" width="58" height="20" rx="7" class="viz-node"/><text x="90" y="71" text-anchor="middle" class="viz-text">PAM</text></g>
+                  <g class="viz-orbit"><circle cx="150" cy="100" r="86" fill="none"/><circle cx="150" cy="14" r="3" class="viz-node-alt"/></g>
+                </svg>
               </div>
-              <div class="flagship-title">
-                <img class="flagship-app-icon" src="assets/img/flagships/knetrahub.svg" width="64" height="64" loading="lazy" alt="KNetraHub app icon">
-                <h3>KNetraHub</h3>
-              </div>
-              <p class="flagship-tagline">Khmer Netra Hub — a portal for everything in your infrastructure, one hub at a time.</p>
-              <p class="flagship-summary">
-                Self-hosted infrastructure operations behind <strong>one login, one theme, and one audit
-                trail</strong>. A single Nuxt application presents a portal shell — launcher, sidebar,
-                permissions, notifications, audit — in front of a growing suite of operations subsystems.
-                Each subsystem is a Nuxt layer that merges into one in-process build: no micro-frontends,
-                no iframes, no module-federation remotes. One image, one deploy.
-              </p>
-              <ul class="flagship-points">
-                <li><strong>Six operations apps</strong> ship as layers — Docker Swarm console, Monitoring (a clean-room LibreNMS equivalent), Work (ClickUp equivalent), Privileged Access, IP Management, and Database Manager.</li>
-                <li><strong>Database per module</strong> on PostgreSQL + TimescaleDB with raw parameterised SQL and no ORM; disabling an app stops its work but keeps its data.</li>
-                <li><strong>Encrypted at rest end to end</strong> — LDAP binds, OIDC secrets, registry auth, SNMP credentials and the PAM vault under AES-256-GCM, with envelope encryption and a versioned master key.</li>
-                <li><strong>Scales horizontally with no broker</strong> — the database itself coordinates through advisory locks, lease-based job queues and <code>LISTEN</code>/<code>NOTIFY</code>. No Redis, no message bus.</li>
-              </ul>
             </div>
-
-            <div class="flagship-aside">
-              <div class="flagship-visual on-navy" aria-hidden="true">
-                <div class="visual-label"><span>Portal shell + layers</span><span>in-process</span></div>
-                <div class="visual-stage">
-                  <svg viewBox="0 0 300 200" role="presentation">
-                    <circle cx="150" cy="100" r="86" class="viz-line" stroke-dasharray="3 7" opacity=".55"/>
-                    <g class="viz-flow">
-                      <path d="M150 100 V38"/><path d="M150 100 L207 68"/><path d="M150 100 L207 132"/>
-                      <path d="M150 100 V162"/><path d="M150 100 L93 132"/><path d="M150 100 L93 68"/>
-                    </g>
-                    <g>
-                      <rect x="107" y="84" width="86" height="32" rx="9" class="viz-fill-ink"/>
-                      <text x="150" y="97" text-anchor="middle" class="viz-text-inv">PORTAL SHELL</text>
-                      <text x="150" y="108" text-anchor="middle" class="viz-text-inv sub">auth · audit · theme</text>
-                    </g>
-                    <g class="viz-pulse"><rect x="124" y="24" width="52" height="20" rx="7" class="viz-node"/><text x="150" y="37" text-anchor="middle" class="viz-text">DOCKER</text></g>
-                    <g class="viz-pulse"><rect x="181" y="58" width="58" height="20" rx="7" class="viz-node"/><text x="210" y="71" text-anchor="middle" class="viz-text">MONITORING</text></g>
-                    <g class="viz-pulse"><rect x="181" y="122" width="58" height="20" rx="7" class="viz-node"/><text x="210" y="135" text-anchor="middle" class="viz-text">IPAM</text></g>
-                    <g class="viz-pulse"><rect x="124" y="152" width="52" height="20" rx="7" class="viz-node"/><text x="150" y="165" text-anchor="middle" class="viz-text">WORK</text></g>
-                    <g class="viz-pulse"><rect x="61" y="122" width="58" height="20" rx="7" class="viz-node"/><text x="90" y="135" text-anchor="middle" class="viz-text">DB MGR</text></g>
-                    <g class="viz-pulse"><rect x="61" y="58" width="58" height="20" rx="7" class="viz-node"/><text x="90" y="71" text-anchor="middle" class="viz-text">PAM</text></g>
-                    <g class="viz-orbit"><circle cx="150" cy="100" r="86" fill="none"/><circle cx="150" cy="14" r="3" class="viz-node-alt"/></g>
-                  </svg>
-                </div>
-                <div class="visual-metrics">
-                  <div class="visual-metric"><b>6</b><span>Apps</span></div>
-                  <div class="visual-metric"><b>1</b><span>Login · deploy</span></div>
-                  <div class="visual-metric"><b>0</b><span>Brokers needed</span></div>
-                </div>
+            <div class="project-body">
+              <div class="project-kind"><span>Flagship · Infrastructure</span><span>Founder and author</span></div>
+              <div class="project-title">
+                <img class="project-icon" src="/assets/img/flagships/knetrahub.svg" width="48" height="48" style="view-transition-name:knetrahub-icon" loading="lazy" alt="">
+                <h3><a href="/projects/knetrahub/" style="view-transition-name:knetrahub-title">KNetraHub</a></h3>
               </div>
-              <div class="chips">
-                <span class="chip">Nuxt 4</span><span class="chip">Vue 3</span><span class="chip">Nuxt UI 4</span>
-                <span class="chip">Tailwind v4</span><span class="chip">PostgreSQL</span><span class="chip">TimescaleDB</span>
-                <span class="chip">Docker Swarm</span><span class="chip">Keycloak</span><span class="chip">Playwright</span>
-              </div>
-              <div class="flagship-links">
-                <a class="link-pill solid" href="https://sengphirum.github.io/KNetraHub/documentation" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-book"/></svg>Documentation<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
-                </a>
-                <a class="link-pill" href="https://github.com/SengPhirum/KNetraHub" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-github"/></svg>Repository
-                </a>
-              </div>
+              <p>Self-hosted infrastructure operations behind one login, one theme and one audit trail.</p>
+              <span class="project-open" aria-hidden="true">See how it works<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></span>
             </div>
           </article>
 
-          <!-- ---------------------------- PLXY AICC --------------------- -->
-          <article class="flagship-item" data-reveal id="p-aicc">
-            <div>
-              <div class="flagship-head">
-                <span class="flagship-index">Flagship · AI telephony</span>
-                <span class="flagship-status">Architecture &amp; build</span>
+          <article class="project-card trace" data-reveal id="p-aicc">
+            <div class="flagship-visual on-navy" aria-hidden="true">
+              <div class="visual-label"><span>Call path</span><span>DNIS 9000001</span></div>
+              <div class="visual-stage">
+                <svg viewBox="0 0 300 200" role="presentation">
+                  <g class="viz-flow">
+                    <path d="M92 32 H112"/><path d="M188 32 H208"/>
+                    <path d="M150 44 V70"/><path d="M150 96 V114"/><path d="M150 140 V158"/>
+                    <path d="M112 128 H92"/><path d="M188 170 H214"/><path d="M92 170 H112"/>
+                  </g>
+                  <g class="viz-pulse"><rect x="20" y="20" width="72" height="24" rx="8" class="viz-node"/><text x="56" y="35" text-anchor="middle" class="viz-text">TELCO SIP</text></g>
+                  <g class="viz-pulse"><rect x="112" y="20" width="76" height="24" rx="8" class="viz-node-hot"/><text x="150" y="35" text-anchor="middle" class="viz-text-solid">FREESWITCH</text></g>
+                  <g class="viz-pulse"><rect x="208" y="20" width="72" height="24" rx="8" class="viz-node"/><text x="244" y="35" text-anchor="middle" class="viz-text">3CX PBX</text></g>
+                  <g class="viz-pulse"><rect x="112" y="70" width="76" height="26" rx="8" class="viz-node"/><text x="150" y="82" text-anchor="middle" class="viz-text">GATEWAY</text><text x="150" y="91" text-anchor="middle" class="viz-text-hot">:8080</text></g>
+                  <g class="viz-pulse"><rect x="112" y="114" width="76" height="26" rx="8" class="viz-node"/><text x="150" y="126" text-anchor="middle" class="viz-text">WORKER</text><text x="150" y="135" text-anchor="middle" class="viz-text-hot">:29192</text></g>
+                  <g class="viz-pulse"><rect x="112" y="158" width="76" height="26" rx="8" class="viz-node"/><text x="150" y="170" text-anchor="middle" class="viz-text">API</text><text x="150" y="179" text-anchor="middle" class="viz-text-hot">:29092</text></g>
+                  <rect x="20" y="116" width="72" height="24" rx="8" class="viz-node" stroke-dasharray="3 3"/><text x="56" y="131" text-anchor="middle" class="viz-text">AI SPI</text>
+                  <rect x="20" y="158" width="72" height="26" rx="8" class="viz-node"/><text x="56" y="175" text-anchor="middle" class="viz-text">STUDIO</text>
+                  <rect x="214" y="158" width="66" height="26" rx="8" class="viz-node-alt"/><text x="247" y="175" text-anchor="middle" class="viz-text-solid">PG 18</text>
+                  <text x="156" y="60" class="viz-text">ESL</text><text x="156" y="108" class="viz-text">WS</text><text x="156" y="152" class="viz-text">REST</text>
+                </svg>
               </div>
-              <div class="flagship-title">
-                <img class="flagship-app-icon" src="assets/img/flagships/plxy-aicc.svg" width="64" height="64" loading="lazy" alt="PLXY AI Call Center app icon">
-                <h3>PLXY AI Call Center</h3>
-              </div>
-              <p class="flagship-tagline">Enterprise AI call center between the Cambodia Telco SIP trunk and the 3CX PBX agent pool.</p>
-              <p class="flagship-summary">
-                Five separated services plus a shared scenario-schema library. A visual studio edits call
-                scenarios as graphs; a worker executes those graphs per call against a pluggable ASR/LLM/TTS
-                provider; a voice gateway drives FreeSWITCH over the Event Socket and hands live calls to
-                3CX agents. Every service is self-contained — own build, tests, Dockerfile — and liftable
-                into its own repository.
-              </p>
-              <ul class="flagship-points">
-                <li><strong>844 automated checks, 0 failures</strong> in the 2026-08-09 QA campaign, with totals regenerated from the gates' own JUnit reports rather than hand-written.</li>
-                <li><strong>A real cross-service end-to-end suite</strong> boots the actual API, worker and gateway against a real PostgreSQL 18 — and found two defects every project's own green suite had missed.</li>
-                <li><strong>Two Docker Swarm stacks</strong> so the telephony half can live on a DMZ host: exactly three ports cross the boundary and every credential is a Swarm secret, never an environment variable.</li>
-                <li><strong>Per-tenant row-level security</strong> in PostgreSQL 18 under a three-role authorisation model that combines as a union.</li>
-              </ul>
-              <p class="flagship-note">Carrier onboarding, 3CX trunk provisioning and TLS/SRTP hardening are external steps the repository documents but cannot self-certify. The bundled AI provider is a deterministic simulator; real providers plug into the worker's SPI.</p>
             </div>
-
-            <div class="flagship-aside">
-              <div class="flagship-visual on-navy" aria-hidden="true">
-                <div class="visual-label"><span>Call path</span><span>DNIS 9000001</span></div>
-                <div class="visual-stage">
-                  <svg viewBox="0 0 300 200" role="presentation">
-                    <g class="viz-flow">
-                      <path d="M92 32 H112"/><path d="M188 32 H208"/>
-                      <path d="M150 44 V70"/><path d="M150 96 V114"/><path d="M150 140 V158"/>
-                      <path d="M112 128 H92"/><path d="M188 170 H214"/><path d="M92 170 H112"/>
-                    </g>
-                    <g class="viz-pulse"><rect x="20" y="20" width="72" height="24" rx="8" class="viz-node"/><text x="56" y="35" text-anchor="middle" class="viz-text">TELCO SIP</text></g>
-                    <g class="viz-pulse"><rect x="112" y="20" width="76" height="24" rx="8" class="viz-node-hot"/><text x="150" y="35" text-anchor="middle" class="viz-text-solid">FREESWITCH</text></g>
-                    <g class="viz-pulse"><rect x="208" y="20" width="72" height="24" rx="8" class="viz-node"/><text x="244" y="35" text-anchor="middle" class="viz-text">3CX PBX</text></g>
-                    <g class="viz-pulse"><rect x="112" y="70" width="76" height="26" rx="8" class="viz-node"/><text x="150" y="82" text-anchor="middle" class="viz-text">GATEWAY</text><text x="150" y="91" text-anchor="middle" class="viz-text-hot">:8080</text></g>
-                    <g class="viz-pulse"><rect x="112" y="114" width="76" height="26" rx="8" class="viz-node"/><text x="150" y="126" text-anchor="middle" class="viz-text">WORKER</text><text x="150" y="135" text-anchor="middle" class="viz-text-hot">:29192</text></g>
-                    <g class="viz-pulse"><rect x="112" y="158" width="76" height="26" rx="8" class="viz-node"/><text x="150" y="170" text-anchor="middle" class="viz-text">API</text><text x="150" y="179" text-anchor="middle" class="viz-text-hot">:29092</text></g>
-                    <rect x="20" y="116" width="72" height="24" rx="8" class="viz-node" stroke-dasharray="3 3"/><text x="56" y="131" text-anchor="middle" class="viz-text">AI SPI</text>
-                    <rect x="20" y="158" width="72" height="26" rx="8" class="viz-node"/><text x="56" y="175" text-anchor="middle" class="viz-text">STUDIO</text>
-                    <rect x="214" y="158" width="66" height="26" rx="8" class="viz-node-alt"/><text x="247" y="175" text-anchor="middle" class="viz-text-solid">PG 18</text>
-                    <text x="156" y="60" class="viz-text">ESL</text><text x="156" y="108" class="viz-text">WS</text><text x="156" y="152" class="viz-text">REST</text>
-                  </svg>
-                </div>
-                <div class="visual-metrics">
-                  <div class="visual-metric"><b>844</b><span>Checks</span></div>
-                  <div class="visual-metric"><b>0</b><span>Failures</span></div>
-                  <div class="visual-metric"><b>5+1</b><span>Services</span></div>
-                </div>
+            <div class="project-body">
+              <div class="project-kind"><span>Flagship · AI telephony</span><span>Architecture and build</span></div>
+              <div class="project-title">
+                <img class="project-icon" src="/assets/img/flagships/plxy-aicc.svg" width="48" height="48" style="view-transition-name:aicc-icon" loading="lazy" alt="">
+                <h3><a href="/projects/plxy-ai-call-center/" style="view-transition-name:aicc-title">PLXY AI Call Center</a></h3>
               </div>
-              <div class="chips">
-                <span class="chip">Spring Boot 4</span><span class="chip">Java 25</span><span class="chip">Nuxt 4</span>
-                <span class="chip">Vue Flow</span><span class="chip">FreeSWITCH 1.10</span><span class="chip">PostgreSQL 18</span>
-                <span class="chip">Docker Swarm</span><span class="chip">SIP / RTP</span>
-              </div>
-              <div class="flagship-links">
-                <a class="link-pill solid" href="https://sengphirum.github.io/PLXY_AICC/" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-book"/></svg>Documentation<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
-                </a>
-                <a class="link-pill" href="https://github.com/SengPhirum/PLXY_AICC" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-github"/></svg>Repository
-                </a>
-              </div>
+              <p>An enterprise AI call center between a Cambodian telco SIP trunk and a 3CX pool of human agents.</p>
+              <span class="project-open" aria-hidden="true">See how it works<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></span>
             </div>
           </article>
 
-          <!-- --------------------------- DrowsyGuard --------------------- -->
-          <article class="flagship-item" data-reveal id="p-drowsyguard">
-            <div>
-              <div class="flagship-head">
-                <span class="flagship-index">IoT concept</span>
-                <span class="flagship-status">Research prototype</span>
+          <article class="project-card trace" data-reveal id="p-drowsyguard">
+            <div class="flagship-visual on-navy" aria-hidden="true">
+              <div class="visual-label"><span>PERCLOS &amp; behaviour fusion</span><span>32×32 patch</span></div>
+              <div class="visual-stage">
+                <svg viewBox="0 0 300 200" role="presentation">
+                  <rect x="16" y="20" width="72" height="56" rx="8" class="viz-node" stroke-dasharray="4 4"/>
+                  <g class="viz-blink"><path d="M28 48 q24 -20 48 0 q-24 20 -48 0Z" class="viz-eye"/>
+                  <circle cx="52" cy="48" r="7" class="viz-node-hot" opacity=".28"/>
+                  <circle cx="52" cy="48" r="3.4" class="viz-node-hot"/></g>
+                  <text x="52" y="70" text-anchor="middle" class="viz-text">EYE PATCH</text>
+
+                  <path class="viz-line" d="M104 66 H288"/>
+                  <path class="viz-wave" d="M104 56 l16 0 l6 -22 l7 22 l18 0 l6 -14 l7 14 l24 0 l6 -30 l7 30 l20 0 l6 -18 l7 18 l25 0"/>
+                  <text x="104" y="88" class="viz-text">PERCLOS · long blinks · microsleep</text>
+
+                  <g>
+                    <text x="16" y="108" class="viz-text">PERCLOS</text><rect x="90" y="101" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="101" width="60" height="7" rx="3.5" class="viz-node-hot"/><text x="208" y="108" class="viz-text-hot">0.55</text>
+                    <text x="16" y="124" class="viz-text">BLINKS</text><rect x="90" y="117" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="117" width="22" height="7" rx="3.5" class="viz-node-hot"/><text x="208" y="124" class="viz-text-hot">0.20</text>
+                    <text x="16" y="140" class="viz-text">YAWN</text><rect x="90" y="133" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="133" width="16.5" height="7" rx="3.5" class="viz-node-alt"/><text x="208" y="140" class="viz-text-hot">0.15</text>
+                    <text x="16" y="156" class="viz-text">NOD</text><rect x="90" y="149" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="149" width="11" height="7" rx="3.5" class="viz-node-alt"/><text x="208" y="156" class="viz-text-hot">0.10</text>
+                  </g>
+                  <text x="16" y="180" class="viz-text">RISK</text>
+                  <rect x="90" y="172" width="194" height="10" rx="5" class="viz-track"/>
+                  <rect x="90" y="172" width="194" height="10" rx="5" class="viz-bar"/>
+                </svg>
               </div>
-              <div class="flagship-title">
-                <img class="flagship-app-icon" src="assets/img/flagships/drowsyguard.webp" width="64" height="64" loading="lazy" alt="DrowsyGuard MCU project icon">
-                <h3>DrowsyGuard MCU</h3>
-              </div>
-              <p class="flagship-tagline">Low-cost, camera-based driver drowsiness detection designed for retrofit into older vehicles.</p>
-              <p class="flagship-summary">
-                Risk is measured from <strong>eyelid closure over time</strong>, not from a whole-face
-                “does this look drowsy” classifier — because a face classifier trained on DDD learned to
-                recognise <em>drivers</em> rather than drowsiness. Eye closure is the mechanism itself, and
-                it is cheaper on device: the model input is a 32×32 eye patch.
-              </p>
-              <ul class="flagship-points">
-                <li><strong>A seven-wire build</strong> on an ESP32-S3-WROOM-1 N16R8 with an OV3660 camera and an I2S class-D amplifier. No display — the board serves its own Wi-Fi access point and a live MJPEG preview.</li>
-                <li><strong>11.3k parameters, ~0.9 ms per frame</strong> for both eyes: a tiny grayscale CNN INT8-quantised to <code>.espdl</code>, realistic for an ESP32-S3.</li>
-                <li><strong>Four fused cues, not one</strong> — PERCLOS (0.55), long and slow blinks (0.20), yawning (0.15) and head nodding (0.10), each measured against a rolling per-driver baseline so face shape and camera angle cancel out.</li>
-                <li><strong>Sneezes are detected in order to be ignored</strong>: a sneeze slams the eyes shut for about a second, which a naive detector scores as a microsleep. Recognising it suppresses the false alert.</li>
-              </ul>
-              <p class="flagship-note">Research prototype, not a certified automotive safety device. Splits are subject-independent by principle, so no driver — and no adjacent frame of one clip — leaks across train and test.</p>
             </div>
-
-            <div class="flagship-aside">
-              <div class="flagship-visual on-navy" aria-hidden="true">
-                <div class="visual-label"><span>PERCLOS &amp; behaviour fusion</span><span>32×32 patch</span></div>
-                <div class="visual-stage">
-                  <svg viewBox="0 0 300 200" role="presentation">
-                    <rect x="16" y="20" width="72" height="56" rx="8" class="viz-node" stroke-dasharray="4 4"/>
-                    <path d="M28 48 q24 -20 48 0 q-24 20 -48 0Z" class="viz-eye"/>
-                    <circle cx="52" cy="48" r="7" class="viz-node-hot" opacity=".28"/>
-                    <circle cx="52" cy="48" r="3.4" class="viz-node-hot"/>
-                    <path d="M28 48 q24 -20 48 0" class="viz-lid">
-                      <animate attributeName="d" dur="4s" repeatCount="indefinite"
-                               values="M28 48 q24 -20 48 0; M28 48 q24 -20 48 0; M28 48 q24 20 48 0; M28 48 q24 -20 48 0"
-                               keyTimes="0;0.55;0.72;1"/>
-                    </path>
-                    <text x="52" y="70" text-anchor="middle" class="viz-text">EYE PATCH</text>
-
-                    <path class="viz-line" d="M104 66 H288"/>
-                    <path class="viz-wave" d="M104 56 l16 0 l6 -22 l7 22 l18 0 l6 -14 l7 14 l24 0 l6 -30 l7 30 l20 0 l6 -18 l7 18 l25 0"/>
-                    <text x="104" y="88" class="viz-text">PERCLOS · long blinks · microsleep</text>
-
-                    <g>
-                      <text x="16" y="108" class="viz-text">PERCLOS</text><rect x="90" y="101" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="101" width="60" height="7" rx="3.5" class="viz-node-hot"/><text x="208" y="108" class="viz-text-hot">0.55</text>
-                      <text x="16" y="124" class="viz-text">BLINKS</text><rect x="90" y="117" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="117" width="22" height="7" rx="3.5" class="viz-node-hot"/><text x="208" y="124" class="viz-text-hot">0.20</text>
-                      <text x="16" y="140" class="viz-text">YAWN</text><rect x="90" y="133" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="133" width="16.5" height="7" rx="3.5" class="viz-node-alt"/><text x="208" y="140" class="viz-text-hot">0.15</text>
-                      <text x="16" y="156" class="viz-text">NOD</text><rect x="90" y="149" width="110" height="7" rx="3.5" class="viz-track"/><rect x="90" y="149" width="11" height="7" rx="3.5" class="viz-node-alt"/><text x="208" y="156" class="viz-text-hot">0.10</text>
-                    </g>
-                    <text x="16" y="180" class="viz-text">SUSTAINED RISK</text>
-                    <rect x="90" y="172" width="194" height="10" rx="5" class="viz-track"/>
-                    <rect x="90" y="172" width="194" height="10" rx="5" class="viz-bar"/>
-                  </svg>
-                </div>
-                <div class="visual-metrics">
-                  <div class="visual-metric"><b>11.3k</b><span>Parameters</span></div>
-                  <div class="visual-metric"><b>0.9 ms</b><span>Per frame</span></div>
-                  <div class="visual-metric"><b>7</b><span>Wires</span></div>
-                </div>
+            <div class="project-body">
+              <div class="project-kind"><span>IoT concept</span><span>Research prototype</span></div>
+              <div class="project-title">
+                <img class="project-icon" src="/assets/img/flagships/drowsyguard.webp" width="48" height="48" style="view-transition-name:drowsyguard-icon" loading="lazy" alt="">
+                <h3><a href="/projects/drowsyguard-mcu/" style="view-transition-name:drowsyguard-title">DrowsyGuard MCU</a></h3>
               </div>
-              <div class="chips">
-                <span class="chip">ESP-IDF</span><span class="chip">ESP-DL</span><span class="chip">C++</span>
-                <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">ONNX</span>
-                <span class="chip">OpenCV YuNet</span><span class="chip">INT8</span>
-              </div>
-              <div class="flagship-links">
-                <a class="link-pill solid" href="https://sengphirum.github.io/PLXY_DrowsyGuard/" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-book"/></svg>Documentation<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
-                </a>
-                <a class="link-pill" href="https://github.com/SengPhirum/PLXY_DrowsyGuard" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-github"/></svg>Repository
-                </a>
-              </div>
+              <p>Low-cost, camera-based driver drowsiness detection designed for retrofit into older vehicles.</p>
+              <span class="project-open" aria-hidden="true">See how it works<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></span>
             </div>
           </article>
 
-          <!-- ----------------------- Claude Usage Monitor ---------------- -->
-          <article class="flagship-item" data-reveal id="p-claudemonitor">
-            <div>
-              <div class="flagship-head">
-                <span class="flagship-index">Studio tool</span>
-                <span class="flagship-status">PLXY founder &amp; product owner · v1.0.0</span>
+          <article class="project-card trace" data-reveal id="p-claudemonitor">
+            <div class="flagship-visual on-navy" aria-hidden="true">
+              <div class="visual-label"><span>Executive dashboard</span><span>demo mode</span></div>
+              <div class="visual-stage">
+                <img class="visual-shot" src="/assets/img/flagships/claudemonitor-dashboard.webp" width="1600" height="773" loading="lazy" decoding="async" alt="">
               </div>
-              <div class="flagship-title">
-                <img class="flagship-app-icon" src="assets/img/flagships/claudemonitor.svg" width="64" height="64" loading="lazy" alt="Claude Organization Usage Monitor app icon">
-                <h3>Claude Usage Monitor</h3>
-              </div>
-              <p class="flagship-tagline">Windows desktop application for Claude organization owners — adoption monitoring, Weighted Usage Index, low-usage alerts and management reports from official Anthropic APIs.</p>
-              <p class="flagship-summary">
-                A small studio tool — a native Windows application shipped under PLXY — that answers
-                the question every Claude rollout eventually gets asked: <strong>who is actually using this?</strong>
-                It reads only officially supported Anthropic Admin APIs and official CSV exports — no
-                scraping, no browser automation, strictly read-only — and turns them into dashboards,
-                alerts and reports a manager can defend line by line in front of a finance committee.
-              </p>
-              <ul class="flagship-points">
-                <li><strong>A number you can defend, not one that looks good</strong> — the Weighted Usage Index scores each account against configurable targets, weights and contribution caps, and shows the formula, policy version and per-metric breakdown in the UI and in every export.</li>
-                <li><strong>Missing data is missing, never zero</strong> — every data category is probed and shown as Available or Unavailable with the reason, so nobody is flagged a low performer because of an API gap in their plan.</li>
-                <li><strong>Alerting with governance</strong> — thresholds per group, new-user grace periods, duplicate suppression, and a fully audited Alert Exemptions register. Monitoring only: accounts are never modified and conversation content is never touched.</li>
-                <li><strong>Seven export formats from one snapshot</strong> — PDF, XLSX (11 worksheets), DOCX, PPTX, CSV, HTML and JSON, so exported numbers exactly match the screen. API keys live in Windows Credential Manager, never in a file.</li>
-              </ul>
-              <p class="flagship-note">Proprietary software — the source repository is private, so unlike the other headline projects there is no public code link. The documentation, download page and SHA-256 checksums are public, and Demo Mode runs the whole application on an anonymized synthetic organization, no credentials needed.</p>
             </div>
-
-            <div class="flagship-aside">
-              <div class="flagship-visual on-navy" aria-hidden="true">
-                <div class="visual-label"><span>Executive dashboard</span><span>demo mode</span></div>
-                <div class="visual-stage">
-                  <!-- The inline height keeps the shot in proportion even if a
-                       cached stylesheet from before this image existed is served. -->
-                  <img class="visual-shot" src="assets/img/flagships/claudemonitor-dashboard.webp" width="1600" height="773" style="height:auto" loading="lazy" decoding="async" alt="">
-                </div>
-                <div class="visual-metrics">
-                  <div class="visual-metric"><b>168</b><span>Tests passing</span></div>
-                  <div class="visual-metric"><b>7</b><span>Export formats</span></div>
-                  <div class="visual-metric"><b>0</b><span>Accounts modified</span></div>
-                </div>
+            <div class="project-body">
+              <div class="project-kind"><span>Studio tool</span><span>PLXY founder and product owner</span></div>
+              <div class="project-title">
+                <img class="project-icon" src="/assets/img/flagships/claudemonitor.svg" width="48" height="48" style="view-transition-name:claudemonitor-icon" loading="lazy" alt="">
+                <h3><a href="/projects/claude-usage-monitor/" style="view-transition-name:claudemonitor-title">Claude Usage Monitor</a></h3>
               </div>
-              <div class="chips">
-                <span class="chip">Python 3.12</span><span class="chip">PySide6 / Qt</span><span class="chip">SQLAlchemy</span>
-                <span class="chip">httpx</span><span class="chip">pandas</span><span class="chip">ReportLab</span>
-                <span class="chip">PyInstaller</span><span class="chip">Windows 10 / 11</span>
-              </div>
-              <div class="flagship-links">
-                <a class="link-pill solid" href="https://sengphirum.github.io/PLXY_ClaudeMonitor/" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-book"/></svg>Documentation<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
-                </a>
-                <a class="link-pill" href="https://sengphirum.github.io/PLXY_ClaudeMonitor/DOWNLOADS/" target="_blank" rel="noopener noreferrer">
-                  <svg aria-hidden="true"><use href="#i-download"/></svg>Download for Windows
-                </a>
-              </div>
+              <p>A Windows desktop app that shows the owners of a Claude organization who is actually using it.</p>
+              <span class="project-open" aria-hidden="true">See how it works<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></span>
             </div>
           </article>
 
@@ -659,71 +419,69 @@
 
         <div class="game-list">
 
-          <article class="game-card" data-reveal id="g-lengbiaort">
+          <article class="game-card trace" data-reveal id="g-lengbiaort">
             <div class="game-head">
-              <img class="game-logo" src="assets/img/games/lengbiaort-icon.webp" width="76" height="76" loading="lazy" decoding="async" alt="Leng Bia Ort logo">
+              <img class="game-logo" style="view-transition-name:lengbiaort-icon" src="/assets/img/games/lengbiaort-icon.webp" width="76" height="76" loading="lazy" decoding="async" alt="Leng Bia Ort logo">
               <div>
                 <span class="game-kind">Card games · 3D tables</span>
-                <h3>Leng Bia Ort</h3>
+                <h3 style="view-transition-name:lengbiaort-title">Leng Bia Ort</h3>
               </div>
             </div>
             <p class="game-summary">
-              Six Khmer and Southeast Asian card games — Tienlen, Kap Hai, Siku, Kontail, Pok and
-              Oungdu — around a 3D table. Play offline against computer opponents, or online with
-              friends while AI players fill the empty seats. In Khmer and English.
+              Six Khmer and Southeast Asian card games around a 3D table, offline or online with friends.
             </p>
             <div class="game-shots">
-              <a class="game-shot is-lead" href="assets/img/games/lengbiaort-tienlen.webp" target="_blank" rel="noopener">
-                <img src="assets/img/games/lengbiaort-tienlen-800.webp" srcset="assets/img/games/lengbiaort-tienlen-800.webp 800w, assets/img/games/lengbiaort-tienlen.webp 1600w" sizes="(max-width: 1024px) 90vw, 520px" width="1600" height="900" loading="lazy" decoding="async" alt="A Tienlen hand in Leng Bia Ort: thirteen cards fanned in front of a 3D table with three opponents">
+              <a class="game-shot is-lead" style="view-transition-name:lengbiaort-shot" href="/assets/img/games/lengbiaort-tienlen.webp" target="_blank" rel="noopener">
+                <img src="/assets/img/games/lengbiaort-tienlen-800.webp" srcset="/assets/img/games/lengbiaort-tienlen-800.webp 800w, /assets/img/games/lengbiaort-tienlen.webp 1600w" sizes="(max-width: 1024px) 90vw, 520px" width="1600" height="900" loading="lazy" decoding="async" alt="A Tienlen hand in Leng Bia Ort: thirteen cards fanned in front of a 3D table with three opponents">
               </a>
-                <a class="game-shot" href="assets/img/games/lengbiaort-home.webp" target="_blank" rel="noopener">
-                  <img src="assets/img/games/lengbiaort-home-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Leng Bia Ort home screen with the choice of card games">
+                <a class="game-shot" href="/assets/img/games/lengbiaort-home.webp" target="_blank" rel="noopener">
+                  <img src="/assets/img/games/lengbiaort-home-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Leng Bia Ort home screen with the choice of card games">
                 </a>
-                <a class="game-shot" href="assets/img/games/lengbiaort-pok.webp" target="_blank" rel="noopener">
-                  <img src="assets/img/games/lengbiaort-pok-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="A six-player round of Pok in Leng Bia Ort">
+                <a class="game-shot" href="/assets/img/games/lengbiaort-pok.webp" target="_blank" rel="noopener">
+                  <img src="/assets/img/games/lengbiaort-pok-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="A six-player round of Pok in Leng Bia Ort">
                 </a>
-                <a class="game-shot" href="assets/img/games/lengbiaort-kontail.webp" target="_blank" rel="noopener">
-                  <img src="assets/img/games/lengbiaort-kontail-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="A four-player round of Kontail in Leng Bia Ort">
+                <a class="game-shot" href="/assets/img/games/lengbiaort-kontail.webp" target="_blank" rel="noopener">
+                  <img src="/assets/img/games/lengbiaort-kontail-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="A four-player round of Kontail in Leng Bia Ort">
                 </a>
             </div>
             <div class="game-links">
               <a class="link-pill solid" href="https://leng-bia-ort.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Play Leng Bia Ort">
-                <svg aria-hidden="true"><use href="#i-play"/></svg>Play now<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-play"/></svg>Play now<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-out"/></svg>
               </a>
+              <a class="link-pill" href="/projects/leng-bia-ort/" aria-label="About Leng Bia Ort">About the game<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></a>
             </div>
           </article>
 
-          <article class="game-card" data-reveal id="g-khmerempirekart">
+          <article class="game-card trace" data-reveal id="g-khmerempirekart">
             <div class="game-head">
-              <img class="game-logo" src="assets/img/games/khmerempirekart-icon.webp" width="76" height="76" loading="lazy" decoding="async" alt="Khmer Empire Kart logo">
+              <img class="game-logo" style="view-transition-name:khmerempirekart-icon" src="/assets/img/games/khmerempirekart-icon.webp" width="76" height="76" loading="lazy" decoding="async" alt="Khmer Empire Kart logo">
               <div>
                 <span class="game-kind">Kart racing · 3D</span>
-                <h3>Khmer Empire Kart</h3>
+                <h3 style="view-transition-name:khmerempirekart-title">Khmer Empire Kart</h3>
               </div>
             </div>
             <p class="game-summary">
-              A 3D kart racer set around Angkor. Pick one of eight Khmer kings and queens, then race
-              three laps against seven rivals — drift for boosts, collect gold, and use the Royal rush,
-              Lotus shield and Gong blast power-ups. Three speed classes, from 100 to 200 cc.
+              A 3D kart race around Angkor with eight Khmer kings and queens, drifting and power-ups.
             </p>
             <div class="game-shots">
-              <a class="game-shot is-lead" href="assets/img/games/khmerempirekart-home.webp" target="_blank" rel="noopener">
-                <img src="assets/img/games/khmerempirekart-home-800.webp" srcset="assets/img/games/khmerempirekart-home-800.webp 800w, assets/img/games/khmerempirekart-home.webp 1600w" sizes="(max-width: 1024px) 90vw, 520px" width="1600" height="900" loading="lazy" decoding="async" alt="Khmer Empire Kart title screen: a crowned king in a golden naga kart in front of Angkor Wat">
+              <a class="game-shot is-lead" style="view-transition-name:khmerempirekart-shot" href="/assets/img/games/khmerempirekart-home.webp" target="_blank" rel="noopener">
+                <img src="/assets/img/games/khmerempirekart-home-800.webp" srcset="/assets/img/games/khmerempirekart-home-800.webp 800w, /assets/img/games/khmerempirekart-home.webp 1600w" sizes="(max-width: 1024px) 90vw, 520px" width="1600" height="900" loading="lazy" decoding="async" alt="Khmer Empire Kart title screen: a crowned king in a golden naga kart in front of Angkor Wat">
               </a>
-                <a class="game-shot" href="assets/img/games/khmerempirekart-start.webp" target="_blank" rel="noopener">
-                  <img src="assets/img/games/khmerempirekart-start-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Eight karts leaving the start line in Khmer Empire Kart">
+                <a class="game-shot" href="/assets/img/games/khmerempirekart-start.webp" target="_blank" rel="noopener">
+                  <img src="/assets/img/games/khmerempirekart-start-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Eight karts leaving the start line in Khmer Empire Kart">
                 </a>
-                <a class="game-shot" href="assets/img/games/khmerempirekart-boost.webp" target="_blank" rel="noopener">
-                  <img src="assets/img/games/khmerempirekart-boost-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Karts boosting along the Angkor circuit">
+                <a class="game-shot" href="/assets/img/games/khmerempirekart-boost.webp" target="_blank" rel="noopener">
+                  <img src="/assets/img/games/khmerempirekart-boost-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Karts boosting along the Angkor circuit">
                 </a>
-                <a class="game-shot" href="assets/img/games/khmerempirekart-garage.webp" target="_blank" rel="noopener">
-                  <img src="assets/img/games/khmerempirekart-garage-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="The royal garage, where players choose a racer">
+                <a class="game-shot" href="/assets/img/games/khmerempirekart-garage.webp" target="_blank" rel="noopener">
+                  <img src="/assets/img/games/khmerempirekart-garage-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="The royal garage, where players choose a racer">
                 </a>
             </div>
             <div class="game-links">
               <a class="link-pill solid" href="https://khmerempirekart.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Play Khmer Empire Kart">
-                <svg aria-hidden="true"><use href="#i-play"/></svg>Play now<svg aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-play"/></svg>Play now<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-out"/></svg>
               </a>
+              <a class="link-pill" href="/projects/khmer-empire-kart/" aria-label="About Khmer Empire Kart">About the game<svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></a>
             </div>
           </article>
 
@@ -732,57 +490,38 @@
     </section>
 
     <!-- ============================ PUBLIC WORK ========================= -->
-    <section class="section" id="work" data-section="Projects">
+    <section class="section" id="work" data-section="Public work">
       <div class="wrap">
         <div class="section-head">
           <div data-reveal>
-            <span class="section-label">Projects</span>
-            <h2>Public work, live from GitHub</h2>
+            <span class="section-label">Public work</span>
+            <h2>Latest updates, live from GitHub</h2>
           </div>
           <p class="section-copy" data-reveal>
-            Every public repository is loaded straight from the GitHub API, grouped into focus areas.
-            Filter by what a project is for, search across names, languages and topics, or switch to the
-            compact list. New public work appears here without a site update.
+            The three most recently updated repositories, loaded straight from GitHub. The Projects page
+            lists every public one, with search and filters by focus area.
           </p>
         </div>
 
-        <div class="repo-toolbar" data-reveal>
-          <div class="search-wrap">
-            <svg aria-hidden="true"><use href="#i-search"/></svg>
-            <label class="visually-hidden" for="repo-search">Search repositories</label>
-            <input class="search" id="repo-search" type="search" placeholder="Search projects, topics, or languages…" autocomplete="off">
-          </div>
-          <label class="visually-hidden" for="repo-sort">Sort repositories</label>
-          <select class="sort" id="repo-sort">
-            <option value="updated">Recently updated</option>
-            <option value="stars">Most starred</option>
-            <option value="name">Name A–Z</option>
-          </select>
-          <div class="view-toggle" role="group" aria-label="Project layout">
-            <button type="button" class="is-active" data-view="grid" aria-label="Grid view" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
-            <button type="button" data-view="list" aria-label="List view" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
-          </div>
+        <div id="repo-latest" aria-live="polite" aria-busy="true">
+          <div class="repo-status"><div><div class="spinner" aria-hidden="true"></div>Loading the latest repositories…</div></div>
         </div>
-
-        <div class="tag-filters" id="tag-filters" role="group" aria-label="Filter projects by focus area"></div>
-
-        <div id="repo-content" aria-live="polite" aria-busy="true">
-          <div class="repo-status"><div><div class="spinner" aria-hidden="true"></div>Loading public repositories…</div></div>
+        <div class="more-row">
+          <a class="button primary" href="/projects/#repositories">Browse all public repositories<svg aria-hidden="true" width="17" height="17"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></a>
+        </div>
+        <div class="metrics" aria-label="Portfolio statistics">
+          <div class="metric"><strong class="metric-value" id="repo-count">—</strong><span class="metric-label">Public repositories</span></div>
+          <div class="metric"><strong class="metric-value" id="star-count">—</strong><span class="metric-label">Stars earned</span></div>
+          <div class="metric"><strong class="metric-value" id="language-count">—</strong><span class="metric-label">Languages used</span></div>
+          <div class="metric"><strong class="metric-value">4</strong><span class="metric-label">Documentation sites</span></div>
         </div>
       </div>
     </section>
 
-    <div class="metrics" aria-label="Portfolio statistics">
-      <div class="metric"><strong class="metric-value" id="repo-count">—</strong><span class="metric-label">Public repositories</span></div>
-      <div class="metric"><strong class="metric-value" id="star-count">—</strong><span class="metric-label">Stars earned</span></div>
-      <div class="metric"><strong class="metric-value" id="language-count">—</strong><span class="metric-label">Languages used</span></div>
-      <div class="metric"><strong class="metric-value">4</strong><span class="metric-label">Documentation sites</span></div>
-    </div>
-
     <!-- ============================== CONTACT ========================== -->
     <section class="section on-navy" id="contact" data-section="Contact">
       <div class="wrap contact-grid" data-reveal>
-        <img class="contact-photo" src="./profile-professional-440.webp" width="440" height="440"
+        <img class="contact-photo" src="/profile-professional-440.webp" width="440" height="440"
              alt="Phirum Seng, studio portrait in a navy suit" loading="lazy" decoding="async">
         <div>
           <span class="section-label">Contact</span>
@@ -794,8 +533,8 @@
             enterprise integrations, and applied AI or infrastructure work.
           </p>
           <div class="contact-actions">
-            <a class="button primary" href="mailto:sengphirum143@gmail.com"><svg width="17" height="17" aria-hidden="true"><use href="#i-mail"/></svg>Start a conversation</a>
-            <button class="button" type="button" id="copy-email" data-email="sengphirum143@gmail.com"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-email-label">Copy email</span></button>
+            <a class="button primary" href="mailto:sengphirum143@gmail.com"><svg width="17" height="17" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"/></svg>Start a conversation</a>
+            <button class="button" type="button" id="copy-email" data-email="sengphirum143@gmail.com"><svg width="16" height="16" aria-hidden="true"><use href="/assets/img/icons.svg#i-copy"/></svg><span id="copy-email-label">Copy email</span></button>
           </div>
         </div>
       </div>
@@ -806,25 +545,26 @@
     <div class="footer-grid wrap">
       <div class="footer-about">
         <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true"><img src="./assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
           <span class="brand-name">Phirum Seng</span>
         </a>
         <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
       </div>
       <div class="footer-col">
-        <h2>Documentation</h2>
+        <h2>Projects</h2>
         <ul>
-          <li><a href="https://sengphirum.github.io/KNetraHub/documentation" target="_blank" rel="noopener noreferrer">KNetraHub</a></li>
-          <li><a href="https://sengphirum.github.io/PLXY_AICC/" target="_blank" rel="noopener noreferrer">PLXY AI Call Center</a></li>
-          <li><a href="https://sengphirum.github.io/PLXY_DrowsyGuard/" target="_blank" rel="noopener noreferrer">DrowsyGuard MCU</a></li>
-          <li><a href="https://sengphirum.github.io/PLXY_ClaudeMonitor/" target="_blank" rel="noopener noreferrer">Claude Usage Monitor</a></li>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h2>Games</h2>
+        <h2>More</h2>
         <ul>
-          <li><a href="https://leng-bia-ort.vercel.app" target="_blank" rel="noopener noreferrer">Leng Bia Ort</a></li>
-          <li><a href="https://khmerempirekart.vercel.app" target="_blank" rel="noopener noreferrer">Khmer Empire Kart</a></li>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -836,79 +576,11 @@
         </ul>
       </div>
     </div>
-    <div class="footer-base wrap">© <span id="year">2026</span> Phirum Seng</div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
   </footer>
 
-  <nav class="section-rail" id="section-rail" aria-label="Section navigation"></nav>
-
-  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
-    <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-  </button>
-
-  <!-- ========================= COMMAND PALETTE ======================== -->
-  <div class="palette-backdrop" id="palette" role="dialog" aria-modal="true" aria-label="Quick navigator" hidden>
-    <div class="palette">
-      <div class="palette-input-row">
-        <svg aria-hidden="true"><use href="#i-search"/></svg>
-        <label class="visually-hidden" for="palette-input">Search the site</label>
-        <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project, or action…" autocomplete="off" spellcheck="false">
-        <button class="icon-button" type="button" id="palette-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-      <div class="palette-results" id="palette-results"></div>
-      <div class="palette-foot">
-        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-        <span><kbd>↵</kbd> open</span>
-        <span><kbd>Esc</kbd> close</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================ ASSISTANT ========================== -->
-  <button class="assistant-launcher" id="assistant-launcher" type="button" aria-expanded="false" aria-controls="assistant-panel">
-    <svg class="bot-avatar" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot-avatar"/></svg>
-    <span class="launcher-text"><b>Ask PhirumBot</b><span>Runs in your browser</span></span>
-  </button>
-
-  <section class="assistant-panel" id="assistant-panel" aria-label="PhirumBot assistant" hidden>
-    <header class="assistant-head">
-      <svg class="bot-avatar" viewBox="0 0 100 100" aria-hidden="true"><use href="#bot-avatar"/></svg>
-      <div class="assistant-id">
-        <b>PhirumBot</b>
-        <span id="assistant-state">Instant mode · offline</span>
-      </div>
-      <button class="icon-button" type="button" id="assistant-reset" aria-label="Start a new conversation"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
-      <button class="icon-button" type="button" id="assistant-close" aria-label="Close the assistant"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    </header>
-
-    <div class="engine-bar">
-      <div class="engine-row">
-        <div class="engine-tabs" role="group" aria-label="Answer engine">
-          <button type="button" class="is-active" data-engine="instant" aria-pressed="true">Instant</button>
-          <button type="button" data-engine="neural" aria-pressed="false">Neural LLM</button>
-        </div>
-      </div>
-      <p class="engine-note" id="engine-note">Retrieval over Phirum's profile. No download, works offline.</p>
-      <div class="engine-row" id="neural-controls" hidden>
-        <label class="visually-hidden" for="model-select">Local model</label>
-        <select class="model-select" id="model-select"></select>
-        <button class="engine-load" type="button" id="model-load">Load model</button>
-      </div>
-      <div class="engine-progress" id="engine-progress" hidden><i></i></div>
-      <p class="engine-status" id="engine-status" hidden></p>
-    </div>
-
-    <div class="assistant-log" id="assistant-log" role="log" aria-live="polite"></div>
-
-    <div class="assistant-suggestions" id="assistant-suggestions"></div>
-
-    <form class="assistant-composer" id="assistant-form">
-      <label class="visually-hidden" for="assistant-input">Message PhirumBot</label>
-      <textarea id="assistant-input" rows="1" placeholder="Ask about the work…" autocomplete="off"></textarea>
-      <button class="assistant-send" type="submit" id="assistant-send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
-    </form>
-    <p class="assistant-foot">Answers are generated on your device from a profile knowledge base. Nothing you type leaves the browser.</p>
-  </section>
-
-  <script src="./assets/js/site.js?v=20261228" defer></script>
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
 </body>
 </html>

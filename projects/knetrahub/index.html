@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="KNetraHub is a self-hosted portal that runs six infrastructure operations apps behind one login, one theme and one audit trail. See how it works, how it is secured and what it is built with.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/knetrahub/">
+
+  <meta property="og:title" content="KNetraHub — Phirum Seng">
+  <meta property="og:description" content="KNetraHub is a self-hosted portal that runs six infrastructure operations apps behind one login, one theme and one audit trail. See how it works, how it is secured and what it is built with.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/knetrahub.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KNetraHub: Self-hosted infrastructure operations behind one login, one theme and one audit trail.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/knetrahub/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>KNetraHub — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "KNetraHub",
+      "description": "KNetraHub is a self-hosted portal that runs six infrastructure operations apps behind one login, one theme and one audit trail. See how it works, how it is secured and what it is built with.",
+      "url": "https://sengphirum.github.io/projects/knetrahub/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "codeRepository": "https://github.com/SengPhirum/KNetraHub"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "KNetraHub",
+          "item": "https://sengphirum.github.io/projects/knetrahub/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">KNetraHub</li>
+        </ol>
+        <div class="page-grid">
+          <div>
+            <p class="hero-role">Flagship · Infrastructure</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/flagships/knetrahub.svg" width="76" height="76" style="view-transition-name:knetrahub-icon" alt="">
+              <h1 style="view-transition-name:knetrahub-title">KNetraHub</h1>
+            </div>
+            <p class="page-lead">Khmer Netra Hub is a portal for everything in your infrastructure. It puts six operations apps behind one login, one theme and one audit trail.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://sengphirum.github.io/KNetraHub/documentation" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-book"/></svg>Read the documentation</a>
+              <a class="button" href="https://github.com/SengPhirum/KNetraHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-github"/></svg>View the code</a>
+            </div>
+          </div>
+          <dl class="spec-sheet">
+            <div><dt>Role</dt><dd>Founder and author</dd></div>
+            <div><dt>Version</dt><dd>0.1.9</dd></div>
+            <div><dt>Type</dt><dd>Self-hosted web platform</dd></div>
+            <div><dt>Formerly</dt><dd>DockHub</dd></div>
+            <div><dt>Source</dt><dd>Public on GitHub</dd></div>
+          </dl>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>6</dt><dd>operations apps</dd><dd>Each can be switched on or off</dd></div>
+        <div class="fact" data-port><dt>1</dt><dd>login and one deploy</dd><dd>A single image to run</dd></div>
+        <div class="fact" data-port><dt>4</dt><dd>access levels in each app</dd><dd>Viewer, operator, manager, admin</dd></div>
+        <div class="fact" data-port><dt>0</dt><dd>message brokers to run</dd><dd>The database coordinates</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <div data-reveal>
+            <span class="section-label">Overview</span>
+            <h2>One portal in front of the whole infrastructure</h2>
+          </div>
+          <div class="prose" data-reveal>
+<p>Infrastructure teams usually work across many separate consoles, each with its own accounts, look and logs. KNetraHub gives them one portal shell for sign-in, permissions, notifications and audit, with the operations apps inside it.</p>
+<p>Each app is a Nuxt layer, and all of them <strong>merge into one build</strong>. There are no iframes, no micro-frontends and no remote modules to keep in step. The result is one image and one deployment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">How it works</span>
+            <h2>From sign-in to audit trail</h2>
+          </div>
+        </div>
+        <div class="walk" data-walk>
+          <div class="walk-stage on-navy" aria-hidden="true">
+            <svg viewBox="0 0 420 404" role="presentation">
+              <path class="wl" data-n="op-shell" d="M210 50 V88"/>
+              <g class="wn wx" data-n="replicas"><rect class="bare" x="26" y="82" width="388" height="196" rx="12" stroke-dasharray="5 5"/><rect class="bare" x="19" y="88" width="388" height="196" rx="12" stroke-dasharray="5 5"/></g>
+              <g class="wn" data-n="shell"><rect x="10" y="94" width="394" height="196" rx="12"/><text class="start" x="26" y="119">Portal shell</text></g>
+              <path class="wl" data-n="apps-db" d="M60 290 V326"/>
+              <path class="wl" data-n="apps-db" d="M118 290 V326"/>
+              <path class="wl" data-n="apps-db" d="M176 290 V326"/>
+              <path class="wl" data-n="apps-db" d="M234 290 V326"/>
+              <path class="wl" data-n="apps-db" d="M292 290 V326"/>
+              <path class="wl" data-n="apps-db" d="M350 290 V326"/>
+              <g class="wn" data-n="op"><rect x="130" y="8" width="160" height="42" rx="8"/><text x="210" y="33.5">Operator</text></g>
+              <g class="wn" data-n="auth"><rect x="26" y="130" width="116" height="36" rx="8"/><text x="84" y="152.5">Sign-on</text></g>
+              <g class="wn" data-n="perm"><rect x="150" y="130" width="116" height="36" rx="8"/><text x="208" y="152.5">Permissions</text></g>
+              <g class="wn" data-n="audit"><rect x="274" y="130" width="116" height="36" rx="8"/><text x="332" y="152.5">Audit trail</text></g>
+              <g class="wn" data-n="apps"><rect x="26" y="182" width="116" height="40" rx="8"/><text x="84" y="206.5">Docker</text></g>
+              <g class="wn" data-n="apps"><rect x="150" y="182" width="116" height="40" rx="8"/><text x="208" y="206.5">Monitoring</text></g>
+              <g class="wn" data-n="apps"><rect x="274" y="182" width="116" height="40" rx="8"/><text x="332" y="206.5">Work</text></g>
+              <g class="wn" data-n="apps"><rect x="26" y="230" width="116" height="40" rx="8"/><text x="84" y="254.5">PAM</text></g>
+              <g class="wn" data-n="apps"><rect x="150" y="230" width="116" height="40" rx="8"/><text x="208" y="254.5">IPAM</text></g>
+              <g class="wn" data-n="apps"><rect x="274" y="230" width="116" height="40" rx="8"/><text x="332" y="254.5">Databases</text></g>
+              <g class="wn" data-n="dbs"><path d="M36 334 v30 a24 7 0 0 0 48 0 v-30"/><ellipse cx="60" cy="334" rx="24" ry="7"/></g>
+              <g class="wn" data-n="dbs"><path d="M94 334 v30 a24 7 0 0 0 48 0 v-30"/><ellipse cx="118" cy="334" rx="24" ry="7"/></g>
+              <g class="wn" data-n="dbs"><path d="M152 334 v30 a24 7 0 0 0 48 0 v-30"/><ellipse cx="176" cy="334" rx="24" ry="7"/></g>
+              <g class="wn" data-n="dbs"><path d="M210 334 v30 a24 7 0 0 0 48 0 v-30"/><ellipse cx="234" cy="334" rx="24" ry="7"/></g>
+              <g class="wn" data-n="dbs"><path d="M268 334 v30 a24 7 0 0 0 48 0 v-30"/><ellipse cx="292" cy="334" rx="24" ry="7"/></g>
+              <g class="wn" data-n="dbs"><path d="M326 334 v30 a24 7 0 0 0 48 0 v-30"/><ellipse cx="350" cy="334" rx="24" ry="7"/></g>
+              <text class="wt" x="210" y="396" text-anchor="middle">one PostgreSQL database per app</text>
+            </svg>
+          </div>
+          <ol class="walk-steps">
+            <li data-on="op op-shell auth">
+              <h3><button type="button">Sign in once</button></h3>
+              <p>Local accounts, LDAP or Active Directory, and OIDC single sign-on all lead to the same portal.</p>
+            </li>
+            <li data-on="auth perm shell apps">
+              <h3><button type="button">Open an app</button></h3>
+              <p>The portal shows the apps a person's role allows. Server-side middleware checks that role again on every API route.</p>
+            </li>
+            <li data-on="apps apps-db dbs">
+              <h3><button type="button">Work in that app&#x27;s own database</button></h3>
+              <p>Every app owns a dedicated PostgreSQL database. Switching an app off stops its work but keeps its data.</p>
+            </li>
+            <li data-on="replicas shell apps-db dbs">
+              <h3><button type="button">Run as many copies as needed</button></h3>
+              <p>The database coordinates the replicas through advisory locks, lease-based job queues and <code>LISTEN</code>/<code>NOTIFY</code>. There is no Redis and no message broker.</p>
+            </li>
+            <li data-on="audit apps">
+              <h3><button type="button">Leave one audit trail</button></h3>
+              <p>A tamper-aware log records who did what, in every module.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">The apps</span>
+            <h2>Six apps, each with a clear job</h2>
+          </div>
+        </div>
+        <ul class="tiles" data-reveal>
+          <li><h3>Docker</h3><p>A Swarm console for nodes, services, stacks, tasks, networks and secrets, with Git-versioned deploys and one-click rollback.</p></li>
+          <li><h3>Monitoring</h3><p>A clean-room LibreNMS equivalent: discovery and polling, a durable job queue, and SNMP trap and syslog receivers. No simulated data.</p></li>
+          <li><h3>Work</h3><p>A clean-room ClickUp equivalent: spaces, lists, tasks with subtasks and dependencies, docs, comments and time tracking.</p></li>
+          <li><h3>Privileged Access</h3><p>A credential vault with online key rotation, approvals, recorded sessions, just-in-time access and break-glass.</p></li>
+          <li><h3>IP Management</h3><p>Subnets, VLANs, VRFs, racks, circuits and NAT, with a request and approval workflow.</p></li>
+          <li><h3>Database Manager</h3><p>Governed connections, a SQL editor with limits enforced by the server, and read-only policies for production.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Engineering</span>
+            <h2>How it is secured and kept running</h2>
+          </div>
+        </div>
+        <dl class="notes" data-reveal>
+          <div><dt>Encryption at rest</dt><dd>LDAP bind passwords, OIDC secrets, registry credentials, alert channels and SNMP credentials are encrypted with AES-256-GCM. The privileged-access vault adds envelope encryption under a versioned master key.</dd></div>
+          <div><dt>Role changes</dt><dd>Access levels are mapped live in Settings, so a change needs no redeploy.</dd></div>
+          <div><dt>Updates</dt><dd>Sessions are stateless, so rolling updates cause no downtime.</dd></div>
+          <div><dt>Backup and restore</dt><dd>With one database per app, a backup or restore always targets exactly one of them.</dd></div>
+          <div><dt>Data access</dt><dd>Raw parameterised SQL on PostgreSQL and TimescaleDB, with no ORM in between.</dd></div>
+          <div><dt>Testing</dt><dd>Vitest and Playwright, with GitHub Actions publishing the documentation.</dd></div>
+        </dl>
+        <div class="stack-row" data-reveal>
+          <h3>Built with</h3>
+          <div class="chips"><span class="chip">Nuxt 4</span><span class="chip">Vue 3</span><span class="chip">Nuxt UI 4</span><span class="chip">Tailwind v4</span><span class="chip">PostgreSQL</span><span class="chip">TimescaleDB</span><span class="chip">Docker Swarm</span><span class="chip">Keycloak</span><span class="chip">Vitest</span><span class="chip">Playwright</span></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/plxy-ai-call-center/">
+        <img class="project-icon" src="/assets/img/flagships/plxy-aicc.svg" width="64" height="64" style="view-transition-name:aicc-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:aicc-title">PLXY AI Call Center</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
+</body>
+</html>

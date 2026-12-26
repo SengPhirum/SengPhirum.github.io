@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="DrowsyGuard MCU is a research prototype that detects driver drowsiness from eyelid closure on a low-cost ESP32-S3 board. See the detection pipeline, the hardware build and the known limits.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/drowsyguard-mcu/">
+
+  <meta property="og:title" content="DrowsyGuard MCU — Phirum Seng">
+  <meta property="og:description" content="DrowsyGuard MCU is a research prototype that detects driver drowsiness from eyelid closure on a low-cost ESP32-S3 board. See the detection pipeline, the hardware build and the known limits.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/drowsyguard-mcu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DrowsyGuard MCU: Low-cost, camera-based driver drowsiness detection designed for retrofit into older vehicles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/drowsyguard-mcu/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>DrowsyGuard MCU — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "DrowsyGuard MCU",
+      "description": "DrowsyGuard MCU is a research prototype that detects driver drowsiness from eyelid closure on a low-cost ESP32-S3 board. See the detection pipeline, the hardware build and the known limits.",
+      "url": "https://sengphirum.github.io/projects/drowsyguard-mcu/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "codeRepository": "https://github.com/SengPhirum/PLXY_DrowsyGuard"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DrowsyGuard MCU",
+          "item": "https://sengphirum.github.io/projects/drowsyguard-mcu/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">DrowsyGuard MCU</li>
+        </ol>
+        <div class="page-grid">
+          <div>
+            <p class="hero-role">IoT concept</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/flagships/drowsyguard.webp" width="76" height="76" style="view-transition-name:drowsyguard-icon" alt="">
+              <h1 style="view-transition-name:drowsyguard-title">DrowsyGuard MCU</h1>
+            </div>
+            <p class="page-lead">A low-cost camera unit that watches for drowsy driving, designed to be fitted into older vehicles.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://sengphirum.github.io/PLXY_DrowsyGuard/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-book"/></svg>Read the documentation</a>
+              <a class="button" href="https://github.com/SengPhirum/PLXY_DrowsyGuard" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-github"/></svg>View the code</a>
+            </div>
+          </div>
+          <dl class="spec-sheet">
+            <div><dt>Status</dt><dd>Research prototype</dd></div>
+            <div><dt>Board</dt><dd>ESP32-S3-WROOM-1 N16R8</dd></div>
+            <div><dt>Camera</dt><dd>OV3660</dd></div>
+            <div><dt>Audio</dt><dd>MAX98357A amplifier, 3 W speaker</dd></div>
+            <div><dt>Source</dt><dd>Public on GitHub</dd></div>
+          </dl>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>11.3k</dt><dd>model parameters</dd><dd>Small enough for the board</dd></div>
+        <div class="fact" data-port><dt>0.9 ms</dt><dd>per frame, both eyes</dd><dd>Approximate</dd></div>
+        <div class="fact" data-port><dt>4</dt><dd>cues in the risk score</dd><dd>Eyes, blinks, yawns, nods</dd></div>
+        <div class="fact" data-port><dt>7</dt><dd>wires in the whole build</dd><dd>Camera uses a ribbon</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <div data-reveal>
+            <span class="section-label">Overview</span>
+            <h2>Watch the eyelids, not the whole face</h2>
+          </div>
+          <div class="prose" data-reveal>
+<p>The obvious approach is to judge the whole face: does this person look drowsy? But a model trained that way on the DDD dataset learned to recognise <strong>drivers</strong>, not drowsiness.</p>
+<p>DrowsyGuard measures <strong>how long the eyelids stay closed over time</strong>. That is the mechanism itself, and it's cheaper to run, because the model only needs a 32×32 pixel image of each eye.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">How it works</span>
+            <h2>From camera frame to alert</h2>
+          </div>
+        </div>
+        <div class="walk" data-walk>
+          <div class="walk-stage on-navy" aria-hidden="true">
+            <svg viewBox="0 0 420 462" role="presentation">
+              <path class="wl" data-n="cam-face" d="M128 88 H168"/>
+              <path class="wl" data-n="face-eyes" d="M296 88 H326"/>
+              <path class="wl" data-n="eyes-time" d="M369 172 V204"/>
+              <path class="wl" data-n="time-cues" d="M210 268 V292"/>
+              <path class="wl" data-n="cues-out" d="M105 390 V412 M315 390 V412"/>
+              <g class="wn" data-n="cam"><rect x="8" y="60" width="120" height="56" rx="8"/><text x="68" y="84.5">Camera</text><text class="sub" x="68" y="101.5">OV3660</text></g>
+              <g class="wn" data-n="face"><path class="bare" d="M174 32 v-16 h16 M274 16 h16 v16 M290 144 v16 h-16 M190 160 h-16 v-16"/><ellipse cx="232" cy="88" rx="44" ry="58"/><circle class="solid" cx="215" cy="76" r="3.4"/><circle class="solid" cx="249" cy="76" r="3.4"/><circle class="solid" cx="232" cy="95" r="3.4"/><circle class="solid" cx="219" cy="116" r="3.4"/><circle class="solid" cx="245" cy="116" r="3.4"/></g>
+              <g class="wn" data-n="eyes"><rect x="328" y="8" width="82" height="74" rx="8"/><g class="lid"><path d="M343 45 q26 -26 52 0 q-26 26 -52 0Z"/><circle class="solid" cx="369" cy="45" r="7"/></g></g>
+              <g class="wn" data-n="eyes"><rect x="328" y="96" width="82" height="74" rx="8"/><g class="lid"><path d="M343 133 q26 -26 52 0 q-26 26 -52 0Z"/><circle class="solid" cx="369" cy="133" r="7"/></g></g>
+              <g class="wn" data-n="time"><rect x="8" y="204" width="404" height="64" rx="8"/><path class="bare signal" d="M22 248 h40 l6 -26 l6 26 h54 l6 -26 l6 26 h48 l8 -30 h54 l8 30 h30 l6 -26 l6 26 h34 l8 -30 h38"/></g>
+              <g class="wn" data-n="cues"><rect x="8" y="292" width="404" height="98" rx="8"/><text class="sub start" x="22" y="314">PERCLOS</text><rect class="track" x="142" y="306" width="216" height="8" rx="4"/><rect class="fill" x="142" y="306" width="216" height="8" rx="4"/><text class="sub" x="386" y="314">0.55</text><text class="sub start" x="22" y="334">Long, slow blinks</text><rect class="track" x="142" y="326" width="216" height="8" rx="4"/><rect class="fill" x="142" y="326" width="78.5455" height="8" rx="4"/><text class="sub" x="386" y="334">0.20</text><text class="sub start" x="22" y="354">Yawning</text><rect class="track" x="142" y="346" width="216" height="8" rx="4"/><rect class="fill" x="142" y="346" width="58.9091" height="8" rx="4"/><text class="sub" x="386" y="354">0.15</text><text class="sub start" x="22" y="374">Head nodding</text><rect class="track" x="142" y="366" width="216" height="8" rx="4"/><rect class="fill" x="142" y="366" width="39.2727" height="8" rx="4"/><text class="sub" x="386" y="374">0.10</text></g>
+              <g class="wn" data-n="alert"><rect x="8" y="412" width="194" height="42" rx="8"/><text x="105" y="437.5">Speaker alert</text></g>
+              <g class="wn" data-n="wifi"><rect x="218" y="412" width="194" height="42" rx="8"/><text x="315" y="437.5">Wi-Fi live preview</text></g>
+            </svg>
+          </div>
+          <ol class="walk-steps">
+            <li data-on="cam cam-face face">
+              <h3><button type="button">Find the face</button></h3>
+              <p>YuNet locates the face and five landmarks: both eyes, the nose and the corners of the mouth.</p>
+            </li>
+            <li data-on="face face-eyes eyes">
+              <h3><button type="button">Read each eye</button></h3>
+              <p>A small neural network looks at a 32×32 crop of each eye and estimates how likely it is to be closed.</p>
+            </li>
+            <li data-on="eyes eyes-time time">
+              <h3><button type="button">Follow it over time</button></h3>
+              <p>The share of time the eyes are closed, known as PERCLOS, separates a normal blink from a microsleep.</p>
+            </li>
+            <li data-on="time time-cues cues">
+              <h3><button type="button">Combine four cues</button></h3>
+              <p>Eye closure carries the most weight, followed by long blinks, yawning and head nodding. Each is compared with that driver's own recent baseline.</p>
+            </li>
+            <li data-on="cues cues-out alert wifi">
+              <h3><button type="button">Warn the driver</button></h3>
+              <p>A small speaker gives the alert. The board also serves a live preview over its own Wi-Fi, so it needs no display.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Engineering</span>
+            <h2>Small decisions that matter</h2>
+          </div>
+        </div>
+        <dl class="notes" data-reveal>
+          <div><dt>Sneezes</dt><dd>A sneeze shuts the eyes for about a second, which a simple detector would score as a microsleep. DrowsyGuard detects sneezes in order to ignore them.</dd></div>
+          <div><dt>The build</dt><dd>Seven wires: five to the amplifier and two to the speaker. The documentation includes a full assembly guide with eleven labelled diagrams.</dd></div>
+          <div><dt>The model</dt><dd>46 KB with 11.3k parameters, converted to 8-bit integers for the ESP32-S3.</dd></div>
+          <div><dt>Honest test data</dt><dd>Neighbouring frames of the same driver must never appear in both training and test data. The importer rebuilds who is who, giving 28 drivers and 41,793 images. Published DDD accuracies near 99% often skip this step, so they aren't comparable.</dd></div>
+        </dl>
+        <div class="callout" data-reveal>
+          <h3>What is not proven yet</h3>
+          <p>This is a research prototype, not a certified safety device. The eye model was trained on infrared images and does not carry over well to visible-light ones: it reaches an AUC of only 0.62 on DDD. Fine-tuning on visible-light images is the open task.</p>
+        </div>
+        <div class="stack-row" data-reveal>
+          <h3>Built with</h3>
+          <div class="chips"><span class="chip">ESP-IDF</span><span class="chip">ESP-DL</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">ONNX</span><span class="chip">OpenCV YuNet</span><span class="chip">INT8</span></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/claude-usage-monitor/">
+        <img class="project-icon" src="/assets/img/flagships/claudemonitor.svg" width="64" height="64" style="view-transition-name:claudemonitor-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:claudemonitor-title">Claude Usage Monitor</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20261229" defer></script>
+  <script src="/assets/js/site.js?v=20261229" defer></script>
+  <script src="/assets/js/motion.js?v=20261229" defer></script>
+</body>
+</html>

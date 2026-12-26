@@ -129,10 +129,12 @@
     return scored.filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, limit || 3);
   }
 
-  const ANCHORS = { knetra: "#p-knetrahub", aicc: "#p-aicc", dg: "#p-drowsyguard" };
-  function anchorFor(entry) {
-    const key = Object.keys(ANCHORS).find(prefix => entry.id.indexOf(prefix) === 0);
-    return key ? ANCHORS[key] : null;
+  /* Entries about a project offer its page, unless the visitor is already on it. */
+  function pageFor(entry) {
+    const project = KB.projects.find(p => p.entryPrefix && entry.id.indexOf(p.entryPrefix) === 0);
+    if (!project) return null;
+    const url = window.PS_BASE + project.page;
+    return url === location.origin + location.pathname ? null : { url: url, name: project.name };
   }
 
   /* ==================================================== the instant engine */
@@ -142,7 +144,7 @@
     { test: /^\s*(hi|hey|hello|yo|howdy|greetings|good\s+(morning|afternoon|evening))\b/i,
       reply: () => KB.greeting },
     { test: /\b(thanks|thank you|thx|cheers|appreciate it)\b/i,
-      reply: () => "Any time. Ask me anything else about Phirum's work — or press **Ctrl + K** to jump straight to a section of the page." },
+      reply: () => "Any time. Ask me anything else about Phirum's work — or press **Ctrl + K** to jump straight to any section or project." },
     { test: /\b(bye|goodbye|see you|cya|good night)\b/i,
       reply: () => "Thanks for stopping by. If something here is useful, **sengphirum143@gmail.com** is the fastest way to reach Phirum." },
     { test: /\b(what can you do|how can you help|help me|what do you know)\b/i,
@@ -321,8 +323,8 @@
       `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} ↗</a>`
     );
     (entries || []).forEach(entry => {
-      const anchor = anchorFor(entry);
-      if (anchor) chips.unshift(`<a href="${anchor}" data-jump="${anchor}">Show on this page</a>`);
+      const page = pageFor(entry);
+      if (page) chips.unshift(`<a href="${escapeHTML(page.url)}">${escapeHTML(page.name)} page</a>`);
     });
     return chips.length ? `<div class="msg-sources">${chips.join("")}</div>` : "";
   }
@@ -451,16 +453,6 @@
       if (button) ask(button.textContent);
     });
   }
-
-  el.log.addEventListener("click", event => {
-    const jump = event.target.closest("[data-jump]");
-    if (!jump) return;
-    event.preventDefault();
-    const target = document.querySelector(jump.dataset.jump);
-    if (!target) return;
-    closePanel();
-    target.scrollIntoView({ behavior: (window.PS_SITE && window.PS_SITE.calm()) ? "auto" : "smooth", block: "start" });
-  });
 
   if (el.form) {
     el.form.addEventListener("submit", event => {
