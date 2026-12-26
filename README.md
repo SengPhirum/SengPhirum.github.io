@@ -76,7 +76,9 @@ assets/img/games/          game logos and screenshots; -480/-800.webp are the on
 assets/js/knowledge.js     the profile knowledge base — edit this to teach the bot
 assets/js/site.js          theme, menu, scroll behaviour, GitHub grid, quick navigator
 assets/js/assistant.js     retrieval engine, WebLLM engine, chat UI
-profile-professional.webp  hero portrait, with -600.webp and -1000.webp for smaller screens
+profile-office.webp        hero portrait; -480.webp is the size for smaller screens
+profile-professional.webp  studio headshot; -440.webp is the one in the Contact section
+assets/img/share-phirum.jpg  the headshot cropped to 1200×630 for link previews
 ```
 
 `assets/js/site.js` holds two lists worth knowing about: `EXCLUDED`, a pattern for repositories
@@ -116,8 +118,8 @@ choices are really budget choices. Undoing one will cost frame rate on a phone.
   opened by hand. They are fetched on first use and speculatively once the
   browser goes idle, instead of competing for bandwidth while the hero paints.
   The navigator rebuilds its entries when the knowledge base arrives.
-- **Images are cut to the box they are drawn in.** The portrait ships at 600w,
-  1000w and 1400w with `sizes` matched to the measured slot, and the header
+- **Images are cut to the box they are drawn in.** The portrait ships at 480w
+  and 804w with `sizes` matched to the measured slot, and the header
   avatar is 120px for a 40px mark rather than the 1000px original it was.
 - **Fonts do not block the first paint.** The Google Fonts stylesheet is
   requested as `media="print"` and promoted on load, with a `<noscript>`
