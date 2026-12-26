@@ -100,6 +100,14 @@
       answer: "Banking is the domain Phirum works in and the discipline he brings to engineering: reconciliation, auditability, and a low tolerance for processes nobody can explain. That shows up directly in the software — KNetraHub keeps one tamper-aware audit trail across every module, and the PLXY AI Call Center enforces per-tenant row-level security in the database rather than trusting the application layer."
     },
 
+    {
+      id: "expertise",
+      title: "Areas of expertise",
+      tags: ["expertise", "skills", "skill", "digitalization", "digitalisation", "digital", "transformation", "it", "capabilities", "cover", "areas", "speciality", "tech stack"],
+      answer: "The work covers six areas of IT and digitalization, each shown in a working system: **infrastructure and operations** and **security and access governance** in KNetraHub; **AI and automation** in the PLXY AI Call Center and DrowsyGuard MCU; **systems integration** and **quality and delivery assurance** in the PLXY AI Call Center; and **data and management reporting** in the Claude Usage Monitor. The Expertise section of this page links each area to its system.",
+      links: [links.knetraDocs, links.aiccDocs, links.cmDocs]
+    },
+
     /* ---------------------------- KNetraHub ---------------------------- */
     {
       id: "knetra-overview",
@@ -300,6 +308,7 @@
   ];
 
   const suggestions = [
+    "What areas of IT do you cover?",
     "What is KNetraHub?",
     "How does DrowsyGuard detect drowsiness?",
     "What is the Claude Usage Monitor?",
