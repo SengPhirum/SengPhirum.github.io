@@ -308,7 +308,7 @@ p { text-wrap: pretty; }
   opacity: 0; pointer-events: none;
   transition: opacity .25s var(--ease);
 }
-.section-rail button:hover, .section-rail button.is-active { background: var(--primary); opacity: 1; }
+.section-rail button:hover, .section-rail button.is-active { background: var(--accent); opacity: 1; }
 .section-rail button:hover::after { opacity: 1; }
 .section-rail button.is-active { transform: scale(1.5); }
 @media (max-width: 1340px) { .section-rail { display: none; } }
@@ -363,6 +363,7 @@ h1 {
 .nameplate { padding: 18px 20px 20px; border-top: 3px solid var(--accent); }
 .nameplate b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .nameplate span { display: block; color: var(--muted); font-size: 14.5px; }
+.nameplate .nameplate-role { margin: 3px 0 2px; color: var(--accent-text); font-size: 15.5px; font-weight: 500; }
 .nameplate .availability { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink); }
 .availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
 
