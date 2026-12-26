@@ -28,7 +28,7 @@
     name: "Phirum Seng",
     alt: "Seng Phirum",
     location: "Phnom Penh, Cambodia",
-    role: "Banking professional and hands-on technologist",
+    role: "Head of IT Department in banking, and hands-on technologist",
     email: "sengphirum143@gmail.com",
     site: "https://sengphirum.github.io/",
     github: "SengPhirum"
@@ -84,7 +84,7 @@
       id: "identity",
       title: "Who Phirum is",
       tags: ["who", "about", "phirum", "seng", "yourself", "background", "bio", "introduce", "profile", "person"],
-      answer: "Phirum Seng is a banking professional and hands-on technologist based in Phnom Penh, Cambodia. His work sits where finance meets technology — banking systems, AI and computer vision, infrastructure and data, and useful digital products. His two flagship systems are KNetraHub, which he founded and authored, and the PLXY AI Call Center, which he designed and built. Alongside them he runs DrowsyGuard MCU, an IoT concept for driver drowsiness detection, and ships the Claude Organization Usage Monitor, a small studio tool, as founder and product owner of the PLXY studio.",
+      answer: "Phirum Seng is currently **Head of IT Department** in banking, and a hands-on technologist based in Phnom Penh, Cambodia. His work sits where finance meets technology — banking systems, AI and computer vision, infrastructure and data, and useful digital products. His two flagship systems are KNetraHub, which he founded and authored, and the PLXY AI Call Center, which he designed and built. Alongside them he runs DrowsyGuard MCU, an IoT concept for driver drowsiness detection, and ships the Claude Organization Usage Monitor, a small studio tool, as founder and product owner of the PLXY studio.",
       links: [links.github, links.linkedin]
     },
     {
@@ -96,8 +96,16 @@
     {
       id: "banking",
       title: "The banking side",
-      tags: ["banking", "finance", "bank", "financial", "domain", "industry", "career", "job", "work"],
-      answer: "Banking is the domain Phirum works in and the discipline he brings to engineering: reconciliation, auditability, and a low tolerance for processes nobody can explain. That shows up directly in the software — KNetraHub keeps one tamper-aware audit trail across every module, and the PLXY AI Call Center enforces per-tenant row-level security in the database rather than trusting the application layer."
+      tags: ["banking", "finance", "bank", "financial", "domain", "industry", "career", "job", "work", "role", "title", "position", "current", "head"],
+      answer: "Phirum currently works in banking as **Head of IT Department**. Banking is the domain and the discipline he brings to engineering: reconciliation, auditability, and a low tolerance for processes nobody can explain. That shows up directly in the software — KNetraHub keeps one tamper-aware audit trail across every module, and the PLXY AI Call Center enforces per-tenant row-level security in the database rather than trusting the application layer."
+    },
+
+    {
+      id: "expertise",
+      title: "Areas of expertise",
+      tags: ["expertise", "skills", "skill", "digitalization", "digitalisation", "digital", "transformation", "it", "capabilities", "cover", "areas", "speciality", "tech stack"],
+      answer: "The work covers six areas of IT and digitalization, each shown in a working system: **infrastructure and operations** and **security and access governance** in KNetraHub; **AI and automation** in the PLXY AI Call Center and DrowsyGuard MCU; **systems integration** and **quality and delivery assurance** in the PLXY AI Call Center; and **data and management reporting** in the Claude Usage Monitor. The Expertise section of this page links each area to its system.",
+      links: [links.knetraDocs, links.aiccDocs, links.cmDocs]
     },
 
     /* ---------------------------- KNetraHub ---------------------------- */
@@ -300,6 +308,7 @@
   ];
 
   const suggestions = [
+    "What areas of IT do you cover?",
     "What is KNetraHub?",
     "How does DrowsyGuard detect drowsiness?",
     "What is the Claude Usage Monitor?",

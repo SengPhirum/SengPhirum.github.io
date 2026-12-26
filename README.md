@@ -6,6 +6,8 @@ no build step.
 
 ## Highlights
 
+- **Expertise section** — six areas of IT and digitalization, each linked to the system on the page
+  that demonstrates it
 - **Headline work section** — the two flagship systems, [KNetraHub](https://sengphirum.github.io/KNetraHub/documentation)
   and the [PLXY AI Call Center](https://sengphirum.github.io/PLXY_AICC/), joined by the
   [DrowsyGuard MCU](https://sengphirum.github.io/PLXY_DrowsyGuard/) IoT concept and the
@@ -21,10 +23,26 @@ no build step.
 - **Quick navigator** on <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> — jump to any section,
   project, or action; fuzzy matching includes every loaded repository
 - Light and dark themes, remembered per visitor and applied before first paint
-- Scroll-reveal animation, a kinetic headline, magnetic buttons, pointer-tracked card glow,
-  animated counters, a section rail, and a scroll-progress bar
+- Restrained motion: a short scroll reveal, animated repository counters, a section rail, and a
+  scroll-progress bar
 - Fully responsive, no horizontal scroll at any width, and every animation is disabled under
   `prefers-reduced-motion`. With scripting off, all content still renders.
+
+## Design system
+
+Every colour is a token at the top of `assets/css/site.css`; nothing below that block sets its own.
+
+| Role | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| Navy surface (`.on-navy`) | `#0a1f3c` | `#0a1f3c` | Header, hero, diagrams, contact, footer |
+| Page (`--paper`) | `#f7f9fc` | `#081322` | Background |
+| Text (`--ink`) | `#0c1d36` | `#eaf0f8` | Headings and body |
+| Action (`--primary`) | `#0b57a4` | `#5ba6ee` | Buttons and links |
+| Highlight (`--accent`) | `#0c8580` | `#35bdb2` | Labels, status, list markers |
+
+`.on-navy` redefines the tokens for everything inside it, so a component placed on a navy surface
+needs no variant of its own. Type is IBM Plex Sans throughout, with IBM Plex Mono for code and
+diagram labels.
 
 ## PhirumBot
 
@@ -56,7 +74,7 @@ index.html                 markup, SVG sprite, and the generated bot avatar
 assets/css/site.css        design tokens, both themes, layout, motion
 assets/img/games/          game logos and screenshots; -480/-800.webp are the on-page sizes
 assets/js/knowledge.js     the profile knowledge base — edit this to teach the bot
-assets/js/site.js          theme, motion, scroll behaviour, GitHub grid, quick navigator
+assets/js/site.js          theme, menu, scroll behaviour, GitHub grid, quick navigator
 assets/js/assistant.js     retrieval engine, WebLLM engine, chat UI
 profile-professional.webp  hero portrait, with -600.webp and -1000.webp for smaller screens
 ```
@@ -76,28 +94,23 @@ never seen, so the new file is fetched the moment the new HTML arrives.
 The page is deliberately cheap to render, and a few things that look like style
 choices are really budget choices. Undoing one will cost frame rate on a phone.
 
-- **No animated blur.** The aurora behind the page is three drifting radial
-  gradients. It used to sit under `filter: blur(70px)`, which meant the browser
-  re-blurred a viewport-sized layer on every frame of a 34-second animation —
-  by a wide margin the most expensive thing on the page. The gradients fade out
-  on their own, so the blur only cost.
-- **Decorative animation stops off screen.** The SVG diagrams and the marquee
-  are declared `animation-play-state: paused` and released by an `.is-live`
-  class that `site.js` toggles from an IntersectionObserver, so four cards'
-  worth of dashes, pulses and orbits are not repainting below the fold.
+- **No full-page effects.** There is no animated background, grain overlay,
+  backdrop blur or pointer tracking, so scrolling never pays for a
+  viewport-sized layer. The ruled grid on navy surfaces is a static gradient.
+- **Decorative animation stops off screen.** The SVG diagrams are declared
+  `animation-play-state: paused` and released by an `.is-live` class that
+  `site.js` toggles from an IntersectionObserver, so four cards' worth of
+  dashes, pulses and orbits are not repainting below the fold.
 - **Geometry is measured outside the scroll handler.** Reading `offsetTop`
   inside it — after the same frame had written classes and custom properties —
   forced a synchronous layout on every scrolled frame. `measure()` is the only
   place that reads layout, and it runs on resize and once the page settles.
-- **The phone gets a lighter page.** Under 900px the paper grain, the header's
-  backdrop blur and the aurora's animation all switch off. They are texture and
-  polish on a desktop; on a phone they are a full-viewport composite per frame.
 - **Nothing above the fold waits on JavaScript.** The hero used to sit at
   `opacity: 0` until the reveal observer ran, so the browser could not count
   its text as painted until `site.js` had downloaded and executed — Largest
-  Contentful Paint landed there. The hero animates from the stylesheet instead
-  and moves rather than fades, so it is paintable on the first frame. Keep any
-  new above-the-fold element out of the observer-driven reveal.
+  Contentful Paint landed there. The hero now has no entrance animation at all,
+  so it is paintable on the first frame. Keep any new above-the-fold element
+  out of the observer-driven reveal.
 - **PhirumBot and its knowledge base load on demand.** `knowledge.js` and
   `assistant.js` are ~50 KB serving the quick navigator and the assistant, both
   opened by hand. They are fetched on first use and speculatively once the
@@ -110,9 +123,9 @@ choices are really budget choices. Undoing one will cost frame rate on a phone.
   requested as `media="print"` and promoted on load, with a `<noscript>`
   fallback. The families ask only for the axis ranges the design uses.
 
-Verified with Chromium under 4× CPU throttling: layout during scroll fell from
-4.1 s to 0.45 s, main-thread blocking from 860 ms to 289 ms, and long tasks from
-29 to 3. Under Lighthouse's mobile profile as well (slow 4G, 4× CPU, gzipped,
+Measured in September 2026, before the navy redesign, with Chromium under 4× CPU
+throttling: layout during scroll fell from 4.1 s to 0.45 s, main-thread blocking
+from 860 ms to 289 ms, and long tasks from 29 to 3. Under Lighthouse's mobile profile as well (slow 4G, 4× CPU, gzipped,
 median of three runs), Largest Contentful Paint fell from 1940 ms to 800 ms and
 the bytes fetched in the first two seconds from 89 KB to 67 KB.
 

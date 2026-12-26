@@ -1,5 +1,5 @@
 /* ==========================================================================
-   site.js — theme, motion, scroll behaviour, the GitHub project grid,
+   site.js — theme, menu, scroll behaviour, the GitHub project grid,
    and the Ctrl/⌘+K quick navigator.
    No framework, no build step. Every animation checks prefers-reduced-motion.
    ========================================================================== */
@@ -9,7 +9,6 @@
   const $  = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer  = window.matchMedia("(pointer: fine)");
   const calm = () => reduceMotion.matches;
 
   /* ---------------------------------------------------------------- theme */
@@ -66,7 +65,6 @@
      custom properties — forced the browser to redo layout on every single
      scrolled frame, which was the page's largest cost by a wide margin.
      These numbers only change when the viewport or the content does. */
-  const portrait = $("#portrait");
   let sectionTops = [];
   let scrollMax = 0;
   let viewportH = window.innerHeight;
@@ -100,8 +98,6 @@
       // The reveal sweep is a safety net for targets the observer missed, so it
       // runs once the page settles rather than measuring every frame.
       scheduleSettleSweep();
-
-      if (portrait && !calm()) portrait.style.setProperty("--parallax", Math.max(-26, Math.min(26, y * -0.045)).toFixed(2) + "px");
 
       ticking = false;
     });
@@ -161,10 +157,9 @@
   scheduleSettleSweep();
 
   /* Decorative animation runs only while it is on screen. The SVG diagrams
-     and the marquee are declared paused in site.css and released by this
-     class, so four cards' worth of dashes, pulses and orbits stop repainting
+     are declared paused in site.css and released by this class, so four cards' worth of dashes, pulses and orbits stop repainting
      the moment they scroll away. */
-  const liveTargets = $$(".flagship-visual, .marquee");
+  const liveTargets = $$(".flagship-visual");
   if ("IntersectionObserver" in window && liveTargets.length) {
     const liveObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle("is-live", entry.isIntersecting));
@@ -173,33 +168,6 @@
   } else {
     liveTargets.forEach(target => target.classList.add("is-live"));
   }
-
-  /* ------------------------------------------------- kinetic headline */
-  function wrapRise(node) {
-    const shell = document.createElement("span");
-    shell.className = "rise";
-    const inner = document.createElement("span");
-    inner.appendChild(node);
-    shell.appendChild(inner);
-    return shell;
-  }
-  $$("[data-rise]").forEach(el => {
-    const pieces = [];
-    Array.from(el.childNodes).forEach(node => {
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.textContent.split(/(\s+)/).forEach(token => {
-          if (!token) return;
-          pieces.push(token.trim() ? wrapRise(document.createTextNode(token)) : document.createTextNode(token));
-        });
-      } else {
-        pieces.push(wrapRise(node.cloneNode(true)));
-      }
-    });
-    el.replaceChildren.apply(el, pieces);
-    const words = $$(".rise", el);
-    words.forEach((w, i) => w.style.setProperty("--rise-delay", (i * 85) + "ms"));
-    requestAnimationFrame(() => words.forEach(w => w.classList.add("is-in")));
-  });
 
   /* ------------------------------------------------------------ counters */
   function runCounter(el) {
@@ -229,50 +197,24 @@
   }
   watchCounters(document);
 
-  /* ----------------------------------------------- magnetic + tilt + glow */
-  if (finePointer.matches && !calm()) {
-    document.body.classList.add("has-pointer");
-
-    const spotlight = $(".spotlight");
-    if (spotlight) {
-      window.addEventListener("pointermove", event => {
-        spotlight.style.setProperty("--x", event.clientX + "px");
-        spotlight.style.setProperty("--y", event.clientY + "px");
-      }, { passive: true });
-    }
-
-    /* Both effects below used to call getBoundingClientRect and write styles
-       on every pointer event, so a single hover could force dozens of layouts
-       a second. The box is now measured once when the pointer arrives and the
-       style is written inside an animation frame. */
-    $$(".is-magnetic").forEach(el => {
-      let box = null, frame = 0, dx = 0, dy = 0;
-      const write = () => { frame = 0; el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`; };
-      el.addEventListener("pointerenter", () => { box = el.getBoundingClientRect(); }, { passive: true });
-      el.addEventListener("pointermove", event => {
-        if (!box) box = el.getBoundingClientRect();
-        dx = (event.clientX - box.left - box.width / 2) * 0.22;
-        dy = (event.clientY - box.top - box.height / 2) * 0.3;
-        if (!frame) frame = requestAnimationFrame(write);
-      }, { passive: true });
-      el.addEventListener("pointerleave", () => {
-        box = null;
-        if (frame) { cancelAnimationFrame(frame); frame = 0; }
-        el.style.transform = "";
-      }, { passive: true });
+  /* --------------------------------------------------------- compact menu */
+  /* Below 980px the section links collapse behind this button (site.css). */
+  const navToggle = $("#nav-toggle");
+  const navPanel  = $("#nav-links");
+  if (navToggle && navPanel) {
+    const setMenu = open => {
+      navPanel.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      $("use", navToggle).setAttribute("href", open ? "#i-close" : "#i-menu");
+    };
+    const isOpen = () => navPanel.classList.contains("is-open");
+    navToggle.addEventListener("click", () => setMenu(!isOpen()));
+    navPanel.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", event => {
+      if (isOpen() && !event.target.closest("#nav-links, #nav-toggle")) setMenu(false);
     });
-
-    $$(".is-tilt").forEach(el => {
-      let box = null, frame = 0, mx = "50%", my = "50%";
-      const write = () => { frame = 0; el.style.setProperty("--mx", mx); el.style.setProperty("--my", my); };
-      el.addEventListener("pointerenter", () => { box = el.getBoundingClientRect(); }, { passive: true });
-      el.addEventListener("pointermove", event => {
-        if (!box) box = el.getBoundingClientRect();
-        mx = (((event.clientX - box.left) / box.width) * 100).toFixed(1) + "%";
-        my = (((event.clientY - box.top) / box.height) * 100).toFixed(1) + "%";
-        if (!frame) frame = requestAnimationFrame(write);
-      }, { passive: true });
-      el.addEventListener("pointerleave", () => { box = null; }, { passive: true });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isOpen()) { setMenu(false); navToggle.focus(); }
     });
   }
 
@@ -303,8 +245,8 @@
      anything before first paint. assistant.js binds itself to the
      "assistant:open" event on init, which is why the event is dispatched only
      after the script resolves. */
-  const KNOWLEDGE_SRC = "./assets/js/knowledge.js?v=20261226";
-  const ASSISTANT_SRC = "./assets/js/assistant.js?v=20261226";
+  const KNOWLEDGE_SRC = "./assets/js/knowledge.js?v=20261227";
+  const ASSISTANT_SRC = "./assets/js/assistant.js?v=20261227";
   let knowledgeLoad = null;
   let assistantLoad = null;
 
@@ -539,7 +481,6 @@
       setStat("repo-count", state.repositories.length);
       setStat("star-count", stars);
       setStat("language-count", languages);
-      setStat("proof-repos", state.repositories.length);
       registerRepoCommands(state.repositories);
     } catch (error) {
       if (container) {
@@ -549,7 +490,7 @@
           <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener noreferrer">View all repositories on GitHub ↗</a>
         </div></div>`;
       }
-      ["repo-count", "star-count", "language-count", "proof-repos"].forEach(id => {
+      ["repo-count", "star-count", "language-count"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = "—";
       });
@@ -604,6 +545,7 @@
     const list = [
       { group: "Sections", title: "Home",     hint: "Top of the page",             icon: "arrow-up", run: () => goTo("#top") },
       { group: "Sections", title: "About",    hint: "Approach and principles",     icon: "corner",   run: () => goTo("#about") },
+      { group: "Sections", title: "Expertise", hint: "IT and digitalization areas", icon: "check",   run: () => goTo("#expertise") },
       { group: "Sections", title: "Flagship", hint: "The headline systems",        icon: "spark",    run: () => goTo("#flagship") },
       { group: "Sections", title: "Games",    hint: "Playable in the browser",     icon: "play",     run: () => goTo("#games") },
       { group: "Sections", title: "Projects", hint: "Every public repository",     icon: "grid",     run: () => goTo("#work") },
