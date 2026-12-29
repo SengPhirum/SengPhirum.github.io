@@ -18,7 +18,7 @@
     cmDocs:     { label: "ClaudeMonitor docs", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" },
     cmDownload: { label: "ClaudeMonitor download", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/DOWNLOADS/" },
     lboPlay:    { label: "Play Leng Bia Ort", url: "https://leng-bia-ort.vercel.app" },
-    kartPlay:   { label: "Play Khmer Empire Kart", url: "https://khmerempirekart.vercel.app" },
+    kartPlay:   { label: "Play Khmer Empire Kart", url: "https://kh-emp-kart.vercel.app" },
     github:     { label: "GitHub", url: "https://github.com/SengPhirum" },
     linkedin:   { label: "LinkedIn", url: "https://www.linkedin.com/in/phirum-seng/" },
     email:      { label: "Email", url: "mailto:sengphirum143@gmail.com" }
@@ -94,11 +94,11 @@
       id: "khmerempirekart",
       repo: "khmerempirekart",
       name: "Khmer Empire Kart",
-      kind: "3D kart racing around Angkor",
+      kind: "3D kart and horse racing in Cambodia",
       page: "projects/khmer-empire-kart/",
       entryPrefix: "game-khmerempirekart",
       play: links.kartPlay.url,
-      stack: ["racing", "race", "Angkor"]
+      stack: ["racing", "race", "horse", "Angkor", "Bayon", "Tonle Sap", "Kulen"]
     }
   ];
 
@@ -276,21 +276,21 @@
       id: "games-list",
       title: "Games",
       tags: ["game", "games", "play", "playable", "gaming", "fun", "browser game"],
-      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, a collection of six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, a 3D kart racer set around Angkor. Each has its own page here with screenshots.",
+      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, 3D kart and horse racing on four Cambodian circuits. You sign in to play; Leng Bia Ort also has a free practice round without an account. Each has its own page here with screenshots.",
       links: [links.lboPlay, links.kartPlay]
     },
     {
       id: "game-lengbiaort",
       title: "Leng Bia Ort — card games",
-      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "tienlen", "kap hai", "siku", "kontail", "pok", "oungdu"],
-      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu** — played around a 3D table. It works offline against computer opponents with 2–9 players, or online with friends while AI players fill the empty seats. The interface is in Khmer and English.",
+      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "practice", "play money", "tienlen", "kap hai", "siku", "kontail", "pok", "oungdu"],
+      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu** — played around a 3D table with 2–9 players. New visitors get one free guided practice round, then sign in to play the computer (Easy, Normal or Hard) or friends online, where AI players fill the empty seats. It uses **play money only**, with no cash value. There are daily missions, levels, badges and leaderboards, and the interface and voices are in Khmer and English.",
       links: [links.lboPlay]
     },
     {
       id: "game-khmerempirekart",
-      title: "Khmer Empire Kart — kart racing",
-      tags: ["kart", "khmerempirekart", "empire", "racing", "race", "racer", "angkor", "drift", "grand prix"],
-      answer: "Khmer Empire Kart is a 3D kart racer in the browser, set around Angkor. Pick one of eight Khmer kings and queens and race three laps against seven rivals. Drifting builds boosts, gold coins add speed, and there are three power-ups — **Royal rush, Lotus shield and Gong blast**. Three speed classes run from 100 cc, with the most steering help, to 200 cc.",
+      title: "Khmer Empire Kart — kart and horse racing",
+      tags: ["kart", "khmerempirekart", "empire", "racing", "race", "racer", "horse", "angkor", "bayon", "tonle sap", "kulen", "drift", "power-ups", "story", "tournament", "grand prix"],
+      answer: "Khmer Empire Kart is a 3D racing game in the browser. Pick one of eight Khmer kings and queens, ride a **kart or a horse**, and race on four circuits: Angkor, Tonlé Sap at sunrise, Kulen Falls and Bayon by night. Drifting builds boosts, a jade lane is the short way round, and there are **12 power-ups**. You can race solo, follow a 16-stage story, enter a tournament, or go online with up to eight racers, with a phone as the controller if you like. Menus are in Khmer, English, Korean and Chinese. You sign in to play.",
       links: [links.kartPlay]
     },
 
