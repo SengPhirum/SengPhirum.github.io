@@ -710,8 +710,8 @@ h2 {
 /* ==========================================================================
    11. Metrics · contact · footer
    ========================================================================== */
-.metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(36px, 4.4vw, 60px); border-top: 1px solid var(--line); }
-.metric { padding: 30px 24px 34px; text-align: center; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(36px, 4.4vw, 60px); border-top: 1px solid var(--line); }
+.metric { padding: 30px clamp(4px, 1.8vw, 24px) 34px; text-align: center; }
 .metric + .metric { border-left: 1px solid var(--line); }
 .metric-value { display: block; font-size: clamp(32px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .metric-label { display: block; margin-top: 6px; color: var(--faint); font-size: 15px; }
@@ -1083,12 +1083,10 @@ body.assistant-open .assistant-launcher { opacity: 0; pointer-events: none; tran
   .portrait { height: 100%; border-radius: 11px 0 0 11px; }
   .nameplate { align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-top: 0; border-left: 3px solid var(--accent); }
   .project-grid { grid-template-columns: 1fr; }
-  .hero-facts, .metrics { grid-template-columns: repeat(2, 1fr); }
+  .hero-facts { grid-template-columns: repeat(2, 1fr); }
   .fact { padding: 20px 20px 22px; }
   .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .metric:nth-child(3) { border-left: 0; }
-  .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
   .method { grid-template-columns: 1fr; }
   .method > li + li { border-left: 0; }
   .method-step { margin-bottom: 8px; }
