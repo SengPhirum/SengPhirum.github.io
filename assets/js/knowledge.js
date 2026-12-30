@@ -10,15 +10,13 @@
 
   const links = {
     knetraDocs: { label: "KNetraHub docs", url: "https://sengphirum.github.io/KNetraHub/documentation" },
-    knetraRepo: { label: "KNetraHub repo", url: "https://github.com/SengPhirum/KNetraHub" },
     aiccDocs:   { label: "PLXY AICC docs", url: "https://sengphirum.github.io/PLXY_AICC/" },
-    aiccRepo:   { label: "PLXY AICC repo", url: "https://github.com/SengPhirum/PLXY_AICC" },
     dgDocs:     { label: "DrowsyGuard docs", url: "https://sengphirum.github.io/PLXY_DrowsyGuard/" },
     dgRepo:     { label: "DrowsyGuard repo", url: "https://github.com/SengPhirum/PLXY_DrowsyGuard" },
     cmDocs:     { label: "ClaudeMonitor docs", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" },
     cmDownload: { label: "ClaudeMonitor download", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/DOWNLOADS/" },
     lboPlay:    { label: "Play Leng Bia Ort", url: "https://leng-bia-ort.vercel.app" },
-    kartPlay:   { label: "Play Khmer Empire Kart", url: "https://khmerempirekart.vercel.app" },
+    kartPlay:   { label: "Play Khmer Empire Kart", url: "https://kh-emp-kart.vercel.app" },
     github:     { label: "GitHub", url: "https://github.com/SengPhirum" },
     linkedin:   { label: "LinkedIn", url: "https://www.linkedin.com/in/phirum-seng/" },
     email:      { label: "Email", url: "mailto:sengphirum143@gmail.com" }
@@ -44,7 +42,7 @@
       page: "projects/knetrahub/",
       entryPrefix: "knetra-",
       docs: links.knetraDocs.url,
-      code: links.knetraRepo.url,
+      /* The source repository is private, so there is no code link. */
       stack: ["Nuxt 4", "Vue 3", "Nuxt UI 4", "Tailwind v4", "PostgreSQL", "TimescaleDB", "Docker Swarm", "Keycloak"]
     },
     {
@@ -55,7 +53,7 @@
       page: "projects/plxy-ai-call-center/",
       entryPrefix: "aicc-",
       docs: links.aiccDocs.url,
-      code: links.aiccRepo.url,
+      /* The source repository is private, so there is no code link. */
       stack: ["Spring Boot 4", "Java 25", "Nuxt 4", "Vue Flow", "FreeSWITCH 1.10", "PostgreSQL 18", "Docker Swarm"]
     },
     {
@@ -94,11 +92,11 @@
       id: "khmerempirekart",
       repo: "khmerempirekart",
       name: "Khmer Empire Kart",
-      kind: "3D kart racing around Angkor",
+      kind: "3D kart and horse racing in Cambodia",
       page: "projects/khmer-empire-kart/",
       entryPrefix: "game-khmerempirekart",
       play: links.kartPlay.url,
-      stack: ["racing", "race", "Angkor"]
+      stack: ["racing", "race", "horse", "Angkor", "Bayon", "Tonle Sap", "Kulen"]
     }
   ];
 
@@ -138,7 +136,7 @@
       title: "KNetraHub — what it is",
       tags: ["knetrahub", "knetra", "hub", "dockhub", "portal", "infrastructure", "self-hosted", "operations", "netra"],
       answer: "KNetraHub — *Khmer Netra Hub* — is self-hosted infrastructure operations behind one login, one theme and one audit trail. It is a single Nuxt application: a portal shell (login, launcher, sidebar, permissions, settings, notifications, shared audit) in front of a growing suite of independent operations subsystems. Each subsystem is a Nuxt layer that merges into one in-process build, so there are no micro-frontends, no iframes and no module-federation remotes to run — one image, one login, one deploy. It was formerly called DockHub.",
-      links: [links.knetraDocs, links.knetraRepo]
+      links: [links.knetraDocs]
     },
     {
       id: "knetra-apps",
@@ -166,7 +164,7 @@
       title: "KNetraHub — stack",
       tags: ["stack", "tech", "technology", "tools", "built with", "framework", "pnpm", "vitest", "playwright", "timescaledb", "languages", "libraries"],
       answer: "Nuxt 4 (Nitro + Vue 3) with Nuxt UI 4, Tailwind CSS v4 and `@vite-pwa/nuxt`. Data is PostgreSQL with TimescaleDB, database-per-module, raw parameterised SQL and no ORM. Auth and crypto use `jose`, `bcryptjs` and `ldapts`. Infrastructure protocols come from `dockerode`, `net-snmp`, `ping` and `ssh2`. The UI uses Chart.js, `@xterm/xterm` terminals and `grid-layout-plus` dashboards. Tooling is pnpm 11, Vitest, Playwright for Smart QA, and GitHub Actions publishing the docs to GitHub Pages.",
-      links: [links.knetraRepo]
+      links: [links.knetraDocs]
     },
 
     /* ------------------------------ AICC ------------------------------- */
@@ -175,7 +173,7 @@
       title: "PLXY AI Call Center — what it is",
       tags: ["aicc", "plxy", "call center", "callcenter", "callbot", "telephony", "voice", "3cx", "telco", "sip", "call centre"],
       answer: "The PLXY AI Call Center is an enterprise AI call centre sitting between the **Cambodia Telco SIP trunk** and the **3CX PBX** agent pool. It is built as five separated projects plus a shared library: a Nuxt studio for visual scenario editing, campaigns and admin; a Spring Boot control-plane API; a scenario-engine worker that executes scenario graphs per call behind an AI provider SPI; a voice gateway that manages FreeSWITCH over the Event Socket; and FreeSWITCH itself as the software telephony engine. The sixth piece, the scenario schema, is a library rather than a service — the API validates against it and the worker executes it, so neither can silently disagree about what a document means.",
-      links: [links.aiccDocs, links.aiccRepo]
+      links: [links.aiccDocs]
     },
     {
       id: "aicc-flow",
@@ -276,21 +274,21 @@
       id: "games-list",
       title: "Games",
       tags: ["game", "games", "play", "playable", "gaming", "fun", "browser game"],
-      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, a collection of six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, a 3D kart racer set around Angkor. Each has its own page here with screenshots.",
+      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, 3D kart and horse racing on four Cambodian circuits. You sign in to play; Leng Bia Ort also has a free practice round without an account. Each has its own page here with screenshots.",
       links: [links.lboPlay, links.kartPlay]
     },
     {
       id: "game-lengbiaort",
       title: "Leng Bia Ort — card games",
-      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "tienlen", "kap hai", "siku", "kontail", "pok", "oungdu"],
-      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu** — played around a 3D table. It works offline against computer opponents with 2–9 players, or online with friends while AI players fill the empty seats. The interface is in Khmer and English.",
+      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "practice", "play money", "tienlen", "kap hai", "siku", "kontail", "pok", "oungdu"],
+      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu** — played around a 3D table with 2–9 players. New visitors get one free guided practice round, then sign in to play the computer (Easy, Normal or Hard) or friends online, where AI players fill the empty seats. It uses **play money only**, with no cash value. There are daily missions, levels, badges and leaderboards, and the interface and voices are in Khmer and English.",
       links: [links.lboPlay]
     },
     {
       id: "game-khmerempirekart",
-      title: "Khmer Empire Kart — kart racing",
-      tags: ["kart", "khmerempirekart", "empire", "racing", "race", "racer", "angkor", "drift", "grand prix"],
-      answer: "Khmer Empire Kart is a 3D kart racer in the browser, set around Angkor. Pick one of eight Khmer kings and queens and race three laps against seven rivals. Drifting builds boosts, gold coins add speed, and there are three power-ups — **Royal rush, Lotus shield and Gong blast**. Three speed classes run from 100 cc, with the most steering help, to 200 cc.",
+      title: "Khmer Empire Kart — kart and horse racing",
+      tags: ["kart", "khmerempirekart", "empire", "racing", "race", "racer", "horse", "angkor", "bayon", "tonle sap", "kulen", "drift", "power-ups", "story", "tournament", "grand prix"],
+      answer: "Khmer Empire Kart is a 3D racing game in the browser. Pick one of eight Khmer kings and queens, ride a **kart or a horse**, and race on four circuits: Angkor, Tonlé Sap at sunrise, Kulen Falls and Bayon by night. Drifting builds boosts, a jade lane is the short way round, and there are **12 power-ups**. You can race solo, follow a 16-stage story, enter a tournament, or go online with up to eight racers, with a phone as the controller if you like. Menus are in Khmer, English, Korean and Chinese. You sign in to play.",
       links: [links.kartPlay]
     },
 
@@ -306,7 +304,7 @@
       id: "other-work",
       title: "Other public repositories",
       tags: ["repos", "repositories", "other", "github", "more", "everything else", "public"],
-      answer: "The Projects page loads every public repository straight from the GitHub API and groups it by focus area, so it is always current. Alongside the flagships and the smaller headline builds there is work on Khmer-language AI, Wi-Fi human mapping, driver-drowsiness experiments in Python, Flutter apps, and Docker tooling. You can search, filter by tag or language, and sort by recency or stars right there. The Claude Usage Monitor is the one headline project you will not find in that grid — its source repository is private.",
+      answer: "The Projects page loads every public repository straight from the GitHub API and groups it by focus area, so it is always current. Alongside the flagships and the smaller headline builds there is work on Khmer-language AI, Wi-Fi human mapping, driver-drowsiness experiments in Python, Flutter apps, and Docker tooling. You can search, filter by tag or language, and sort by recency or stars right there. KNetraHub, the PLXY AI Call Center and the Claude Usage Monitor are not in that grid, because their source repositories are private.",
       links: [links.github]
     },
     {

@@ -297,8 +297,8 @@
      anything before first paint. assistant.js binds itself to the
      "assistant:open" event on init, which is why the event is dispatched only
      after the script resolves. */
-  const KNOWLEDGE_SRC = BASE + "assets/js/knowledge.js?v=20261229";
-  const ASSISTANT_SRC = BASE + "assets/js/assistant.js?v=20261229";
+  const KNOWLEDGE_SRC = BASE + "assets/js/knowledge.js?v=20261230";
+  const ASSISTANT_SRC = BASE + "assets/js/assistant.js?v=20261230";
   let knowledgeLoad = null;
   let assistantLoad = null;
 
