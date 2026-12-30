@@ -297,8 +297,8 @@
      anything before first paint. assistant.js binds itself to the
      "assistant:open" event on init, which is why the event is dispatched only
      after the script resolves. */
-  const KNOWLEDGE_SRC = BASE + "assets/js/knowledge.js?v=20261231";
-  const ASSISTANT_SRC = BASE + "assets/js/assistant.js?v=20261231";
+  const KNOWLEDGE_SRC = BASE + "assets/js/knowledge.js?v=20261231b";
+  const ASSISTANT_SRC = BASE + "assets/js/assistant.js?v=20261231b";
   let knowledgeLoad = null;
   let assistantLoad = null;
 
@@ -361,9 +361,9 @@
     knetrahub:         { label: "Flagship" },
     plxy_aicc:         { label: "Flagship" },
     plxy_drowsyguard:  { label: "IoT concept", docs: "https://sengphirum.github.io/PLXY_DrowsyGuard/" },
-    /* Private source; listed so the badge and docs link apply if it is ever
-       made public. Until then its project page is its home. */
-    plxy_claudemonitor: { label: "Studio tool", docs: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" }
+    /* Private source; listed so the badge applies if it is ever made public.
+       Until then its project page is its home. */
+    plxy_claudemonitor: { label: "Studio tool" }
   };
 
   /* Used only when a repository carries no GitHub description of its own.
