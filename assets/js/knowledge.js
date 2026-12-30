@@ -9,8 +9,6 @@
   "use strict";
 
   const links = {
-    knetraDocs: { label: "KNetraHub docs", url: "https://sengphirum.github.io/KNetraHub/documentation" },
-    aiccDocs:   { label: "PLXY AICC docs", url: "https://sengphirum.github.io/PLXY_AICC/" },
     dgDocs:     { label: "DrowsyGuard docs", url: "https://sengphirum.github.io/PLXY_DrowsyGuard/" },
     dgRepo:     { label: "DrowsyGuard repo", url: "https://github.com/SengPhirum/PLXY_DrowsyGuard" },
     cmDocs:     { label: "ClaudeMonitor docs", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" },
@@ -41,8 +39,7 @@
       kind: "Self-hosted infrastructure operations portal",
       page: "projects/knetrahub/",
       entryPrefix: "knetra-",
-      docs: links.knetraDocs.url,
-      /* The source repository is private, so there is no code link. */
+      /* The source and its documentation are private, so there are no links to them. */
       stack: ["Nuxt 4", "Vue 3", "Nuxt UI 4", "Tailwind v4", "PostgreSQL", "TimescaleDB", "Docker Swarm", "Keycloak"]
     },
     {
@@ -52,8 +49,7 @@
       kind: "Enterprise AI call centre between a telco SIP trunk and a 3CX PBX",
       page: "projects/plxy-ai-call-center/",
       entryPrefix: "aicc-",
-      docs: links.aiccDocs.url,
-      /* The source repository is private, so there is no code link. */
+      /* The source and its documentation are private, so there are no links to them. */
       stack: ["Spring Boot 4", "Java 25", "Nuxt 4", "Vue Flow", "FreeSWITCH 1.10", "PostgreSQL 18", "Docker Swarm"]
     },
     {
@@ -127,7 +123,7 @@
       title: "Areas of expertise",
       tags: ["expertise", "skills", "skill", "digitalization", "digitalisation", "digital", "transformation", "it", "capabilities", "cover", "areas", "speciality", "tech stack"],
       answer: "The work covers six areas of IT and digitalization, each shown in a working system: **infrastructure and operations** and **security and access governance** in KNetraHub; **AI and automation** in the PLXY AI Call Center and DrowsyGuard MCU; **systems integration** and **quality and delivery assurance** in the PLXY AI Call Center; and **data and management reporting** in the Claude Usage Monitor. The Expertise section of the homepage links each area to its system.",
-      links: [links.knetraDocs, links.aiccDocs, links.cmDocs]
+      links: [links.cmDocs]
     },
 
     /* ---------------------------- KNetraHub ---------------------------- */
@@ -136,35 +132,35 @@
       title: "KNetraHub — what it is",
       tags: ["knetrahub", "knetra", "hub", "dockhub", "portal", "infrastructure", "self-hosted", "operations", "netra"],
       answer: "KNetraHub — *Khmer Netra Hub* — is self-hosted infrastructure operations behind one login, one theme and one audit trail. It is a single Nuxt application: a portal shell (login, launcher, sidebar, permissions, settings, notifications, shared audit) in front of a growing suite of independent operations subsystems. Each subsystem is a Nuxt layer that merges into one in-process build, so there are no micro-frontends, no iframes and no module-federation remotes to run — one image, one login, one deploy. It was formerly called DockHub.",
-      links: [links.knetraDocs]
+      links: []
     },
     {
       id: "knetra-apps",
       title: "KNetraHub — the app suite",
       tags: ["apps", "modules", "suite", "docker", "monitoring", "pam", "ipam", "work", "database", "dbmanager", "librenms", "clickup", "phpipam", "cloudbeaver", "features"],
       answer: "Six operations apps live in the suite, each in its own layer with its own isolated database, gated independently by Keycloak realm roles and toggled per deployment: **Docker (Dock)** — a Swarm console for nodes, services, stacks, tasks, networks, secrets and Git-versioned stack deploys with one-click rollback. **Monitoring** — a clean-room LibreNMS equivalent with registry-driven discovery and polling, a durable job queue, and SNMP trap and syslog receivers; no simulated data. **Work** — a clean-room ClickUp equivalent: spaces, folders, lists, tasks with subtasks and dependencies, List/Board/Table views, docs, comments and time tracking. **Privileged Access (PAM)** — a cryptographic credential vault with envelope encryption and online key rotation, safes, approvals, brokered recorded sessions, JIT and break-glass. **IP Management** — phpIPAM-style IPAM with subnets, VLANs, VRFs, racks, circuits, NAT and a request/approval workflow. **Database Manager** — a CloudBeaver-equivalent workspace with governed connections, a SQL editor with server-enforced limits, and read-only production policies.",
-      links: [links.knetraDocs]
+      links: []
     },
     {
       id: "knetra-arch",
       title: "KNetraHub — architecture",
       tags: ["architecture", "layers", "nuxt", "design", "scale", "scaling", "scalable", "scalability", "horizontal", "replicas", "redis", "broker", "queue", "database", "isolation", "performance", "how does it work"],
       answer: "The portal core plus Nuxt layers merge into one in-process build. Every app owns a **dedicated database**, so disabling an app stops its work but retains its data, and backup or restore always targets exactly one database. It **scales horizontally at any replica count** — coordination is the database itself through advisory locks, lease-based job queues and `LISTEN`/`NOTIFY` fan-out, with no Redis and no message broker in the picture. Sessions are stateless, so rolling updates are zero-downtime.",
-      links: [links.knetraDocs]
+      links: []
     },
     {
       id: "knetra-security",
       title: "KNetraHub — security",
       tags: ["security", "encryption", "aes", "keycloak", "rbac", "roles", "audit", "ldap", "oidc", "sso", "vault", "secrets"],
       answer: "Authentication covers local accounts, LDAP/AD and OIDC SSO, with a global portal role for administration and per-app viewer/operator/manager/admin tiers mapped live in Settings without a redeploy. Server-side middleware enforces those tiers on every API route. Everything sensitive is **AES-256-GCM encrypted at rest** — LDAP bind password, OIDC client secret, registry auth, GitLab token, alert channels, SNMP credentials — and the PAM vault adds envelope encryption under a versioned master key. A tamper-aware, per-actor audit log spans every module.",
-      links: [links.knetraDocs]
+      links: []
     },
     {
       id: "knetra-stack",
       title: "KNetraHub — stack",
       tags: ["stack", "tech", "technology", "tools", "built with", "framework", "pnpm", "vitest", "playwright", "timescaledb", "languages", "libraries"],
-      answer: "Nuxt 4 (Nitro + Vue 3) with Nuxt UI 4, Tailwind CSS v4 and `@vite-pwa/nuxt`. Data is PostgreSQL with TimescaleDB, database-per-module, raw parameterised SQL and no ORM. Auth and crypto use `jose`, `bcryptjs` and `ldapts`. Infrastructure protocols come from `dockerode`, `net-snmp`, `ping` and `ssh2`. The UI uses Chart.js, `@xterm/xterm` terminals and `grid-layout-plus` dashboards. Tooling is pnpm 11, Vitest, Playwright for Smart QA, and GitHub Actions publishing the docs to GitHub Pages.",
-      links: [links.knetraDocs]
+      answer: "Nuxt 4 (Nitro + Vue 3) with Nuxt UI 4, Tailwind CSS v4 and `@vite-pwa/nuxt`. Data is PostgreSQL with TimescaleDB, database-per-module, raw parameterised SQL and no ORM. Auth and crypto use `jose`, `bcryptjs` and `ldapts`. Infrastructure protocols come from `dockerode`, `net-snmp`, `ping` and `ssh2`. The UI uses Chart.js, `@xterm/xterm` terminals and `grid-layout-plus` dashboards. Tooling is pnpm 11, Vitest, and Playwright for Smart QA.",
+      links: []
     },
 
     /* ------------------------------ AICC ------------------------------- */
@@ -173,35 +169,35 @@
       title: "PLXY AI Call Center — what it is",
       tags: ["aicc", "plxy", "call center", "callcenter", "callbot", "telephony", "voice", "3cx", "telco", "sip", "call centre"],
       answer: "The PLXY AI Call Center is an enterprise AI call centre sitting between the **Cambodia Telco SIP trunk** and the **3CX PBX** agent pool. It is built as five separated projects plus a shared library: a Nuxt studio for visual scenario editing, campaigns and admin; a Spring Boot control-plane API; a scenario-engine worker that executes scenario graphs per call behind an AI provider SPI; a voice gateway that manages FreeSWITCH over the Event Socket; and FreeSWITCH itself as the software telephony engine. The sixth piece, the scenario schema, is a library rather than a service — the API validates against it and the worker executes it, so neither can silently disagree about what a document means.",
-      links: [links.aiccDocs]
+      links: []
     },
     {
       id: "aicc-flow",
       title: "PLXY AICC — how a call flows",
       tags: ["flow", "call flow", "freeswitch", "esl", "transfer", "dtmf", "scenario", "worker", "gateway", "rtp", "path"],
       answer: "A call parks on FreeSWITCH with a DNIS; the gateway opens a worker session over WebSocket; the worker resolves tenant and published scenario from the API by that DNIS, renders TTS into a shared media spool, and the gateway plays it with `uuid_broadcast`. The caller presses a key, a MENU node selects the transfer branch, and the gateway issues `uuid_transfer` to the 3CX extension. On hangup the worker reports the result and the API persists the outcome and the path taken through the scenario graph.",
-      links: [links.aiccDocs]
+      links: []
     },
     {
       id: "aicc-qa",
       title: "PLXY AICC — quality gates",
       tags: ["qa", "tests", "testing", "quality", "checks", "ci", "844", "coverage", "e2e", "defects", "reliability", "numbers", "results", "failures", "campaign", "how many", "passing", "verified"],
       answer: "The last full QA campaign, dated **2026-08-09, ran 844 automated checks with 0 failures**. Current totals are regenerated from the gates' own JUnit reports at the end of every verify run, never typed by hand. Each project's own suite tests it against stubs of its neighbours; the cross-service `e2e_qa.sh` is the only place the services actually meet — it boots the real API, worker and gateway against a real PostgreSQL 18, with an independent fake FreeSWITCH implementation standing in for the telephony engine. That campaign found **two real defects that every project's own green suite had missed**: inbound call outcomes were being silently discarded, and the studio's admin page called endpoints the API never implemented. Both are fixed and regression-tested, and all six suites run in CI on every pull request.",
-      links: [links.aiccDocs]
+      links: []
     },
     {
       id: "aicc-security",
       title: "PLXY AICC — tenancy and access",
       tags: ["tenant", "tenancy", "multi-tenant", "row level security", "rls", "isolation", "roles", "authorisation", "authorization", "permissions", "rbac", "login", "accounts"],
       answer: "Authorisation is a three-role model — `STUDIO_ADMIN`, `STUDIO_PROJECT` and `STUDIO_MONITORING` — and a user may hold any combination of them; the roles combine as a union, so the most permissive one wins. Isolation is enforced in the database itself rather than trusted to the application layer: **PostgreSQL 18 with per-tenant row-level security**. The two seeded accounts are break-glass credentials and are forced to change their password on first use, with real accounts expected to hold the two narrower roles.",
-      links: [links.aiccDocs]
+      links: []
     },
     {
       id: "aicc-deploy",
       title: "PLXY AICC — deployment",
       tags: ["deploy", "deployment", "swarm", "docker", "dmz", "secrets", "prod", "staging", "environments", "firewall"],
       answer: "Deployment is Docker Swarm, split into two stacks so the telephony half can sit on a DMZ host of its own: the callbot stack (API, worker, UI, PostgreSQL) on the internal cluster, and the gateway stack (app plus media) on the DMZ. They deploy to **separate Swarms** on purpose — joining the DMZ host to the internal cluster would need Swarm's control and data planes open across the boundary, so instead exactly three ports cross it and every cross-stack address is explicit configuration. Every credential is a Swarm secret; nothing sensitive passes through the environment. Three environments share the same stack files: dev, staging and prod, with staging generating its secrets exactly as production does but keeping them separate.",
-      links: [links.aiccDocs]
+      links: []
     },
     {
       id: "aicc-limits",
@@ -297,8 +293,8 @@
       id: "projects-list",
       title: "Flagships and other builds",
       tags: ["projects", "portfolio", "work", "flagship", "achievements", "built", "list", "showcase", "best"],
-      answer: "Two flagship systems anchor the portfolio, each with its own live documentation site: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live on the Projects page.",
-      links: [links.knetraDocs, links.aiccDocs, links.dgDocs, links.cmDocs]
+      answer: "Two flagship systems anchor the portfolio: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live on the Projects page.",
+      links: [links.dgDocs, links.cmDocs]
     },
     {
       id: "other-work",
