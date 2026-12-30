@@ -11,8 +11,6 @@
   const links = {
     dgDocs:     { label: "DrowsyGuard docs", url: "https://sengphirum.github.io/PLXY_DrowsyGuard/" },
     dgRepo:     { label: "DrowsyGuard repo", url: "https://github.com/SengPhirum/PLXY_DrowsyGuard" },
-    cmDocs:     { label: "ClaudeMonitor docs", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/" },
-    cmDownload: { label: "ClaudeMonitor download", url: "https://sengphirum.github.io/PLXY_ClaudeMonitor/DOWNLOADS/" },
     lboPlay:    { label: "Play Leng Bia Ort", url: "https://leng-bia-ort.vercel.app" },
     kartPlay:   { label: "Play Khmer Empire Kart", url: "https://kh-emp-kart.vercel.app" },
     github:     { label: "GitHub", url: "https://github.com/SengPhirum" },
@@ -70,8 +68,7 @@
       kind: "Small studio tool — a Windows desktop app for Claude usage monitoring",
       page: "projects/claude-usage-monitor/",
       entryPrefix: "cm-",
-      docs: links.cmDocs.url,
-      /* Proprietary — the source repository is private, so there is no code link. */
+      /* Proprietary: the source and its documentation are private, so there are no links to them. */
       stack: ["Python 3.12", "PySide6", "SQLAlchemy", "httpx", "pandas", "ReportLab", "PyInstaller"]
     },
     {
@@ -123,7 +120,7 @@
       title: "Areas of expertise",
       tags: ["expertise", "skills", "skill", "digitalization", "digitalisation", "digital", "transformation", "it", "capabilities", "cover", "areas", "speciality", "tech stack"],
       answer: "The work covers six areas of IT and digitalization, each shown in a working system: **infrastructure and operations** and **security and access governance** in KNetraHub; **AI and automation** in the PLXY AI Call Center and DrowsyGuard MCU; **systems integration** and **quality and delivery assurance** in the PLXY AI Call Center; and **data and management reporting** in the Claude Usage Monitor. The Expertise section of the homepage links each area to its system.",
-      links: [links.cmDocs]
+      links: []
     },
 
     /* ---------------------------- KNetraHub ---------------------------- */
@@ -248,21 +245,21 @@
       title: "Claude Usage Monitor — what it is",
       tags: ["claudemonitor", "claude", "monitor", "usage", "adoption", "anthropic", "organization", "org", "desktop", "windows", "plxy", "seats", "analytics app", "studio", "tool"],
       answer: "The **Claude Organization Usage Monitor** is a small studio tool: a native Windows desktop application, shipped under Phirum's PLXY studio, for Owners and Primary Owners of a Claude organization. It answers the question every Claude rollout eventually gets asked — *who is actually using this?* — by monitoring organization-wide adoption, identifying low-usage accounts, computing a transparent Weighted Usage Index, raising minimum-usage alerts, and exporting management-ready reports. It uses **only officially supported Anthropic APIs and official CSV export files** — the Enterprise Analytics API, the Claude Code Analytics Admin API, the Usage & Cost Admin API and the Admin users/invites API — with no scraping and no browser automation, strictly read-only. A Demo Mode runs the whole application against an anonymized synthetic organization, so it can be evaluated without any credentials.",
-      links: [links.cmDocs, links.cmDownload]
+      links: []
     },
     {
       id: "cm-scoring",
       title: "Claude Usage Monitor — the Weighted Usage Index",
       tags: ["weighted", "index", "wui", "score", "scoring", "formula", "weights", "targets", "capability", "unavailable", "missing", "zero", "metrics", "measure"],
       answer: "The Weighted Usage Index exists because adding messages to sessions to tokens produces a figure nobody can justify. Instead each account is scored against **configurable targets with explicit weights and contribution caps**, and the formula, the policy version and the per-metric breakdown are visible in the interface and in every exported report — if a manager is asked where 62% came from, the answer is on the page. Changing the policy re-scores history automatically. Just as deliberately, **missing data is missing, never zero**: every data category is probed and reported as Available or Unavailable with the reason, so nobody is flagged as a low performer because of a metric their plan does not expose.",
-      links: [links.cmDocs]
+      links: []
     },
     {
       id: "cm-trust",
       title: "Claude Usage Monitor — governance and security",
       tags: ["exemptions", "alerts", "alerting", "governance", "read-only", "privacy", "credential", "keys", "exports", "reports", "pdf", "xlsx", "proprietary", "private", "licence", "license", "download"],
-      answer: "Monitoring, not enforcement: the application **never modifies, suspends or removes an account**, and it never touches conversation content, prompts, files or source code — only usage metadata. Alerting comes with governance — thresholds per group, new-user grace periods, minimum active days, duplicate suppression, and a fully audited Alert Exemptions register. Reports export in **seven formats** (PDF, XLSX with 11 worksheets, DOCX, PPTX, CSV, HTML, JSON), all rendered from one snapshot so exported numbers exactly match the screen. API keys live in Windows Credential Manager, logs are redacted, CSV output is protected against formula injection, and 168 automated tests pass on every build. It is **proprietary software with a private source repository** — the documentation, the download page and SHA-256 checksums are public, the code is not.",
-      links: [links.cmDocs, links.cmDownload]
+      answer: "Monitoring, not enforcement: the application **never modifies, suspends or removes an account**, and it never touches conversation content, prompts, files or source code — only usage metadata. Alerting comes with governance — thresholds per group, new-user grace periods, minimum active days, duplicate suppression, and a fully audited Alert Exemptions register. Reports export in **seven formats** (PDF, XLSX with 11 worksheets, DOCX, PPTX, CSV, HTML, JSON), all rendered from one snapshot so exported numbers exactly match the screen. API keys live in Windows Credential Manager, logs are redacted, CSV output is protected against formula injection, and 168 automated tests pass on every build. It is **proprietary software with a private source repository**.",
+      links: []
     },
 
     /* ------------------------------ Games ------------------------------- */
@@ -294,7 +291,7 @@
       title: "Flagships and other builds",
       tags: ["projects", "portfolio", "work", "flagship", "achievements", "built", "list", "showcase", "best"],
       answer: "Two flagship systems anchor the portfolio: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live on the Projects page.",
-      links: [links.dgDocs, links.cmDocs]
+      links: [links.dgDocs]
     },
     {
       id: "other-work",
