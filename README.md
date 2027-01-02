@@ -7,10 +7,10 @@ no build step.
 ## Highlights
 
 - **Homepage** — a short overview: who, how, six areas of IT and digitalization, the headline
-  systems, two games and the latest GitHub activity
+  systems, three games and the latest GitHub activity
 - **A page for every project** under [`/projects/`](https://sengphirum.github.io/projects/) —
-  KNetraHub, the PLXY AI Call Center, DrowsyGuard MCU, the Claude Usage Monitor, Leng Bia Ort and
-  Khmer Empire Kart. The four systems each have an **animated walkthrough**: a diagram that follows
+  KNetraHub, the PLXY AI Call Center, DrowsyGuard MCU, the Claude Usage Monitor, Omnicade,
+  Khmer Empire Kart and Leng Bia Ort. The four systems each have an **animated walkthrough**: a diagram that follows
   numbered steps, playing by itself on wide screens and following the scroll on phones
 - **Live grid** — packets of light routed along the hero's ruled grid; when one reaches a figure
   under the hero, that figure lights up
