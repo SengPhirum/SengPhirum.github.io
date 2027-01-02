@@ -11,6 +11,7 @@
   const links = {
     dgDocs:     { label: "DrowsyGuard docs", url: "https://sengphirum.github.io/PLXY_DrowsyGuard/" },
     dgRepo:     { label: "DrowsyGuard repo", url: "https://github.com/SengPhirum/PLXY_DrowsyGuard" },
+    omniPlay:   { label: "Play Omnicade", url: "https://plxy-omnicade.vercel.app" },
     lboPlay:    { label: "Play Leng Bia Ort", url: "https://leng-bia-ort.vercel.app" },
     kartPlay:   { label: "Play Khmer Empire Kart", url: "https://kh-emp-kart.vercel.app" },
     github:     { label: "GitHub", url: "https://github.com/SengPhirum" },
@@ -72,14 +73,14 @@
       stack: ["Python 3.12", "PySide6", "SQLAlchemy", "httpx", "pandas", "ReportLab", "PyInstaller"]
     },
     {
-      id: "lengbiaort",
-      repo: "leng-bia-ort",
-      name: "Leng Bia Ort",
-      kind: "Khmer and Southeast Asian card games on a 3D table",
-      page: "projects/leng-bia-ort/",
-      entryPrefix: "game-lengbiaort",
-      play: links.lboPlay.url,
-      stack: ["Tienlen", "Kap Hai", "Siku", "Kontail", "Pok", "Oungdu"]
+      id: "omnicade",
+      repo: "plxy-omnicade",
+      name: "Omnicade",
+      kind: "Retro console arcade in the browser",
+      page: "projects/omnicade/",
+      entryPrefix: "game-omnicade",
+      play: links.omniPlay.url,
+      stack: ["retro", "arcade", "emulator", "console", "NES", "SNES", "Game Boy", "PlayStation", "Neo Geo", "MAME"]
     },
     {
       id: "khmerempirekart",
@@ -90,6 +91,16 @@
       entryPrefix: "game-khmerempirekart",
       play: links.kartPlay.url,
       stack: ["racing", "race", "horse", "Angkor", "Bayon", "Tonle Sap", "Kulen"]
+    },
+    {
+      id: "lengbiaort",
+      repo: "leng-bia-ort",
+      name: "Leng Bia Ort",
+      kind: "Khmer and Southeast Asian card games on a 3D table",
+      page: "projects/leng-bia-ort/",
+      entryPrefix: "game-lengbiaort",
+      play: links.lboPlay.url,
+      stack: ["Kap Hai", "Tienlen", "Siku", "Ka Te", "Kontail", "Pok", "Oungdu"]
     }
   ];
 
@@ -267,21 +278,28 @@
       id: "games-list",
       title: "Games",
       tags: ["game", "games", "play", "playable", "gaming", "fun", "browser game"],
-      answer: "There are two browser games, with nothing to install: **Leng Bia Ort**, six Khmer and Southeast Asian card games on 3D tables, and **Khmer Empire Kart**, 3D kart and horse racing on four Cambodian circuits. You sign in to play; Leng Bia Ort also has a free practice round without an account. Each has its own page here with screenshots.",
-      links: [links.lboPlay, links.kartPlay]
+      answer: "There are three browser games, with nothing to install: **Omnicade**, a retro console arcade with 52 free games; **Khmer Empire Kart**, 3D kart and horse racing on four Cambodian circuits; and **Leng Bia Ort**, six Khmer and Southeast Asian card games on 3D tables. You sign in to play; Leng Bia Ort also has a free practice round without an account. Each has its own page here with screenshots.",
+      links: [links.omniPlay, links.kartPlay, links.lboPlay]
+    },
+    {
+      id: "game-omnicade",
+      title: "Omnicade — retro console arcade",
+      tags: ["omnicade", "retro", "arcade", "emulator", "console", "nes", "snes", "nintendo", "game boy", "playstation", "neo geo", "mame", "rom", "cartridge"],
+      answer: "Omnicade is a retro console arcade in the browser. It has a library of **52 games by independent authors** who allow sharing, each shown with its author and licence, and it covers **13 consoles and arcade systems** from the NES to MAME. You can also play a game file you own, which stays in your browser and is never uploaded. Games save by themselves and the saves follow your account. It is built on open-source emulators, EmulatorJS and RetroArch cores, and includes no commercial games. Browsing is free; you sign in to play.",
+      links: [links.omniPlay]
     },
     {
       id: "game-lengbiaort",
       title: "Leng Bia Ort — card games",
-      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "practice", "play money", "tienlen", "kap hai", "siku", "kontail", "pok", "oungdu"],
-      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Tienlen, Kap Hai, Siku, Kontail, Pok and Oungdu** — played around a 3D table with 2–9 players. New visitors get one free guided practice round, then sign in to play the computer (Easy, Normal or Hard) or friends online, where AI players fill the empty seats. It uses **play money only**, with no cash value. There are daily missions, levels, badges and leaderboards, and the interface and voices are in Khmer and English.",
+      tags: ["leng", "bia", "ort", "lengbiaort", "card", "cards", "practice", "play money", "tienlen", "kap hai", "siku", "ka te", "kontail", "pok", "oungdu", "offline", "journey"],
+      answer: "Leng Bia Ort (លេងបៀអត់) is a browser collection of six Khmer and Southeast Asian card games — **Kap Hai, Tienlen, Siku, Ka Te (also called Kontail), Pok and Oungdu** — played around a 3D table with 2–9 players. New visitors get one free guided practice round, then sign in to play the computer, travel around Cambodia in twelve short games, or meet friends online, where AI players fill the empty seats. After one visit the games against the computer also open without internet. There are weekend cups, a deal of the day and family clubs. It uses **play money only**, with no cash value, in Khmer and English.",
       links: [links.lboPlay]
     },
     {
       id: "game-khmerempirekart",
       title: "Khmer Empire Kart — kart and horse racing",
       tags: ["kart", "khmerempirekart", "empire", "racing", "race", "racer", "horse", "angkor", "bayon", "tonle sap", "kulen", "drift", "power-ups", "story", "tournament", "grand prix"],
-      answer: "Khmer Empire Kart is a 3D racing game in the browser. Pick one of eight Khmer kings and queens, ride a **kart or a horse**, and race on four circuits: Angkor, Tonlé Sap at sunrise, Kulen Falls and Bayon by night. Drifting builds boosts, a jade lane is the short way round, and there are **12 power-ups**. You can race solo, follow a 16-stage story, enter a tournament, or go online with up to eight racers, with a phone as the controller if you like. Menus are in Khmer, English, Korean and Chinese. You sign in to play.",
+      answer: "Khmer Empire Kart is a 3D racing game in the browser. Pick one of eight Khmer kings and queens, ride a **kart or a horse**, and race on four circuits: Angkor, Tonlé Sap at sunrise, Kulen Falls and Bayon by night. Drifting builds boosts, a jade lane is the short way round, and there are **12 power-ups**. You can race solo, follow a 16-stage story, enter a tournament, or go online with up to eight racers, with a phone as the controller if you like. Leaderboards rank wins, points and best times, and the top three of every week and month earn a trophy. Menus are in Khmer, English, Korean and Chinese. You sign in to play.",
       links: [links.kartPlay]
     },
 
@@ -290,7 +308,7 @@
       id: "projects-list",
       title: "Flagships and other builds",
       tags: ["projects", "portfolio", "work", "flagship", "achievements", "built", "list", "showcase", "best"],
-      answer: "Two flagship systems anchor the portfolio: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also two browser games, **Leng Bia Ort** and **Khmer Empire Kart**. Beyond those, every public repository on GitHub is listed live on the Projects page.",
+      answer: "Two flagship systems anchor the portfolio: **KNetraHub**, a self-hosted infrastructure operations portal, and the **PLXY AI Call Center**, enterprise AI telephony between a Cambodia Telco SIP trunk and a 3CX PBX. Alongside them sit two smaller builds: **DrowsyGuard MCU**, an IoT concept for camera-based driver drowsiness detection on an ESP32-S3, and the **Claude Usage Monitor**, a small studio tool — a Windows desktop app for monitoring Claude adoption across an organization. There are also three browser games: **Omnicade**, **Khmer Empire Kart** and **Leng Bia Ort**. Beyond those, every public repository on GitHub is listed live on the Projects page.",
       links: [links.dgDocs]
     },
     {

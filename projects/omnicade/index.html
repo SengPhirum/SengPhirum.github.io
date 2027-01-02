@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1f3c">
+  <meta name="description" content="Omnicade is a retro console arcade in the browser: 52 games by independent authors, 13 consoles and arcade systems, and saves that follow your account. See screenshots and play.">
+  <meta name="author" content="Phirum Seng">
+  <link rel="canonical" href="https://sengphirum.github.io/projects/omnicade/">
+
+  <meta property="og:title" content="Omnicade — Phirum Seng">
+  <meta property="og:description" content="Omnicade is a retro console arcade in the browser: 52 games by independent authors, 13 consoles and arcade systems, and saves that follow your account. See screenshots and play.">
+  <meta property="og:image" content="https://sengphirum.github.io/assets/img/share/omnicade.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omnicade: Retro console games in the browser: a library of 52 free games, or a game file you own, with saves that follow your account.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sengphirum.github.io/projects/omnicade/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <title>Omnicade — Phirum Seng</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <!-- ?v= is a cache key, not decoration: GitHub Pages serves the stylesheet
+       and scripts with a ten-minute TTL, so without it an edit can stay
+       invisible to a returning visitor long after it deployed. Bump the token
+       in every HTML file, and in site.js for the two scripts it loads on
+       demand, whenever site.css or any script changes. -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=20270102">
+  <script>
+    /* Runs before first paint: flags that scripting is live and restores the
+       saved theme and motion choice, so neither flashes the wrong way on load. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("ps-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+        if (localStorage.getItem("ps-motion") === "off") root.setAttribute("data-motion", "off");
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Omnicade",
+      "description": "Omnicade is a retro console arcade in the browser: 52 games by independent authors, 13 consoles and arcade systems, and saves that follow your account. See screenshots and play.",
+      "url": "https://sengphirum.github.io/projects/omnicade/",
+      "author": {
+        "@type": "Person",
+        "name": "Phirum Seng",
+        "url": "https://sengphirum.github.io/"
+      },
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sengphirum.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://sengphirum.github.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Omnicade",
+          "item": "https://sengphirum.github.io/projects/omnicade/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="progress-rail" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="site-header on-navy" id="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" decoding="async">
+        </span>
+        <span class="brand-name"><span>Phirum Seng</span><small>IT &amp; Digitalization</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link" href="/#about" data-spy="about">About</a>
+        <a class="nav-link" href="/#expertise" data-spy="expertise">Expertise</a>
+        <a class="nav-link" href="/#flagship" data-spy="flagship">Flagship</a>
+        <a class="nav-link" href="/#games" data-spy="games">Games</a>
+        <a class="nav-link" href="/projects/" aria-current="true">Projects</a>
+        <a class="nav-link" href="/#contact" data-spy="contact">Contact</a>
+      </div>
+      <div class="nav-tools">
+        <button class="palette-key" type="button" id="palette-open" aria-label="Open the quick navigator">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-search"/></svg>
+          <span>Jump to…</span>
+          <kbd id="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme">
+          <svg class="moon" aria-hidden="true"><use href="/assets/img/icons.svg#i-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="/assets/img/icons.svg#i-sun"/></svg>
+        </button>
+        <a class="icon-button" href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+        </a>
+        <button class="icon-button nav-toggle" type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero on-navy">
+      <canvas class="grid-live" data-grid aria-hidden="true"></canvas>
+      <div class="wrap">
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li aria-current="page">Omnicade</li>
+        </ol>
+        <div class="page-grid is-media">
+          <div>
+            <p class="hero-role">Retro console arcade</p>
+            <div class="page-title">
+              <img class="project-icon" src="/assets/img/games/omnicade-icon.webp" width="76" height="76" style="view-transition-name:omnicade-icon" alt="">
+              <h1 style="view-transition-name:omnicade-title">Omnicade</h1>
+            </div>
+            <p class="page-lead">Pick a console and press start. Omnicade runs 52 freely shared retro games, or a game file you own, right in the browser. Browse freely, then sign in to play.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://plxy-omnicade.vercel.app" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="/assets/img/icons.svg#i-play"/></svg>Play now</a>
+            </div>
+          </div>
+          <a class="hero-shot trace" href="/assets/img/games/omnicade-home.webp" target="_blank" rel="noopener" style="view-transition-name:omnicade-shot"><img src="/assets/img/games/omnicade-home-800.webp" srcset="/assets/img/games/omnicade-home-800.webp 800w, /assets/img/games/omnicade-home.webp 1600w" sizes="(max-width: 1024px) 94vw, 600px" width="1600" height="900" fetchpriority="high" decoding="async" alt="Omnicade home screen: a retro console under a television that shows a platform game, with a row of cartridges below"></a>
+        </div>
+      </div>
+      <dl class="hero-facts wrap">
+        <div class="fact" data-port><dt>52</dt><dd>games included</dd><dd>Shared by their authors</dd></div>
+        <div class="fact" data-port><dt>13</dt><dd>consoles and arcade systems</dd><dd>From the NES to the arcade</dd></div>
+        <div class="fact" data-port><dt>0</dt><dd>of your own files uploaded</dd><dd>They stay in your browser</dd></div>
+        <div class="fact" data-port><dt>1</dt><dd>account for your saves</dd><dd>On any device</dd></div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">How it works</span>
+            <h2>Pick a cartridge, press start</h2>
+          </div>
+        </div>
+        <ul class="tiles" data-reveal>
+          <li><h3>A library that is free to share</h3><p>52 games by independent authors. Each one shows its author, licence and source.</p></li>
+          <li><h3>Play a game you own</h3><p>Choose the file or drop it on the page. It stays in the browser and is never uploaded.</p></li>
+          <li><h3>Saves that follow you</h3><p>Games save by themselves while you play. Sign in on another device and carry on.</p></li>
+          <li><h3>Tuned to the device</h3><p>Omnicade checks the processor, memory and graphics, then sets the screen effect, rewind and core to suit.</p></li>
+          <li><h3>Keyboard, gamepad or touch</h3><p>Every key can be changed, and the site can be installed like an app.</p></li>
+          <li><h3>Built on open source</h3><p>The consoles run on EmulatorJS and RetroArch cores. No commercial games are included, and no console maker is involved.</p></li>
+        </ul>
+        <div class="stack-row" data-reveal>
+          <h3>Systems</h3>
+          <div class="chips"><span class="chip">NES</span><span class="chip">Super Nintendo</span><span class="chip">Nintendo 64</span><span class="chip">Game Boy</span><span class="chip">Game Boy Color</span><span class="chip">Game Boy Advance</span><span class="chip">Virtual Boy</span><span class="chip">Nintendo DS</span><span class="chip">PlayStation</span><span class="chip">Neo Geo</span><span class="chip">Neo Geo Pocket Color</span><span class="chip">CPS-2</span><span class="chip">MAME</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <span class="section-label">Screenshots</span>
+            <h2>In the arcade</h2>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/omnicade-home.webp" target="_blank" rel="noopener"><img src="/assets/img/games/omnicade-home-800.webp" srcset="/assets/img/games/omnicade-home-800.webp 800w, /assets/img/games/omnicade-home.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="Omnicade home screen with a retro console, a television and a row of cartridges"></a>
+            <figcaption>The home screen, showing Nova the Squirrel by NovaSquirrel (art CC BY-NC-SA 4.0)</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/omnicade-library.webp" target="_blank" rel="noopener"><img src="/assets/img/games/omnicade-library-480.webp" srcset="/assets/img/games/omnicade-library-480.webp 480w, /assets/img/games/omnicade-library.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="The Omnicade library: rows of cartridges with a picture, title and author"></a>
+            <figcaption>The library, with the author of every game</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/omnicade-player.webp" target="_blank" rel="noopener"><img src="/assets/img/games/omnicade-player-480.webp" srcset="/assets/img/games/omnicade-player-480.webp 480w, /assets/img/games/omnicade-player.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="The title screen of Tobu Tobu Girl Deluxe running in the Omnicade player"></a>
+            <figcaption>Tobu Tobu Girl Deluxe by Tangram Games (art CC BY 4.0), running in the player</figcaption>
+          </figure>
+          <figure data-reveal>
+            <a class="game-shot" href="/assets/img/games/omnicade-consoles.webp" target="_blank" rel="noopener"><img src="/assets/img/games/omnicade-consoles-480.webp" srcset="/assets/img/games/omnicade-consoles-480.webp 480w, /assets/img/games/omnicade-consoles.webp 1600w" sizes="(max-width: 720px) 92vw, 586px" width="1600" height="900" loading="lazy" decoding="async" alt="The console shelf in Omnicade, with six Nintendo consoles and how well each should run"></a>
+            <figcaption>The console shelf, with a speed estimate for the device</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <nav class="on-navy is-grid" aria-label="Next project">
+      <a class="next-project wrap" href="/projects/khmer-empire-kart/">
+        <img class="project-icon" src="/assets/img/games/khmerempirekart-icon.webp" width="64" height="64" style="view-transition-name:khmerempirekart-icon" loading="lazy" alt="">
+        <span><span>Next project</span><b style="view-transition-name:khmerempirekart-title">Khmer Empire Kart</b></span>
+        <svg aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-grid wrap">
+      <div class="footer-about">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><img src="/assets/img/avatar-phirum.webp" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+          <span class="brand-name">Phirum Seng</span>
+        </a>
+        <p>Head of IT Department in banking. IT and digitalization with banking discipline, from Phnom Penh, Cambodia.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/knetrahub/">KNetraHub</a></li>
+          <li><a href="/projects/plxy-ai-call-center/">PLXY AI Call Center</a></li>
+          <li><a href="/projects/drowsyguard-mcu/">DrowsyGuard MCU</a></li>
+          <li><a href="/projects/claude-usage-monitor/">Claude Usage Monitor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/projects/omnicade/">Omnicade</a></li>
+          <li><a href="/projects/khmer-empire-kart/">Khmer Empire Kart</a></li>
+          <li><a href="/projects/leng-bia-ort/">Leng Bia Ort</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:sengphirum143@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/phirum-seng/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/SengPhirum" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base wrap"><span>© <span id="year">2026</span> Phirum Seng</span></div>
+  </footer>
+
+  <script src="/assets/js/shell.js?v=20270102" defer></script>
+  <script src="/assets/js/site.js?v=20270102" defer></script>
+  <script src="/assets/js/motion.js?v=20270102" defer></script>
+</body>
+</html>
